@@ -3,7 +3,7 @@
 **Status:** Revised logical design incorporating the original BTP requirements and the professor-suggested features in the updated course-website documentation  
 **Database:** PostgreSQL  
 **Backend / architecture context:** Python + FastAPI, layered modular monolith; preserve the existing paper-ordering backend  
-**Frontend decision:** The original documentation specifies React + TypeScript and separately suggests exploring HTMX. This is a frontend decision, not a database change.  
+**Frontend decision:** The original documentation specifies React + TypeScript and separately suggests exploring HTMX. This is a frontend decision, not a database change. But we finalised with HTMX    
 **Deployment scope:** One course, with one global module sequence  
 **Scale context:** Original documentation states 100–250 members; earlier design discussion considered approximately 500 users and modest expansion. The relational design remains suitable for this scale without adding distributed architecture.
 
