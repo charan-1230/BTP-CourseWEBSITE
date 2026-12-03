@@ -708,7 +708,7 @@ The following are deliberately not finalized in the source clarifications:
 
 # Part II — Deletion handling and data types (final, reviewed)
 
-Sections 17 and 18 are kept separate from sections 1–16 on purpose. They record the decisions reviewed on 2026-12-03. **Where they conflict with section 8.3 ("FK update/delete actions will be finalized individually") or open item 3 of section 16, sections 17 and 18 apply.** Section 16 items 1, 2, 3 and 4 remain as written for history.
+Sections 17 and 18 are kept separate from sections 1–16 on purpose. They record the decisions reviewed on 2026-12-03. **Where they conflict with section 8.3 ("FK update/delete actions will be finalized individually") or open item 3 of section 16, sections 17 and 18 apply.** Section 16 items 1, 2, 3 and 4 remain as written for history. **Section 19 (decisions made during development) comes last and supersedes anything above it that it changes**, in particular the purge order in 17.6 and the `CourseModule` columns.
 
 ## 17. Deletion handling
 
@@ -883,10 +883,10 @@ Hard-deleting a user is effectively impossible once they have done anything (row
 
 - Add `semester VARCHAR(20) NOT NULL` (for example `Monsoon2026`) to the **`User`** table. Every user row belongs to one semester. Each semester therefore has its own set of user rows, including the professor and TAs (for example the professor is re-created, manually, at the start of each semester).
 - All other data belongs to a semester through the user who created it, so no other table needs the column: papers and modules through `added_by_user_id`, discussions and comments through the author, submissions through the student, proposals through `created_by_user_id`, term papers through the owner, and feedback, reviews, votes, issues, collaborators and requests through their own FKs. Because every FK to `User` is `RESTRICT` (R1) and users of different semesters never reference each other, one semester can be removed without touching another.
-- **Purge is an admin script, not an app feature.** For a chosen semester it deletes that semester's rows in this dependency order and does not rely on `ON DELETE CASCADE` shortcuts: `FeedbackUpvote` → `GradedItemIssue` → reviews → `Feedback` → collaborators and requests → `TermPaper` → `Proposal` → comments → `Discussion` → `PaperSubmission` → `ResearchPaper` → `CourseModule` → `User`. This allows keeping only the last semester's data and deleting earlier ones.
+- **Purge is an admin script, not an app feature.** For a chosen semester it deletes that semester's rows in this dependency order and does not rely on `ON DELETE CASCADE` shortcuts: `FeedbackUpvote` → `GradedItemIssue` → reviews → `Feedback` → collaborators and requests → `TermPaper` → `Proposal` → comments → `Discussion` → `PaperSubmission` → `ResearchPaper` → `CourseModule` → `User`. This allows keeping only the last semester's data and deleting earlier ones. **Superseded by 19.1:** the final purge order also removes `AuditLog` rows and deletes modules through the new `CourseModule.created_by_user_id`.
 - **Email uniqueness changes.** The unique key on email becomes (`lower(email)`, `semester`) instead of `lower(email)` alone, so a returning student or the professor can have a row in each semester. Central-auth login resolves the email to the row of the **current** semester.
-- **Open: uniqueness of module order and DOI across semesters.** The global unique constraints on `CourseModule.module_order` and the partial unique `ResearchPaper.doi` would collide while two semesters coexist (the same paper cannot be added again next semester while last semester's row exists). Options: (a) also store `semester` on `CourseModule` and `ResearchPaper` and make these constraints per semester; (b) keep them global but check duplicates in the service per semester and drop the DB constraint. Not decided.
-- **Open: current semester.** Where the "current semester" value lives (application setting versus a table) is not decided. A semester change is expected to be a manual start-of-term step.
+- **Decided: uniqueness of module order and DOI across semesters.** Option (b): the service layer guarantees `CourseModule.module_order` is unique and `ResearchPaper.doi` is not duplicated within the current semester (the owning users' semester). The global DB unique constraints on these two columns are dropped so semesters can coexist; the deferrable unique on `ResearchPaper(module_id, position)` stays, since `module_id` is already semester-scoped.
+- **Decided: current semester.** The current semester is one application setting, `CURRENT_SEMESTER` (for example `Monsoon2026`), in the environment configuration. There is no table for it. It is changed by hand at the start of each term. Central-auth login matches the email against the `User` row whose `semester` equals this setting, and new rows (for example a TA added by the professor) get this value.
 
 ### 17.7 Confirmed in review
 
@@ -913,7 +913,7 @@ R3 and R4 (modified as above); cascade-plus-guard on the review FKs; instructor 
 | JSON | `JSONB` | Audit snapshots only. |
 | Extensions | None required | Email uniqueness uses a `lower(email)` unique index, so `citext` is not needed. |
 
-Notes: unique constraints on `ResearchPaper(module_id, position)` and `CourseModule(module_order)` are `DEFERRABLE INITIALLY DEFERRED`, so reordering, deleting and renumbering within one transaction do not hit transient collisions. The Markdown decision (D7) affects rendering only; the stored type is `TEXT`.
+Notes: the unique constraint on `ResearchPaper(module_id, position)` is `DEFERRABLE INITIALLY DEFERRED` (`CourseModule(module_order)` has no DB unique, see 17.6), so reordering, deleting and renumbering within one transaction do not hit transient collisions. The Markdown decision (D7) affects rendering only; the stored type is `TEXT`.
 
 ### 18.2 Entity-by-entity types
 
@@ -940,7 +940,7 @@ Format: attribute, PostgreSQL type, constraints and notes. PK, FK and unique det
 | `module_id` | BIGINT identity | PK |
 | `module_name` | VARCHAR(200) | |
 | `module_description` | TEXT NULL | App limit about 2,000 characters. |
-| `module_order` | INTEGER + CHECK > 0 | UQ declared `DEFERRABLE INITIALLY DEFERRED`, so modules can be swapped, deleted and renumbered in one transaction. Cross-semester uniqueness is open (17.6). |
+| `module_order` | INTEGER + CHECK > 0 | No DB unique constraint. The service swaps, deletes and renumbers modules in one transaction, and uniqueness is enforced per semester by the service, not by a DB constraint (17.6). |
 | `ordering_locked` | BOOLEAN NOT NULL DEFAULT false | |
 | `created_at` | TIMESTAMPTZ NOT NULL DEFAULT now() | |
 
@@ -952,7 +952,7 @@ Format: attribute, PostgreSQL type, constraints and notes. PK, FK and unique det
 | `title` | VARCHAR(500) | Paper titles can be long. |
 | `abstract` | TEXT NULL | |
 | `publication_year` | SMALLINT NULL + CHECK BETWEEN 1900 AND 2100 | |
-| `doi` | VARCHAR(255) NULL | Store the bare DOI, lowercase, without the `https://doi.org/` prefix. `CHECK (doi ~ '^10\.\d{4,9}/\S+$')`. Partial UQ where not NULL. |
+| `doi` | VARCHAR(255) NULL | Store the bare DOI, lowercase, without the `https://doi.org/` prefix. `CHECK (doi ~ '^10\.\d{4,9}/\S+$')`. No DB unique constraint; the service ensures no duplicate DOI within a semester (17.6). |
 | `paper_url` | VARCHAR(2048) | The public link. The PDF opens in a new tab. https check as in B.1. |
 | `pdf_url` | VARCHAR(2048) NULL | Optional direct PDF link. https check. |
 | `created_at` | TIMESTAMPTZ NOT NULL DEFAULT now() | |
@@ -1126,7 +1126,97 @@ Sections 4–9 above are unchanged; this list is the complete set of schema chan
 
 ### 18.4 Open points in sections 17 and 18
 
-1. Rows 9, 29 and 30 changed from `RESTRICT` to `CASCADE` with a service guard (17.3 reconciliation note). Please confirm.
-2. Cross-semester uniqueness of `CourseModule.module_order` and `ResearchPaper.doi` (17.6).
-3. Where the "current semester" value is stored (17.6).
-4. Rule R9 (no edits after grading) also blocks changing a term paper's stored link after grading. Confirm that this is intended.
+1. Rows 9, 29 and 30 changed from `RESTRICT` to `CASCADE` with a service guard (17.3 reconciliation note). Confirmed.
+2. Cross-semester uniqueness of `CourseModule.module_order` and `ResearchPaper.doi` (17.6). Decided: unique per semester, enforced by the service layer.
+3. Where the "current semester" value is stored (17.6). Decided: the `CURRENT_SEMESTER` environment setting, no table.
+4. Rule R9 (no edits after grading) also blocks changing a term paper's stored link after grading. Confirm that this is intended. Confirmed: a term paper is not changed after grading.
+
+---
+
+# Part III — Decisions made during development
+
+## 19. Decisions made during development
+
+Recorded 2026-12-03, after the first real run of `db/init_db.sql` and the test suite in `db/tests/`. These are final. Where they differ from sections 1–18, this section applies.
+
+### 19.1 Semester purge (final)
+
+The testing in `db/tests/purge_admin.sql` showed two gaps in the order given in 17.6. Both are closed here.
+
+- **`AuditLog` rows must be deleted too.** `AuditLog.actor_user_id` is `RESTRICT`, so a user with audit events cannot be deleted. The purge deletes the semester's audit rows (by actor) just before the users.
+- **Modules need an owner.** `CourseModule` had no link to a user, so a purge could not tell which modules belong to which semester. It now has `created_by_user_id` (19.2), and the purge deletes a semester's modules through it.
+
+**Final purge order for one semester** (run as the `admin` role, never as the application role, in one transaction; every step selects rows by the semester's user ids):
+
+| Step | Table | Selected by |
+|---|---|---|
+| 1 | `FeedbackUpvote` | `user_id` |
+| 2 | `GradedItemIssue` | `raised_by_user_id` |
+| 3 | `SubmissionReview`, `ProposalReview`, `TermPaperReview`, `FeedbackReview` | `reviewer_user_id` |
+| 4 | `Feedback` | `author_user_id` |
+| 5 | `TermPaperCollaborator`, `CollaborationRequest` | `user_id`, `requester_user_id` |
+| 6 | `TermPaper` | `owner_user_id` |
+| 7 | `Proposal` | `created_by_user_id` |
+| 8 | `DiscussionComment`, then `Discussion` | `author_user_id` |
+| 9 | `PaperSubmission` | `student_user_id` |
+| 10 | `ResearchPaper` | `added_by_user_id` |
+| 11 | `CourseModule` | `created_by_user_id` |
+| 12 | `AuditLog` | `actor_user_id` |
+| 13 | `User` | the semester |
+
+The purge is an admin script (`scripts/`, to be written), not an application feature. It does not rely on `ON DELETE CASCADE` shortcuts. Tested: after purging a full `Winter2027` data set, every table returned to its `Monsoon2026`-only counts.
+
+### 19.2 Schema change: `CourseModule.created_by_user_id`
+
+| Item | Decision |
+|---|---|
+| Column | `created_by_user_id BIGINT NOT NULL`, foreign key to `User`, `ON DELETE RESTRICT` (R1). |
+| Why | Gives a module a semester through its creator, like every other table (17.6), so the purge can delete it. |
+| Index | None for now (small tables). Add one if the purge becomes slow. |
+| Counts after the change | 43 foreign keys: 24 point at `User` (all `RESTRICT`), 13 `CASCADE`, 30 `RESTRICT` in total. The table in 17.3 has one more row, `CourseModule.created_by_user_id` → `User`, `RESTRICT`, R1. |
+
+### 19.3 Rules the backend must enforce
+
+The database cannot express these (they cross tables, depend on who is logged in, or depend on the current time). Each was probed in `db/tests/features.sql`: the database accepts the bad data, so the service layer is the only protection. Every one needs a service check and a test.
+
+| # | Area | Rule the service must enforce |
+|---|---|---|
+| B1 | Roles | Only a professor adds or removes TAs. Role changes are audited. |
+| B2 | Roles | Only a student may submit a summary, raise an objection or be a student reviewer target. A TA cannot be a student in the course. |
+| B3 | Roles | `reviewer_user_id` must be a TA or the professor. Only the professor may set the `faculty_override_*` columns. |
+| B4 | Users | A deactivated user (`is_active = false`) cannot log in and cannot create new content. Their history stays. |
+| B5 | Users | Login picks the row whose `semester` equals `CURRENT_SEMESTER`. Email is stored in lowercase. |
+| B6 | Modules and papers | Only a TA or the professor adds, moves, deletes or orders papers and modules. |
+| B7 | Modules and papers | Respect `ordering_locked` on both the source and the destination module. |
+| B8 | Modules and papers | `module_order` is unique per semester and has no gaps. The service swaps and renumbers in one transaction (17.4.2). |
+| B9 | Modules and papers | `ResearchPaper.doi` is not duplicated within a semester. DOI is stored bare and in lowercase. |
+| B10 | Modules and papers | Deleting a paper is refused if any of its submissions is graded (R4); the UI shows the cascade counts first (17.4.1). |
+| B11 | Discussions | Reject comment cycles. The database stops self-parenting and cross-discussion parents, but not a reparenting that creates a loop, so the service never changes `parent_comment_id`. |
+| B12 | Discussions | An author deletes their own discussion only if nobody else commented, and their own comment only if it has no replies. Instructors may delete any (17.4.3, 17.4.4). |
+| B13 | Submissions | A summary can be edited only while `submission_enabled` is true, before `submission_deadline` (NULL means no deadline), and never after grading (R9). |
+| B14 | Reviews | A published review can never be unpublished. |
+| B15 | Reviews | Publishing requires a base grade (the database also checks this). Publishing and the objection deadline are set by a TA or the professor, and every set or extension is audited. A review published with no `objection_deadline` simply never opens objections. |
+| B16 | Reviews | A grade write is an upsert on the target (`INSERT ... ON CONFLICT (target) DO UPDATE`) that replaces `reviewer_user_id` and `reviewed_at`. A TA edit never clears an override. |
+| B17 | Objections | Only a student, only on a published review, before `objection_deadline`, and only if eligible for the item: own summary, own feedback, own proposal, or for a term paper the owner or an active collaborator. |
+| B18 | Objections | Only the author deletes their own pending objection. Only the professor resolves. Resolved objections are never deleted. |
+| B19 | Proposals and term papers | `proposal_status` follows the term paper: `taken` when one is created, back to `available` when it is deleted, in the same transaction. |
+| B20 | Proposals and term papers | A graded item (summary, proposal, term paper, feedback) cannot be deleted through the app (R3) and cannot be edited after grading (R9, including the term-paper link). |
+| B21 | Collaboration | The term-paper owner never appears as a collaborator. The owner cannot request collaboration on their own paper, nor can an active collaborator. |
+| B22 | Collaboration | Only the owner resolves requests. Accepting creates or reactivates the membership in the same transaction. Removing sets `removed`, withdrawing sets `withdrawn`, and rejoining updates the existing row. |
+| B23 | Collaboration | A requester may delete only their own pending request. |
+| B24 | Feedback and votes | Nobody upvotes their own feedback. Feedback is edited or deleted only while ungraded. |
+| B25 | Audit | The application writes audit events in the same transaction as the change. No update or delete of `AuditLog` (the database also denies this to `general_user`). Never log secrets. |
+| B26 | General | Every refused delete returns a friendly message (R7). Every URL and Markdown field is validated, escaped and rendered safely. Length limits listed in 18.2 ("App limit") are checked in the service. |
+
+### 19.4 Other development decisions
+
+| Topic | Decision |
+|---|---|
+| Database and roles | Database `course`. Role `admin` owns the schema and runs migrations and purges. Role `general_user` is the application role: `SELECT`, `INSERT`, `UPDATE`, `DELETE` on all tables, and on `audit_logs` only `INSERT` and `SELECT`. Setup steps are in `db/db_commands.txt`. |
+| Names | Tables are snake_case plurals (`users`, `research_papers`, ...), `feedback` and `audit_logs` included. Constraints and indexes are named explicitly (`pk_`, `fk_`, `uq_`, `ck_`, `ix_`) for Alembic. |
+| URL check | `^https?://` on all stored URLs (any public link). The app may require https only. |
+| Defaults the design left open | `placed_at` and `reviewed_at` default to `now()`; `request_status` defaults to `pending`; `collaborator_status` defaults to `active`. `action_type` and `entity_type` in `audit_logs` have no database check. The app owns that vocabulary. |
+| Indexes | Foreign-key indexes on user columns that section 9 marks "optional" are not created. |
+| Tests | `db/tests/` holds the test suite (`run_all.sql`, `purge_admin.sql`, `perf.sql`, `concurrency.sh`). Run `run_all.sql` as `general_user`. Every run is rolled back, so the real tables stay empty. |
+| Test result (2026-12-03) | 251 of 251 feature tests passed. Key queries ran in 2 ms or less at 500 users, 20k submissions and 50k audit rows. Races on duplicate objections, votes, proposal claims, collaboration requests and paper positions were all resolved by the unique constraints. |
+

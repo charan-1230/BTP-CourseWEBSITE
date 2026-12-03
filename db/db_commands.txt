@@ -1,0 +1,120 @@
+bash commands:
+
+To login as postgres super user:
+sudo -u postgres psql
+
+To create initial database by admin:
+psql -h localhost -U admin -d postgres -f db/init_db.sql
+
+To connect to database as admin(password: admin):
+psql -h localhost -U admin -d course
+
+To connect to database as general_user(password: user):
+psql -h localhost -U general_user -d course
+
+postgres commands:
+
+To check existing users and roles:
+\du
+
+To check which user you are currently logged in as:
+SELECT current_user;
+
+Command	          Purpose
+\l	              List all databases and owners
+\dt	              List all tables and owners
+\di	              List all indexes
+\d users	      Inspect the users table
+\conninfo	      Display current connection details
+
+To create admin with roles:
+CREATE ROLE admin WITH
+    LOGIN
+    CREATEDB
+    NOSUPERUSER
+    NOCREATEROLE
+    NOREPLICATION;
+
+To set password for admin:
+\password admin
+
+To remove createDB permission for admin after initial database creation(login as super user and execute this):
+ALTER ROLE admin NOCREATEDB;
+
+To create general_user with roles:
+CREATE ROLE general_user WITH
+    LOGIN
+    NOSUPERUSER
+    NOCREATEDB
+    NOCREATEROLE
+    NOREPLICATION;
+
+To set password for general_user:
+\password general_user
+
+TO grant necessary permissions to general_user:
+1. psql -h localhost -U admin -d course
+
+2. GRANT CONNECT ON DATABASE course TO general_user;
+
+(before 3 exit as admin and connect as postgres super user to the course)
+sudo -u postgres psql -d course
+
+3.
+ALTER SCHEMA public OWNER TO admin;
+
+REVOKE CREATE ON SCHEMA public FROM PUBLIC;
+
+GRANT USAGE ON SCHEMA public TO general_user;
+
+(after 3 exit as super user and connect as admin to course)
+psql -h localhost -U admin -d course
+
+
+4. 
+GRANT SELECT, INSERT, UPDATE, DELETE
+ON ALL TABLES IN SCHEMA public
+TO general_user;
+
+5.
+GRANT USAGE, SELECT
+ON ALL SEQUENCES IN SCHEMA public
+TO general_user;
+
+6.
+ALTER DEFAULT PRIVILEGES IN SCHEMA public
+GRANT SELECT, INSERT, UPDATE, DELETE
+ON TABLES TO general_user;
+
+ALTER DEFAULT PRIVILEGES IN SCHEMA public
+GRANT USAGE, SELECT
+ON SEQUENCES TO general_user;
+
+7.
+REVOKE UPDATE, DELETE, TRUNCATE
+ON TABLE audit_logs
+FROM general_user;
+
+
+To Exit postgresql:
+\q
+
+details for backend:
+
+DB_HOST=localhost
+DB_PORT=5432
+DB_NAME=course
+
+DB_USER=general_user
+DB_USER_PASSWORD=user
+
+DB_ADMIN_USER=admin
+DB_ADMIN_PASSWORD=admin
+
+# Regular backend operations
+DATABASE_URL=postgresql://general_user:user@localhost:5432/course
+
+# Schema migrations
+MIGRATION_DATABASE_URL=postgresql://admin:admin@localhost:5432/course
+
+
