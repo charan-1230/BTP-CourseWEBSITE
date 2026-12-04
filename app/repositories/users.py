@@ -29,3 +29,7 @@ def add(db: Session, user: User) -> User:
     db.add(user)
     db.flush()
     return user
+
+
+def names_by_id(db: Session, user_ids: set[int]) -> dict[int, str]:
+    return dict(db.execute(select(User.user_id, User.full_name).where(User.user_id.in_(user_ids))).all())

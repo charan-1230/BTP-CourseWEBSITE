@@ -1,0 +1,25 @@
+{% set paper = panel.paper %}
+{% set sub = panel.submission %}
+<h2 class="h5 mt-4">Summary / opinion</h2>
+<p class="small text-muted">
+  {% if not paper.submission_enabled %}Submissions are off.{% elif paper.submission_deadline %}Deadline: {{ paper.submission_deadline | local_time }}{% else %}No deadline.{% endif %}
+</p>
+{% if current_user.role == "student" %}
+  {% if panel.closed_reason %}<div class="alert alert-secondary">{{ panel.closed_reason }}</div>{% endif %}
+  {% if sub %}<p class="small text-muted">Submitted {{ sub.submitted_at | local_time }}{% if sub.updated_at %} · edited {{ sub.updated_at | local_time }}{% endif %}
+    · <a href="/submissions/{{ sub.submission_id }}">View</a></p>{% endif %}
+  {% if not panel.closed_reason %}
+  <form hx-post="/papers/{{ paper.paper_id }}/submission" hx-target="#submission-panel" hx-swap="innerHTML">
+    <textarea class="form-control mb-1" name="content" rows="6" placeholder="Your summary or opinion (Markdown)" required>{{ sub.content if sub else "" }}</textarea>
+    <button class="btn btn-sm btn-primary" type="submit">{{ "Save changes" if sub else "Submit" }}</button>
+  </form>
+  {% endif %}
+{% elif current_user.role in ("professor", "TA") %}
+  <form class="row g-2 align-items-center" hx-post="/papers/{{ paper.paper_id }}/submission-settings" hx-target="#submission-panel" hx-swap="innerHTML">
+    <div class="col-auto form-check ms-2"><input class="form-check-input" type="checkbox" name="submission_enabled" value="true" id="subEnabled" {% if paper.submission_enabled %}checked{% endif %}>
+      <label class="form-check-label" for="subEnabled">Submissions open</label></div>
+    <div class="col-auto"><input class="form-control form-control-sm" type="datetime-local" name="submission_deadline" value="{{ paper.submission_deadline | local_time('%Y-%m-%dT%H:%M') }}"></div>
+    <div class="col-auto"><button class="btn btn-sm btn-outline-primary" type="submit">Save</button>
+      <a class="btn btn-sm btn-outline-secondary" href="/papers/{{ paper.paper_id }}/submissions">View submissions</a></div>
+  </form>
+{% endif %}

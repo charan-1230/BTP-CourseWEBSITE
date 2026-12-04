@@ -261,6 +261,8 @@ This is also the first module involving relatively complex transaction managemen
 
 **Backend rules:** B11, B12.
 
+**Decided surface (minimal):** 7 routes (`POST /papers/{id}/discussions`, `GET /discussions/{id}`, `POST /discussions/{id}`, `DELETE /discussions/{id}`, `POST /discussions/{id}/comments` (a reply when `parent_comment_id` is sent), `POST /comments/{id}`, `DELETE /comments/{id}`). Discussions are listed on the paper page, so no list route. Any logged-in user reads, posts and replies; only the author edits; TA/professor moderate by deleting. B11: the parent must be in the same discussion and is never changed after creation. B12: an author deletes a discussion only if nobody else commented, and a comment only if it has no replies; staff delete any (cascade counts in the confirm text). Write paths lock the discussion row (`FOR UPDATE`) so count-then-delete rules cannot race.
+
 **Why before submissions?**
 
 Discussions and submissions are independent of each other, so either can technically be implemented first.
@@ -283,6 +285,8 @@ I recommend discussions first because they introduce reusable patterns for user-
 **Database tables:** `paper_submissions`, `research_papers`
 
 **Backend rules:** B2, B13, B20.
+
+**Decided surface (minimal):** 4 routes (`POST /papers/{id}/submission` create-or-edit by a student, `POST /papers/{id}/submission-settings` for TA/professor (enabled flag and deadline), `GET /papers/{id}/submissions` staff list, `GET /submissions/{id}` author or staff). The student's own summary and the settings form live in a panel on the paper page (`submissions/_panel.html`), so there is no route for "my submission". B2: only students submit. B13/B20: create and edit only while the paper is enabled, before its deadline and until graded; one `_closed_reason` gives both the rule and the UI message; there is no delete. The deadline is entered in the display timezone and stored in UTC. Students never see other students' summaries.
 
 **Not included:** Grading, review feedback, grade publication and objections.
 

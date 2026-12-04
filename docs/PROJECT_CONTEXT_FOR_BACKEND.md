@@ -171,7 +171,7 @@ Results: 255 of 255 feature tests pass (the design doc 19.4 still says 251; the 
 
 ## 9. Repository state
 
-Branch `main`. Backend phases 0 (foundation), 1 (auth), 2 (users), 3 (course modules) and 4 (research papers) are implemented; see `docs/CONVENTIONS.md` for the current layout. `scripts/` has `bootstrap_professor.py` and `provision_users.py`; `purge_semester` is still to be written. The tree below is the original plan.
+Branch `main`. Backend phases 0 (foundation), 1 (auth), 2 (users), 3 (course modules), 4 (research papers), 5 (discussions) and 6 (summary submissions) are implemented; see `docs/CONVENTIONS.md` for the current layout. `scripts/` has `bootstrap_professor.py` and `provision_users.py`; `purge_semester` is still to be written. The tree below is the original plan.
 
 ```
 app/

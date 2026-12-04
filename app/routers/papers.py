@@ -7,20 +7,24 @@ from app.core.templating import templates
 from app.models import User
 from app.routers.deps import get_current_user
 from app.routers.modules import modules_table
+from app.services import discussions as discussions_service
 from app.services import papers as papers_service
+from app.services import submissions as submissions_service
 
 router = APIRouter(tags=["papers"])
 
 
-def _detail(request: Request, db: Session, paper_id: int, template: str):
+def _detail(request: Request, db: Session, user: User, paper_id: int, template: str):
     paper = papers_service.get_paper(db, paper_id)
-    context = {"paper": paper, "impact": papers_service.delete_impact(db, paper_id)}
+    context = {"paper": paper, "impact": papers_service.delete_impact(db, paper_id),
+               "discussions": discussions_service.list_for_paper(db, paper_id),
+               "panel": submissions_service.get_panel(db, user, paper_id)}
     return templates.TemplateResponse(request, template, context)
 
 
 @router.get("/papers/{paper_id}")
 def paper_page(request: Request, paper_id: int, db: Session = Depends(get_db), user: User = Depends(get_current_user)):
-    return _detail(request, db, paper_id, "papers/detail.html")
+    return _detail(request, db, user, paper_id, "papers/detail.html")
 
 
 @router.post("/modules/{module_id}/papers")
@@ -35,7 +39,7 @@ def update(request: Request, paper_id: int, title: str = Form(...), paper_url: s
            publication_year: str = Form(""), doi: str = Form(""), pdf_url: str = Form(""),
            db: Session = Depends(get_db), user: User = Depends(get_current_user)):
     papers_service.update_paper(db, user, paper_id, title, paper_url, abstract, publication_year, doi, pdf_url)
-    return _detail(request, db, paper_id, "papers/_detail.html")
+    return _detail(request, db, user, paper_id, "papers/_detail.html")
 
 
 @router.post("/papers/{paper_id}/move")

@@ -3,4 +3,7 @@
 {% block content %}
 <p><a href="/modules">&larr; Modules</a></p>
 <div id="paper-detail">{% include "papers/_detail.html" %}</div>
+<div id="submission-panel">{% include "submissions/_panel.html" %}</div>
+<h2 class="h5 mt-4">Discussions</h2>
+{% include "discussions/_list.html" %}
 {% endblock %}

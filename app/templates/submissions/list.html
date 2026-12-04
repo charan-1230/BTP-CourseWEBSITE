@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Submissions{% endblock %}
+{% block content %}
+<p><a href="/papers/{{ paper.paper_id }}">&larr; {{ paper.title }}</a></p>
+<h1 class="h4 mb-3">Submissions ({{ submissions | length }})</h1>
+{% for s in submissions %}
+<div class="border-top py-2">
+  <a href="/submissions/{{ s.submission_id }}">{{ names.get(s.student_user_id, "") }}</a>
+  <span class="small text-muted">· {{ s.submitted_at | local_time }}{% if s.updated_at %} · edited {{ s.updated_at | local_time }}{% endif %}</span>
+  <div class="small text-muted">{{ s.content[:160] }}{% if s.content | length > 160 %}…{% endif %}</div>
+</div>
+{% else %}<p class="text-muted">No submissions yet.</p>
+{% endfor %}
+{% endblock %}

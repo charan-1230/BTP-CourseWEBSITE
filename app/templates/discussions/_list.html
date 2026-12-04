@@ -1,0 +1,14 @@
+<div id="discussions-list">
+  {% for row in discussions %}
+  <div class="border-top py-1">
+    <a href="/discussions/{{ row.discussion.discussion_id }}">{{ row.discussion.title }}</a>
+    <span class="text-muted small">· {{ row.author }} · {{ row.discussion.created_at | local_time }} · {{ row.comments }} comment(s)</span>
+  </div>
+  {% else %}<p class="text-muted">No discussions yet.</p>
+  {% endfor %}
+  <form class="mt-2" hx-post="/papers/{{ paper.paper_id }}/discussions" hx-target="#discussions-list" hx-swap="outerHTML">
+    <input class="form-control mb-1" name="title" placeholder="Discussion title" required>
+    <textarea class="form-control mb-1" name="body" rows="3" placeholder="Start a discussion (Markdown)" required></textarea>
+    <button class="btn btn-sm btn-primary" type="submit">Start discussion</button>
+  </form>
+</div>

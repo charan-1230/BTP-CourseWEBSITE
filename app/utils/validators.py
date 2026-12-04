@@ -61,3 +61,11 @@ def parse_reference_links(text: str | None, max_links: int) -> str | None:
     if len(lines) > max_links:
         raise ValidationFailed(f"At most {max_links} reference links are allowed.")
     return "\n".join(validate_url(ln, "Reference link", https_only=True) for ln in lines)
+
+
+def required_text(value: str | None, limit: int, field: str) -> str:
+    """Stripped, non-empty text within its length limit."""
+    value = check_length((value or "").strip(), limit, field)
+    if not value:
+        raise ValidationFailed(f"{field} is required.")
+    return value

@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}{{ thread.discussion.title }}{% endblock %}
+{% block content %}
+<p><a href="/papers/{{ thread.discussion.paper_id }}">&larr; Paper</a></p>
+<div id="thread">{% include "discussions/_thread.html" %}</div>
+{% endblock %}

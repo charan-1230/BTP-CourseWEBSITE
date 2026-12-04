@@ -1,0 +1,53 @@
+{% set d = thread.discussion %}
+{% set staff = current_user.role in ("professor", "TA") %}
+{% macro meta(post) %}{{ thread.names.get(post.author_user_id, "") }} · {{ post.created_at | local_time }}{% if post.updated_at %} · edited{% endif %}{% endmacro %}
+
+{% macro comment_tree(parent_id) %}
+  {% for c in thread.children.get(parent_id, []) %}
+  {% set mine = c.author_user_id == current_user.user_id %}
+  <div class="border-start ps-3 mt-2">
+    <div class="small text-muted">{{ meta(c) }}</div>
+    <div>{{ c.body | markdown | safe }}</div>
+    <div class="d-flex gap-2 small">
+      {% if mine %}<a href="#" onclick="this.closest('div.border-start').querySelector('.edit').classList.toggle('d-none');return false">Edit</a>{% endif %}
+      {% if mine or staff %}
+      <a href="#" class="text-danger" hx-delete="/comments/{{ c.comment_id }}" hx-target="#thread" hx-swap="innerHTML"
+         hx-confirm="{% if thread.replies[c.comment_id] %}This also deletes {{ thread.replies[c.comment_id] }} repl{{ 'y' if thread.replies[c.comment_id] == 1 else 'ies' }}. {% endif %}Delete this comment?">Delete</a>
+      {% endif %}
+    </div>
+    {% if mine %}
+    <form class="edit d-none mt-1" hx-post="/comments/{{ c.comment_id }}" hx-target="#thread" hx-swap="innerHTML">
+      <textarea class="form-control mb-1" name="body" rows="2" required>{{ c.body }}</textarea>
+      <button class="btn btn-sm btn-outline-primary" type="submit">Save</button>
+    </form>
+    {% endif %}
+    <form class="mt-1" hx-post="/discussions/{{ d.discussion_id }}/comments" hx-target="#thread" hx-swap="innerHTML">
+      <input type="hidden" name="parent_comment_id" value="{{ c.comment_id }}">
+      <input class="form-control form-control-sm" name="body" placeholder="Reply…" required>
+    </form>
+    {{ comment_tree(c.comment_id) }}
+  </div>
+  {% endfor %}
+{% endmacro %}
+
+<h1 class="h4">{{ d.title }}</h1>
+<div class="small text-muted">{{ meta(d) }}</div>
+<div>{{ d.body | markdown | safe }}</div>
+{% if d.author_user_id == current_user.user_id %}
+<form class="mt-2" hx-post="/discussions/{{ d.discussion_id }}" hx-target="#thread" hx-swap="innerHTML">
+  <input class="form-control mb-1" name="title" value="{{ d.title }}" required>
+  <textarea class="form-control mb-1" name="body" rows="3" required>{{ d.body }}</textarea>
+  <button class="btn btn-sm btn-outline-primary" type="submit">Save</button>
+</form>
+{% endif %}
+{% if d.author_user_id == current_user.user_id or staff %}
+<button class="btn btn-sm btn-outline-danger mt-2" hx-delete="/discussions/{{ d.discussion_id }}"
+        hx-confirm="Delete this discussion{% if thread.children %} and all its comments{% endif %}?">Delete discussion</button>
+{% endif %}
+
+<h2 class="h6 mt-4">Comments</h2>
+{{ comment_tree(None) }}
+<form class="mt-3" hx-post="/discussions/{{ d.discussion_id }}/comments" hx-target="#thread" hx-swap="innerHTML">
+  <textarea class="form-control mb-1" name="body" rows="2" placeholder="Add a comment (Markdown)" required></textarea>
+  <button class="btn btn-sm btn-primary" type="submit">Comment</button>
+</form>
