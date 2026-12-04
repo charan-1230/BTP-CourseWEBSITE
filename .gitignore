@@ -1,6 +1,28 @@
-# environment variables
+# secrets / local config
 .env
+.env.*
+!.env.example
 
-# python cache
+# python
 __pycache__/
-*.pyc
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# virtual environments
+.venv/
+venv/
+env/
+
+# editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# logs / local artifacts
+*.log

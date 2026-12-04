@@ -8,6 +8,8 @@
 
 This document supersedes the previous 20-entity database design. It is a logical design, not executable DDL. Source precedence: `changes.txt` overrides earlier requirements and schema choices where they conflict. The original course website requirements remain in force otherwise. The relevant project discussion confirms threaded replies, shared current grading, paper/module simplification and centralized auditing.
 
+> **Audit decision (2026-12-04, final):** backend audit logging is **not** implemented in the initial versions. The `AuditLog` table is created (empty) so the database supports future auditing. Every statement below that says an operation "is audited" or "must be audited" (sections 4.7–4.18, 10.1, 10.7–10.9, 11, 12, 13, 17.4, 19.3 rules B1, B15, B25) describes **future** behaviour and is deferred. Section 16 item 4 already said the same.
+
 ## 1. Requirements covered
 
 ### 1.1 Existing requirements retained
@@ -1181,7 +1183,7 @@ The database cannot express these (they cross tables, depend on who is logged in
 
 | # | Area | Rule the service must enforce |
 |---|---|---|
-| B1 | Roles | Only a professor adds or removes TAs. Role changes are audited. |
+| B1 | Roles | Only a professor adds or removes TAs. (Role-change audit deferred, see B25.) |
 | B2 | Roles | Only a student may submit a summary, raise an objection or be a student reviewer target. A TA cannot be a student in the course. |
 | B3 | Roles | `reviewer_user_id` must be a TA or the professor. Only the professor may set the `faculty_override_*` columns. |
 | B4 | Users | A deactivated user (`is_active = false`) cannot log in and cannot create new content. Their history stays. |
@@ -1195,7 +1197,7 @@ The database cannot express these (they cross tables, depend on who is logged in
 | B12 | Discussions | An author deletes their own discussion only if nobody else commented, and their own comment only if it has no replies. Instructors may delete any (17.4.3, 17.4.4). |
 | B13 | Submissions | A summary can be edited only while `submission_enabled` is true, before `submission_deadline` (NULL means no deadline), and never after grading (R9). |
 | B14 | Reviews | A published review can never be unpublished. |
-| B15 | Reviews | Publishing requires a base grade (the database also checks this). Publishing and the objection deadline are set by a TA or the professor, and every set or extension is audited. A review published with no `objection_deadline` simply never opens objections. |
+| B15 | Reviews | Publishing requires a base grade (the database also checks this). Publishing and the objection deadline are set by a TA or the professor, (audit of each set or extension is deferred, see B25). A review published with no `objection_deadline` simply never opens objections. |
 | B16 | Reviews | A grade write is an upsert on the target (`INSERT ... ON CONFLICT (target) DO UPDATE`) that replaces `reviewer_user_id` and `reviewed_at`. A TA edit never clears an override. |
 | B17 | Objections | Only a student, only on a published review, before `objection_deadline`, and only if eligible for the item: own summary, own feedback, own proposal, or for a term paper the owner or an active collaborator. |
 | B18 | Objections | Only the author deletes their own pending objection. Only the professor resolves. Resolved objections are never deleted. |
@@ -1205,7 +1207,7 @@ The database cannot express these (they cross tables, depend on who is logged in
 | B22 | Collaboration | Only the owner resolves requests. Accepting creates or reactivates the membership in the same transaction. Removing sets `removed`, withdrawing sets `withdrawn`, and rejoining updates the existing row. |
 | B23 | Collaboration | A requester may delete only their own pending request. |
 | B24 | Feedback and votes | Nobody upvotes their own feedback. Feedback is edited or deleted only while ungraded. |
-| B25 | Audit | The application writes audit events in the same transaction as the change. No update or delete of `AuditLog` (the database also denies this to `general_user`). Never log secrets. |
+| B25 | Audit | **DEFERRED (future work): the backend does not write audit events in the initial versions; the table exists for future use.** When implemented: the application writes audit events in the same transaction as the change. No update or delete of `AuditLog` (the database also denies this to `general_user`). Never log secrets. |
 | B26 | General | Every refused delete returns a friendly message (R7). Every URL and Markdown field is validated, escaped and rendered safely. Length limits listed in 18.2 ("App limit") are checked in the service. |
 
 ### 19.4 Other development decisions
