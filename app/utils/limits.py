@@ -1,6 +1,9 @@
 """Application-level length limits (design doc section 18.2, "App limit"). One place to change them."""
 
+MODULE_NAME = 200
 MODULE_DESCRIPTION = 2_000
+PAPER_TITLE = 500
+PAPER_ABSTRACT = 5_000
 DISCUSSION_BODY = 10_000
 COMMENT_BODY = 5_000
 SUBMISSION_CONTENT = 20_000

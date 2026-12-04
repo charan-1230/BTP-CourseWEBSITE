@@ -206,6 +206,8 @@ For V1, I suggest provisioning student accounts through a development or adminis
 
 **Backend rules:** B6, B7, B8.
 
+**Decided surface (minimal):** 5 routes (`GET /modules`, `POST /modules`, `POST /modules/{id}` for name/description/lock, `POST /modules/{id}/move` with up/down, `DELETE /modules/{id}`). Any logged-in user can view; only TA/professor write (B6). **B7 in this phase:** `ordering_locked` is enforced by the backend (the database has no lock support): a locked module cannot be moved, cannot be swapped past by a neighbour, and cannot be deleted. Phase 4 applies the same flag to papers (add, move, reorder, delete on source and destination module). B8: new module at max+1, swap on move, renumber on delete, serialised per semester with an advisory lock.
+
 **Why before research papers?**
 
 According to the finalized database design, every research paper must belong to exactly one course module.
@@ -230,6 +232,8 @@ This is also a relatively simple module that helps establish the implementation 
 **Database tables:** `research_papers`, `course_modules`
 
 **Backend rules:** B6–B10.
+
+**Decided surface (minimal):** 5 routes (`GET /papers/{id}`, `POST /modules/{id}/papers`, `POST /papers/{id}`, `POST /papers/{id}/move` with `direction` (reorder) or `module_id` (move), `DELETE /papers/{id}`). Papers are listed inside `GET /modules`, so no list route. Anyone logged in views; only TA/professor write (B6). B7: a locked module refuses add, reorder, delete and move (source and destination); metadata edits stay allowed. B8: append at count+1, swap (both swapped papers get `placed_by_user_id`/`placed_at` updated, as does a cross-module move), renumber on delete/move, under the shared per-semester advisory lock. B9: bare lowercase DOI, unique per semester. B10: delete refused when any submission is graded; the confirm text shows cascade counts. `submission_enabled`/`submission_deadline` are edited in Phase 6.
 
 **Not included:** Topic-based research paper discovery and automatic ordering API integration.
 

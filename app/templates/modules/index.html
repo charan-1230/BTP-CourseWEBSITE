@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Modules{% endblock %}
+{% block content %}
+<h1 class="h4 mb-3">Course modules</h1>
+{% if current_user.role in ("professor", "TA") %}
+<form class="row g-2 mb-4" hx-post="/modules" hx-target="#modules-table" hx-swap="outerHTML">
+  <div class="col-md-4"><input class="form-control" name="module_name" placeholder="Module name" required></div>
+  <div class="col-md-5"><input class="form-control" name="module_description" placeholder="Description (Markdown, optional)"></div>
+  <div class="col-md-2"><button class="btn btn-primary" type="submit">Add module</button></div>
+</form>
+{% endif %}
+{% include "modules/_table.html" %}
+{% endblock %}

@@ -52,6 +52,9 @@ Start each phase from its list; every rule needs a service check and a test. B26
 | 9 Collaboration | B21, B22, B23 |
 | Reviews, objections, feedback (when built) | B3, B14-B18, B24 |
 
+## Ordered lists (modules, and papers inside a module)
+`services/modules.py` is the reference feature: copy its layout. For anything with a gap-free order: append at `count+1`; move by swapping with the neighbour; renumber `1..n` after a delete; do it all in one `transaction(db)` after `repo.lock_ordering(...)` (a transaction-level advisory lock, needed because the DB has no unique on the order column). `ordering_locked` is enforced only by the service (B7): check it before any change to the locked item or its neighbours. `services/papers.py` follows the same recipe with one shared advisory lock per semester; moving between lists = renumber the source, append to the destination, and check the lock on both.
+
 ## Auth, session and CSRF
 - Routes get the user only through `Depends(get_current_user)` or `Depends(require_role("professor", "TA"))` from `app/routers/deps.py`. Never read the session or passwords elsewhere; only `services/auth.py` knows about passwords (so IIIT CAS can replace it later).
 - The user is re-loaded each request: deactivation (B4) or a `CURRENT_SEMESTER` change ends sessions immediately.
