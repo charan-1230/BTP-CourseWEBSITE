@@ -171,7 +171,7 @@ Results: 255 of 255 feature tests pass (the design doc 19.4 still says 251; the 
 
 ## 9. Repository state
 
-Branch `main`. Last commit: `5f6ba28 implemented the initial database and updated the docs`. Untracked: `app/`, `scripts/`, `tests/` (empty folders with `.gitkeep`).
+Branch `main`. Backend phases 0 (foundation), 1 (auth) and 2 (users) are implemented; see `docs/CONVENTIONS.md` for the current layout. `scripts/` has `bootstrap_professor.py` and `provision_users.py`; `purge_semester` is still to be written. The tree below is the original plan.
 
 ```
 app/
@@ -205,6 +205,7 @@ pytest should run against a separate test database or a scratch schema, not the 
 - Plan first, then execute, for any larger task.
 - Do not execute against the DB, commit, or change schema, roles or grants unless asked.
 - Report faithfully, including failures. Keep changes minimal.
+- Engineering principles for all phases: (1) easy to maintain, extend and understand; (2) write the minimal code that satisfies the requirement (details in `docs/CONVENTIONS.md`).
 - Explain choices where a default was picked, and wait for confirmation on anything that changes a decision above.
 
 ## 12. Still open or deferred
@@ -214,5 +215,5 @@ pytest should run against a separate test database or a scratch schema, not the 
 - Backend implementation: waiting for an explicit go-ahead.
 - Hosting of the paper-ordering service: deferred (placeholder now).
 - IIIT central auth: last step.
-- `scripts/` purge script and professor bootstrap script: not written.
+- `scripts/` purge script: not written (the professor bootstrap and student provisioning scripts exist).
 - Git: nothing from the backend phase is committed.

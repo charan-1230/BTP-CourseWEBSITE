@@ -38,7 +38,7 @@ Copy `.env.example` to `.env` (git-ignored) and edit it.
 | Key | Meaning |
 |---|---|
 | `APP_ENV` | `development`, `test` or `production` |
-| `SECRET_KEY` | random string used to sign sessions. Generate: `python -c "import secrets;print(secrets.token_urlsafe(48))"` |
+| `SECRET_KEY` | random string used to sign session cookies (use a long random value in production; changing it logs everyone out). Login needs a user with a password; the Phase 2 scripts create them. Generate: `python -c "import secrets;print(secrets.token_urlsafe(48))"` |
 | `DATABASE_URL` | app runtime connection, role `general_user` |
 | `MIGRATION_DATABASE_URL` | Alembic connection, role `admin` |
 | `TEST_DATABASE_URL` | pytest database (`course_test`). Its name must contain `test`; it is wiped on every test session |
@@ -55,6 +55,14 @@ URLs may start with `postgresql://`; the code selects the `psycopg2` driver itse
 uvicorn app.main:app --reload          # http://127.0.0.1:8000/health  and  /docs
 pytest                                 # unit + API tests; DB tests need TEST_DATABASE_URL
 ```
+
+## 4a. Create users (run from the repo root, venv active)
+There is no public registration. Accounts are created for `CURRENT_SEMESTER`:
+```bash
+python -m scripts.bootstrap_professor --name "Prof Name" --email prof@iiit.ac.in   # asks for a password (min 8 chars); one professor per semester
+python -m scripts.provision_users students.csv                                     # CSV header: full_name,email
+```
+`provision_users` prints `email,password` for each new student: hand these out privately and do not commit the output. The professor adds TAs in the app at `/users`; the temporary password is shown once. (Windows: same commands; use `py -m scripts...` if `python` is not on PATH.)
 
 ## 5. Alembic (migrations)
 

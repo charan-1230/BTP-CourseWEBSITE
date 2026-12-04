@@ -1,0 +1,21 @@
+<div id="users-table">
+  {% if new_password %}
+  <div class="alert alert-success">TA {{ new_email }} created. Temporary password (shown once): <code>{{ new_password }}</code></div>
+  {% endif %}
+  <table class="table table-sm align-middle">
+    <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th></th></tr></thead>
+    <tbody>
+    {% for u in users %}
+      <tr>
+        <td>{{ u.full_name }}</td><td>{{ u.email }}</td><td>{{ u.role }}</td>
+        <td>{{ "Active" if u.is_active else "Deactivated" }}</td>
+        <td>{% if u.user_id != current_user.user_id %}
+          <button class="btn btn-sm btn-outline-secondary" hx-post="/users/{{ u.user_id }}/active"
+                  hx-vals='{"active": "{{ "false" if u.is_active else "true" }}"}'
+                  hx-target="#users-table" hx-swap="outerHTML">{{ "Deactivate" if u.is_active else "Reactivate" }}</button>
+        {% endif %}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>

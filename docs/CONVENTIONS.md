@@ -1,5 +1,9 @@
 # Code conventions and how to extend the project
 
+## Engineering principles (apply to every phase)
+1. **Easy to maintain, extend and understand.** One file per feature per layer, thin routers, business rules only in services, names that say what the code does, comments only for the non-obvious "why".
+2. **Write the minimal code that satisfies the requirement.** No speculative options, abstractions or extra layers. Add generality only when a second real use appears. Prefer reusing what exists in `core/` and `utils/`. Build the smallest number of routes that covers the requirement (for example one toggle route for activate and deactivate).
+
 ## Layers (modular monolith)
 `routers → services → repositories → models`. Imports only go downward; `tests/unit/test_layering.py` fails if a lower layer imports a higher one.
 
@@ -21,6 +25,8 @@ Because every layer has one file per feature, developers on different features r
 
 ## Rules
 - Primary keys are `GENERATED ALWAYS` identity: never insert an id.
+- Authorization is checked in the service with `services.auth.ensure_role(actor, ...)`, first thing (B1, B2, B3, B6...). Routers may also use `require_role` for coarse gating, but the service check is the authority.
+- Scripts in `scripts/` are thin CLIs (run as `python -m scripts.<name>`) that call service functions; no rules live in them.
 - Services own the transaction: `with transaction(db): ...`. Do not call `commit()` elsewhere.
 - Refuse in the service with a friendly `AppError`; the DB constraint is only the safety net. A raw `IntegrityError` is translated in `core/error_handlers.py`.
 - Check permissions first, then preconditions, then write (R8).
@@ -29,3 +35,25 @@ Because every layer has one file per feature, developers on different features r
 - Audit logging is deferred: do not write to `audit_logs`.
 - Schema changes need an Alembic migration plus an update to `db/init_db.sql` and the design doc, and only when the project owner asks.
 - Tests never touch the real `course` database; they use `course_test`.
+
+## Backend rules per phase
+Start each phase from its list; every rule needs a service check and a test. B26 (friendly refusals, URL/Markdown validation, length limits) applies in every phase. B25 (audit) is deferred.
+
+| Phase | Rules |
+|---|---|
+| 1 Auth | B4, B5 (+ `require_role` mechanism used for B2, B3, B6) |
+| 2 Users | B1, B4, B5 |
+| 3 Modules | B6, B7, B8 |
+| 4 Papers | B6-B10 |
+| 5 Discussions | B11, B12 |
+| 6 Submissions | B2, B13, B20 |
+| 7 Proposals | B19, B20, B26 |
+| 8 Term papers | B19, B20 |
+| 9 Collaboration | B21, B22, B23 |
+| Reviews, objections, feedback (when built) | B3, B14-B18, B24 |
+
+## Auth, session and CSRF
+- Routes get the user only through `Depends(get_current_user)` or `Depends(require_role("professor", "TA"))` from `app/routers/deps.py`. Never read the session or passwords elsewhere; only `services/auth.py` knows about passwords (so IIIT CAS can replace it later).
+- The user is re-loaded each request: deactivation (B4) or a `CURRENT_SEMESTER` change ends sessions immediately.
+- CSRF is global: every POST/PUT/PATCH/DELETE needs the session token, sent by HTMX automatically (`hx-headers` on `<body>`) or as a hidden `csrf_token` field in plain forms.
+- Deferred: login rate limiting, password reset/change, IIIT CAS.

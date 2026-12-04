@@ -11,7 +11,11 @@ pip install -r requirements-dev.txt
 cp .env.example .env                                   # then edit
 uvicorn app.main:app --reload
 ```
+Create the first professor with `python -m scripts.bootstrap_professor --name ... --email ...` (see SETUP section 4a).
+
 Full instructions (database, Windows, tests, Alembic): [docs/SETUP.md](docs/SETUP.md). Code layout and rules: [docs/CONVENTIONS.md](docs/CONVENTIONS.md).
+
+Working principles: easy to maintain/extend/understand, and the minimal code that meets the requirement (see `docs/CONVENTIONS.md`).
 
 ## Documents
 - `docs/PROJECT_CONTEXT_FOR_BACKEND.md`: all decisions so far (start here).

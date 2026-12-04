@@ -1,9 +1,9 @@
 """Maps AppError and database errors to user-friendly responses (HTML, HTMX fragment or JSON)."""
 from fastapi import FastAPI, Request
-from fastapi.responses import HTMLResponse, JSONResponse, Response
+from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse, Response
 from sqlalchemy.exc import IntegrityError
 
-from app.core.exceptions import AppError, Conflict
+from app.core.exceptions import AppError, Conflict, NotAuthenticated
 
 FK_VIOLATION = "23503"
 UNIQUE_VIOLATION = "23505"
@@ -35,6 +35,14 @@ def _escape(text: str) -> str:
 
 
 def register_error_handlers(app: FastAPI) -> None:
+    @app.exception_handler(NotAuthenticated)
+    async def _not_authenticated(request: Request, exc: NotAuthenticated):
+        if request.headers.get("hx-request"):
+            return Response(status_code=401, headers={"HX-Redirect": "/login"})
+        if "text/html" in request.headers.get("accept", ""):
+            return RedirectResponse("/login", status_code=303)
+        return _respond(request, exc.status_code, exc.message)
+
     @app.exception_handler(AppError)
     async def _app_error(request: Request, exc: AppError):
         return _respond(request, exc.status_code, exc.message)

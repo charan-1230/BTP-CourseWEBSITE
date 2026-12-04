@@ -62,3 +62,37 @@ def db(test_engine):
         session.close()
         trans.rollback()
         conn.close()
+
+
+@pytest.fixture()
+def make_user(db):
+    """Create a user (default: active student with password 'pw') in the current semester."""
+    from app.core.config import get_settings
+    from app.core.security import hash_password
+    from app.models import User
+
+    def _make(email="s@example.com", role="student", password="pw", **kw):
+        kw.setdefault("semester", get_settings().current_semester)
+        u = User(full_name="Test User", email=email, role=role,
+                 password_hash=hash_password(password) if password else None, **kw)
+        db.add(u)
+        db.flush()
+        return u
+
+    return _make
+
+
+@pytest.fixture()
+def client(db):
+    """TestClient whose requests use the rolled-back test session."""
+    from fastapi.testclient import TestClient
+
+    from app.core.database import get_db
+    from app.main import app
+
+    app.dependency_overrides[get_db] = lambda: db
+    try:
+        with TestClient(app, follow_redirects=False) as c:
+            yield c
+    finally:
+        app.dependency_overrides.clear()

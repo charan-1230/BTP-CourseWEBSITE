@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Team{% endblock %}
+{% block content %}
+<h1 class="h4 mb-3">Team</h1>
+<form class="row g-2 mb-4" hx-post="/users/tas" hx-target="#users-table" hx-swap="outerHTML">
+  <div class="col-md-4"><input class="form-control" name="full_name" placeholder="TA full name" required></div>
+  <div class="col-md-4"><input class="form-control" name="email" type="email" placeholder="TA email" required></div>
+  <div class="col-md-2"><button class="btn btn-primary" type="submit">Add TA</button></div>
+</form>
+{% include "users/_table.html" %}
+{% endblock %}

@@ -186,6 +186,8 @@ Design authentication so that the temporary login mechanism can later be replace
 
 Once this module is completed, you will have actual professor, TA and student accounts that can be used to develop and test every subsequent module.
 
+**Decided surface (minimal):** 5 routes (`GET /users`, `POST /users/tas`, `POST /users/{id}/active`, `GET /profile`, `POST /profile`) and 2 scripts (`scripts/bootstrap_professor.py`, `scripts/provision_users.py`). Only the professor manages the team (add TA, deactivate/reactivate TA or student); every user edits only their own GitHub username. No role-change endpoint, no password change/reset yet.
+
 For V1, I suggest provisioning student accounts through a development or administrative script rather than implementing a separate public registration system that might become unnecessary after CAS integration.
 
 ## **Phase 3 — Course Module Management**
@@ -427,6 +429,8 @@ Collaboration
 The two tracks have very few functional dependencies on each other in V1, making this a natural division of work.
 
 # **6. Implementation approach within each module**
+
+Two principles apply to every module: the code must be easy to maintain, extend and understand, and it must be the minimal code that satisfies the requirement (see `docs/CONVENTIONS.md`).
 
 Since we have already finalized the layered architecture, I recommend implementing each functional module completely across the layers before moving to the next module.
 
