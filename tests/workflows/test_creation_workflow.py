@@ -1,6 +1,6 @@
 """Research creation, start to finish over HTTP: proposal -> term paper -> collaboration -> clean-up."""
 from app.models import CollaborationRequest, TermPaperCollaborator
-from tests.helpers import first_id, login
+from tests.helpers import created_id, first_id, login
 
 LINK = "https://github.com/team/project"
 
@@ -13,7 +13,7 @@ def test_research_creation_workflow(client, db, make_user):
     # Ann proposes; Bob turns it into a term paper, which marks the proposal taken (B19).
     h = login(client, "ann@example.com")
     r = client.post("/proposals", data={"title": "Idea", "description": "**why**", "reference_links": "https://e.org/ref"}, headers=h)
-    pid = first_id(r"/proposals/(\d+)\"", r.text)
+    pid = created_id(r)
     h = login(client, "bob@example.com")
     r = client.post(f"/proposals/{pid}/term-paper", data={"title": "TP", "github_repo_url": LINK}, headers=h)
     tid = int(r.headers["HX-Redirect"].rsplit("/", 1)[1])

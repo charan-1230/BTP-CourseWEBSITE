@@ -1,11 +1,17 @@
 {% extends "base.html" %}
+{% from "components/_macros.html" import page_header, field %}
 {% block title %}Team{% endblock %}
 {% block content %}
-<h1 class="h4 mb-3">Team</h1>
-<form class="row g-2 mb-4" hx-post="/users/tas" hx-target="#users-table" hx-swap="outerHTML">
-  <div class="col-md-4"><input class="form-control" name="full_name" placeholder="TA full name" required></div>
-  <div class="col-md-4"><input class="form-control" name="email" type="email" placeholder="TA email" required></div>
-  <div class="col-md-2"><button class="btn btn-primary" type="submit">Add TA</button></div>
-</form>
-{% include "users/_table.html" %}
+{{ page_header("Team", "Add teaching assistants and manage who can log in.", "Faculty") }}
+<div class="row g-4">
+  <div class="col-lg-8">{% include "users/_table.html" %}</div>
+  <div class="col-lg-4"><div class="card"><div class="card-body">
+    <h2 class="h5">Add a TA</h2>
+    <form hx-post="/users/tas" hx-target="#users-table" hx-swap="outerHTML" data-reset>
+      {{ field("Full name", "full_name", maxlength=150, required=True) }}
+      {{ field("Email", "email", type="email", maxlength=254, required=True, help="A temporary password is shown once after adding.") }}
+      <button class="btn btn-primary" type="submit">Add TA</button>
+    </form>
+  </div></div></div>
+</div>
 {% endblock %}

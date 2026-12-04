@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"primary-container":"#111c2e","on-error":"#ffffff","on-error-container":"#93000a","surface-container-low":"#f2f3ff","surface-container-highest":"#dae2fd","tertiary-fixed":"#85f8c4","background":"#faf8ff","error-container":"#ffdad6","on-secondary":"#ffffff","on-secondary-fixed-variant":"#0039b5","surface-container-lowest":"#ffffff","surface-container-high":"#e2e7ff","on-background":"#131b2e","on-tertiary":"#ffffff","secondary-container":"#4069f2","on-primary":"#ffffff","primary":"#091426","outline-variant":"#c5c6cd","surface-container":"#eaedff","on-tertiary-container":"#069669","on-surface":"#131b2e","on-primary-fixed-variant":"#3d475b","inverse-primary":"#bcc7df","primary-fixed":"#d8e2fc","on-primary-container":"#7a849b","surface-bright":"#faf8ff","on-surface-variant":"#45474c","surface-tint":"#545f74","on-secondary-container":"#fffbff","error":"#ba1a1a","outline":"#75777d","tertiary":"#00190e","secondary":"#1d4ed8","surface-dim":"#d2d9f4","secondary-fixed":"#dce1ff","on-primary-fixed":"#111c2e","inverse-surface":"#283044","on-tertiary-fixed":"#002114","surface":"#faf8ff","inverse-on-surface":"#eef0ff","on-secondary-fixed":"#001551","tertiary-fixed-dim":"#68dba9","primary-fixed-dim":"#bcc7df","on-tertiary-fixed-variant":"#005137","surface-variant":"#dae2fd","tertiary-container":"#002114","secondary-fixed-dim":"#b7c4ff"},borderRadius:{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},spacing:{"margin-sm":"1rem","space-2xl":"3rem","space-lg":"1.5rem","space-xl":"2rem","margin":"2rem","gutter":"1.5rem","space-xxs":"0.125rem","space-md":"1rem","space-sm":"0.5rem","gutter-sm":"1rem","space-xs":"0.25rem"},fontFamily:{"mono-data":["JetBrains Mono"],"headline-lg":["Newsreader"],"headline-sm":["Newsreader"],"headline-lg-mobile":["Newsreader"],"display-lg-mobile":["Newsreader"],"body-md":["Inter"],"headline-md":["Newsreader"],"body-editorial-lg":["Newsreader"],"label-sm":["Inter"],"body-lg":["Inter"],"label-md":["Inter"],"body-sm":["Inter"],"display-lg":["Newsreader"]},fontSize:{"mono-data":["12px",{"lineHeight":"16px","fontWeight":"400"}],"headline-lg":["32px",{"lineHeight":"40px","letterSpacing":"-0.015em","fontWeight":"600"}],"headline-sm":["20px",{"lineHeight":"28px","fontWeight":"600"}],"headline-lg-mobile":["26px",{"lineHeight":"34px","letterSpacing":"-0.01em","fontWeight":"600"}],"display-lg-mobile":["32px",{"lineHeight":"40px","letterSpacing":"-0.015em","fontWeight":"500"}],"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}],"headline-md":["24px",{"lineHeight":"32px","letterSpacing":"-0.01em","fontWeight":"600"}],"body-editorial-lg":["18px",{"lineHeight":"28px","fontWeight":"400"}],"label-sm":["11px",{"lineHeight":"16px","letterSpacing":"0.03em","fontWeight":"600"}],"body-lg":["16px",{"lineHeight":"24px","fontWeight":"400"}],"label-md":["13px",{"lineHeight":"18px","letterSpacing":"0.01em","fontWeight":"600"}],"body-sm":["12px",{"lineHeight":"16px","fontWeight":"400"}],"display-lg":["44px",{"lineHeight":"52px","letterSpacing":"-0.02em","fontWeight":"500"}]}}}};</script></head><body class="bg-surface font-body-md text-on-surface antialiased selection:bg-secondary-fixed selection:text-on-secondary-fixed"><header class="fixed top-0 left-0 w-full z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.03)]"><div class="h-28 max-w-7xl mx-auto px-margin"><div class="h-16 flex items-center justify-between"><div class="flex items-center gap-space-lg"><div class="flex flex-col"><span class="font-headline-md text-headline-md font-semibold text-primary leading-none tracking-tight">ScholarPulse</span><span class="font-mono-data text-mono-data text-on-surface-variant tracking-wider uppercase mt-space-xxs">CS 8803: Advanced Systems &amp; AI</span></div><nav class="hidden xl:flex items-center gap-space-xs" data-active-classes="bg-surface-container-high text-primary font-semibold shadow-sm"><a class="px-space-sm py-space-xs rounded font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" data-path="student-research-study" href="#">Student Research Study</a><a class="px-space-sm py-space-xs rounded font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" data-path="research-proposals" href="#">Research Proposals</a><a class="px-space-sm py-space-xs rounded font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" data-path="term-papers" href="#">Term Papers</a><a class="px-space-sm py-space-xs rounded font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors inline-flex items-center gap-space-xs" data-path="ta-management" href="#">TA Management<span class="px-1.5 py-0.5 rounded font-mono-data text-[10px] uppercase bg-surface-container-highest text-on-primary-container tracking-wider">FACULTY</span></a><a class="px-space-sm py-space-xs rounded font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" data-path="faculty-objections" href="#">Faculty Objections<span class="px-1.5 py-0.5 rounded font-mono-data text-[10px] uppercase bg-secondary-fixed text-on-secondary-fixed font-semibold tracking-wider">FACULTY</span></a></nav></div><div class="flex items-center gap-space-md"><div class="hidden sm:inline-flex p-space-xxs rounded bg-surface-container"><button class="px-space-sm py-space-xs rounded bg-surface-container-lowest text-primary shadow-sm font-label-sm text-label-sm font-semibold transition-all flex items-center gap-1.5" type="button"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>Faculty View • Prof. Eleanor Vance</button><button class="px-space-sm py-space-xs rounded text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm transition-colors" type="button">Student View</button></div><div class="flex items-center gap-space-xs pl-space-xs"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><span class="material-symbols-outlined text-on-surface-variant text-[18px] cursor-pointer hover:text-on-surface">expand_more</span></div></div></div><div class="h-12 flex items-center justify-between bg-surface-container-low/60 rounded px-space-md"><div class="flex items-center gap-space-xs font-mono-data text-mono-data text-on-surface-variant"><span class="hover:text-on-surface cursor-pointer">Faculty Portal</span><span>/</span><span class="hover:text-on-surface cursor-pointer">Course Administration</span><span>/</span><span class="text-primary font-semibold">Faculty Objections</span></div><div class="flex items-center gap-space-md"><span class="inline-flex items-center gap-1.5 px-space-sm py-space-xxs rounded-full bg-secondary-fixed text-on-secondary-fixed font-mono-data text-[11px] font-semibold tracking-wide"><span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span>FACULTY AUTHORIZATION REQUIRED</span><span class="font-mono-data text-mono-data text-on-surface-variant">Term: Fall 2025</span></div></div></div></header><main class="w-full pt-28 bg-surface"><div class="flex flex-col w-full">
+<div class="max-w-7xl mx-auto w-full px-margin py-space-xl flex flex-col gap-space-xl">
+<!-- Top Meta Strip & Breadcrumb Recall -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<div class="flex flex-wrap items-center gap-space-xs font-mono-data text-mono-data text-on-surface-variant">
+<span class="hover:text-primary cursor-pointer transition-colors">Faculty Portal</span>
+<span>/</span>
+<span class="hover:text-primary cursor-pointer transition-colors">Faculty Objections</span>
+<span>/</span>
+<span class="text-primary font-semibold">Review: Feedback Dossier #SP-8803-04</span>
+</div>
+<div class="flex flex-wrap items-center gap-space-xs pt-space-xs">
+<span class="inline-flex items-center gap-1.5 px-space-sm py-space-xxs rounded bg-amber-100 text-amber-950 font-mono-data text-label-sm font-semibold tracking-wider uppercase">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-600"></span>Student Feedback Objection
+          </span>
+<span class="px-space-sm py-space-xxs rounded bg-surface-container font-mono-data text-label-sm text-on-surface-variant font-medium tracking-wide">
+            DOSSIER #SP-8803-04
+          </span>
+<span class="inline-flex items-center gap-1 px-space-sm py-space-xxs rounded bg-secondary-fixed text-on-secondary-fixed font-mono-data text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[14px]">gavel</span>Under Faculty Adjudication
+          </span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-primary font-semibold tracking-tight mt-space-xs">
+          Student Feedback Objection Review: Peer Critique on Proposal REF-2024-RD09
+        </h1>
+</div>
+<!-- Quick Context Faculty Badge -->
+<div class="flex items-center gap-space-sm bg-surface-container-lowest px-space-md py-space-sm rounded shadow-sm self-start md:self-auto shrink-0">
+<div class="w-9 h-9 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-mono-data font-semibold text-body-sm">
+          EV
+        </div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-primary leading-tight">Prof. Eleanor Vance</span>
+<span class="font-mono-data text-[11px] text-on-surface-variant">Sole Adjudicator · Fall 2025</span>
+</div>
+</div>
+</div>
+<!-- Executive Metadata Matrix -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter bg-surface-container-lowest p-space-lg rounded shadow-sm">
+<div class="flex items-start gap-space-sm">
+<div class="w-8 h-8 rounded bg-surface-container flex items-center justify-center shrink-0 text-primary">
+<span class="material-symbols-outlined text-[20px]">person_edit</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-mono-data text-[11px] uppercase tracking-wider text-on-surface-variant">Feedback Author</span>
+<span class="font-label-md text-label-md text-primary truncate font-semibold">Elena Rostova</span>
+<span class="font-mono-data text-mono-data text-on-surface-variant truncate">GTID: #90348211 · Ph.D. Track</span>
+</div>
+</div>
+<div class="flex items-start gap-space-sm">
+<div class="w-8 h-8 rounded bg-surface-container flex items-center justify-center shrink-0 text-primary">
+<span class="material-symbols-outlined text-[20px]">assignment_turned_in</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-mono-data text-[11px] uppercase tracking-wider text-on-surface-variant">Target Research Proposal</span>
+<span class="font-label-md text-label-md text-primary truncate font-semibold">REF-2024-RD09</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Disaggregated Log Replication (Marcus Chen)</span>
+</div>
+</div>
+<div class="flex items-start gap-space-sm">
+<div class="w-8 h-8 rounded bg-surface-container flex items-center justify-center shrink-0 text-primary">
+<span class="material-symbols-outlined text-[20px]">history_edu</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-mono-data text-[11px] uppercase tracking-wider text-on-surface-variant">Grading Authority &amp; Contest Date</span>
+<span class="font-label-md text-label-md text-primary truncate font-semibold">David Kim (Graduate TA)</span>
+<span class="font-mono-data text-mono-data text-on-surface-variant">Contested: Oct 26, 2025 · 14:18 EST</span>
+</div>
+</div>
+</div>
+<!-- 4 STRUCTURED PILLARS LAYOUT (Desktop 8+4 Asymmetric Split) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+<!-- Primary Stream (Pillars 1, 2, 3) -->
+<div class="lg:col-span-8 flex flex-col gap-space-xl">
+<!-- PILLAR 1: Student Feedback & Associated Research Proposal Context -->
+<section class="flex flex-col bg-surface-container-lowest rounded shadow-sm overflow-hidden">
+<div class="flex items-center justify-between px-space-lg py-space-md bg-surface-container-low/70">
+<div class="flex items-center gap-space-sm">
+<span class="font-mono-data text-label-sm font-semibold text-secondary px-space-xs py-space-xxs rounded bg-secondary-fixed">PILLAR 01</span>
+<h2 class="font-headline-sm text-headline-sm text-primary font-semibold">
+                Student Feedback &amp; Associated Proposal Context
+              </h2>
+</div>
+<span class="font-mono-data text-mono-data text-on-surface-variant">Scope: Peer Review Audit</span>
+</div>
+<div class="p-space-lg flex flex-col gap-space-lg">
+<!-- Section A: Associated Research Proposal Context -->
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-mono-data text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold">
+                  Section A · Target Research Proposal Excerpt
+                </span>
+<span class="font-mono-data text-mono-data text-on-surface-variant">Author: Marcus Chen (MS Thesis Track)</span>
+</div>
+<div class="bg-surface-container-low p-space-md rounded flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[18px]">menu_book</span>
+<span class="font-label-md text-label-md text-primary font-semibold">
+                      "Disaggregated Log Replication via NVMe-oF in Shared-Nothing Storage Architecture"
+                    </span>
+</div>
+<span class="px-space-xs py-space-xxs rounded bg-surface-container-highest text-primary font-mono-data text-[10px] font-semibold">
+                    REF-2024-RD09
+                  </span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant italic pl-space-md mt-space-xs">
+                  "Section 5.2 — Hardware Benchmarks &amp; DMA Burst Sizing: Primary replication buffers are mapped across RDMA over Converged Ethernet (RoCEv2) adapters directly servicing remote NVMe SSD rings. Sizing assumes uniform transmission queues under sustained PCIe bus saturation."
+                </p>
+</div>
+</div>
+<!-- Section B: Complete Submitted Student Feedback -->
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-mono-data text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold">
+                  Section B · Verbatim Student Critique
+                </span>
+<span class="inline-flex items-center gap-1 font-mono-data text-label-sm text-on-tertiary-container px-space-xs py-space-xxs rounded bg-tertiary-fixed font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-on-tertiary-container"></span>Student · Quality: Excellent
+                </span>
+</div>
+<div class="p-space-md rounded bg-surface-container-lowest shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-md text-label-md text-primary font-semibold">Elena Rostova</span>
+<span class="font-mono-data text-mono-data text-on-surface-variant">• Oct 21, 2025 at 21:04</span>
+</div>
+<div class="flex items-center gap-1 font-mono-data text-label-sm text-primary px-space-xs py-space-xxs rounded bg-surface-container">
+<span class="material-symbols-outlined text-[14px] text-secondary">thumb_up</span>
+<span>5 peer endorsements</span>
+</div>
+</div>
+<blockquote class="font-body-editorial-lg text-body-editorial-lg text-primary pl-space-md leading-relaxed">
+                  “While the zero-copy RDMA protocol is elegant, how does the NVMe-oF controller prevent head-of-line blocking under bursty DMA write spikes? On dual-socket PCIe Gen5 systems, memory bus contention on the remote NUMA node often introduces p99.9 latency tail spikes. I recommend adding a PCIe DMA burst tail latency counter and benchmarking with varying buffer queue depths.”
+                </blockquote>
+<div class="p-space-sm rounded bg-surface-container-high/60 flex items-center justify-between text-body-sm text-on-surface">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[18px]">verified</span>
+<span class="font-label-md text-label-md text-primary font-semibold">Proposal Author Acknowledgment</span>
+</div>
+<span class="font-mono-data text-mono-data text-secondary font-medium">
+                    Feedback Integration: Accepted in v2 proposal update by Marcus Chen
+                  </span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- PILLAR 2: TA Evaluation & Feedback Score Breakdown -->
+<section class="flex flex-col bg-surface-container-lowest rounded shadow-sm overflow-hidden">
+<div class="flex items-center justify-between px-space-lg py-space-md bg-surface-container-low/70">
+<div class="flex items-center gap-space-sm">
+<span class="font-mono-data text-label-sm font-semibold text-secondary px-space-xs py-space-xxs rounded bg-secondary-fixed">PILLAR 02</span>
+<h2 class="font-headline-sm text-headline-sm text-primary font-semibold">
+                TA Evaluation &amp; Feedback Score Breakdown
+              </h2>
+</div>
+<span class="font-mono-data text-mono-data text-on-surface-variant">Graded: Oct 24, 2025</span>
+</div>
+<div class="p-space-lg flex flex-col gap-space-md">
+<!-- Score Card Summary -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter bg-surface-container-low p-space-md rounded">
+<div class="flex flex-col">
+<span class="font-mono-data text-label-sm uppercase tracking-wider text-on-surface-variant">TA Score Assigned</span>
+<div class="flex items-baseline gap-space-xxs mt-space-xxs">
+<span class="font-display-lg text-display-lg text-primary font-semibold">8.5</span>
+<span class="font-headline-sm text-headline-sm text-on-surface-variant">/ 10 pts</span>
+</div>
+</div>
+<div class="flex flex-col">
+<span class="font-mono-data text-label-sm uppercase tracking-wider text-on-surface-variant">Rubric Assessment</span>
+<span class="font-headline-sm text-headline-sm text-primary font-semibold mt-space-xxs">Proficient</span>
+<span class="font-mono-data text-mono-data text-on-surface-variant">Penalty applied: -1.5 pts</span>
+</div>
+<div class="flex flex-col">
+<span class="font-mono-data text-label-sm uppercase tracking-wider text-on-surface-variant">Historical Author Rating</span>
+<div class="mt-space-xxs">
+<span class="inline-flex items-center gap-1 font-mono-data text-label-sm text-on-tertiary-container px-space-sm py-space-xxs rounded bg-tertiary-fixed font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-on-tertiary-container"></span>Excellent Standing
+                  </span>
+</div>
+<span class="font-mono-data text-mono-data text-on-surface-variant mt-1">Elena Rostova (Avg: 9.8/10)</span>
+</div>
+</div>
+<!-- Grader Official Note -->
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-xs font-mono-data text-label-sm text-on-surface-variant uppercase font-semibold">
+<span class="material-symbols-outlined text-[16px]">rate_review</span>
+<span>TA Written Feedback / Grader Note · David Kim</span>
+</div>
+<div class="p-space-md rounded bg-surface-container-low/40">
+<p class="font-body-editorial-lg text-body-editorial-lg text-on-surface leading-relaxed">
+                  “David Kim rated my peer critique 8.5/10 stating that my question regarding PCIe Gen5 DMA burst tail latency was 'generic and lacked a concrete hardware verification proposal'.”
+                </p>
+</div>
+</div>
+</div>
+</section>
+<!-- PILLAR 3: Student Objection -->
+<section class="flex flex-col bg-surface-container-lowest rounded shadow-sm overflow-hidden">
+<div class="flex items-center justify-between px-space-lg py-space-md bg-amber-50/80">
+<div class="flex items-center gap-space-sm">
+<span class="font-mono-data text-label-sm font-semibold text-amber-900 px-space-xs py-space-xxs rounded bg-amber-200">PILLAR 03</span>
+<h2 class="font-headline-sm text-headline-sm text-primary font-semibold">
+                Student Objection Filing
+              </h2>
+</div>
+<span class="font-mono-data text-mono-data text-amber-900 font-semibold">Form 104-B Contest</span>
+</div>
+<div class="p-space-lg flex flex-col gap-space-md">
+<!-- Objection Header Details -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm p-space-md rounded bg-amber-50/40">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-amber-700 text-[24px]">flag</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-primary font-semibold">Contested Delta Claim</span>
+<span class="font-mono-data text-mono-data text-on-surface-variant">Challenging TA Penalty of -1.5 Points</span>
+</div>
+</div>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-mono-data text-label-md text-error font-semibold">-1.5 pts</span>
+<span class="font-mono-data text-mono-data text-on-surface-variant">→</span>
+<span class="font-headline-sm text-headline-sm text-primary font-bold">10.0 / 10 pts Requested</span>
+</div>
+</div>
+<!-- Student Stated Justification -->
+<div class="flex flex-col gap-space-xs">
+<span class="font-mono-data text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold">
+                Elena Rostova's Formal Objection Statement
+              </span>
+<div class="p-space-md rounded bg-surface-container-low flex flex-col gap-space-sm">
+<p class="font-body-editorial-lg text-body-editorial-lg text-primary leading-relaxed">
+                  “David Kim rated my peer critique 8.5/10 stating that my question regarding PCIe Gen5 DMA burst tail latency was 'generic.' My comment explicitly cited page 4 hardware counters and proposed a specific benchmark fix, which author Marcus Chen acknowledged and incorporated into Section 5 of the revised proposal. Since the feedback materially improved the research proposal and provided actionable benchmarking guidance, a 1.5-point penalty for being 'generic' is unwarranted. I request a re-grade to 10/10.”
+                </p>
+<div class="flex items-center gap-space-xs pt-space-xs font-mono-data text-mono-data text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-tertiary">check_circle</span>
+<span>Cross-referenced with Proposal Revision Diff #RD09-V2 (lines 280-312)</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Secondary Governance Sidebar: PILLAR 4 (Sticky Adjudication Panel) -->
+<div class="lg:col-span-4 flex flex-col gap-space-md sticky top-36">
+<!-- PILLAR 4: Faculty Score Override & Adjudication Controls -->
+<section class="flex flex-col bg-surface-container-lowest rounded shadow-md overflow-hidden">
+<div class="px-space-lg py-space-md bg-primary-container text-on-primary flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary-fixed text-[20px]">balance</span>
+<h2 class="font-headline-sm text-headline-sm text-on-primary font-semibold">
+                Faculty Adjudication
+              </h2>
+</div>
+<span class="font-mono-data text-[11px] uppercase tracking-wider text-secondary-fixed">PILLAR 04</span>
+</div>
+<form class="p-space-lg flex flex-col gap-space-lg" id="adjudicationForm" onsubmit="event.preventDefault(); handlePublish();">
+<!-- Current Baseline Summary -->
+<div class="p-space-md rounded bg-surface-container flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-mono-data text-[11px] uppercase tracking-wider text-on-surface-variant">Original TA Score</span>
+<span class="font-headline-sm text-headline-sm text-primary font-semibold">8.5 / 10 pts</span>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-mono-data text-[11px] uppercase tracking-wider text-on-surface-variant">Requested Grade</span>
+<span class="font-headline-sm text-headline-sm text-secondary font-semibold">10.0 / 10 pts</span>
+</div>
+</div>
+<!-- Adjudication Action Selector -->
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-primary font-semibold">
+                Arbitration Determination
+              </label>
+<div class="flex flex-col gap-space-xs" id="actionOptions">
+<label class="flex items-start gap-space-sm p-space-sm rounded bg-surface-container-high cursor-pointer transition-all">
+<input checked="" class="mt-1 accent-secondary" name="arbitrationAction" onchange="updateScore(10.0)" type="radio" value="full"/>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-primary font-semibold">Grant Full Override</span>
+<span class="font-mono-data text-mono-data text-on-surface-variant">+1.5 pts → 10.0/10 (Full Merit)</span>
+</div>
+</label>
+<label class="flex items-start gap-space-sm p-space-sm rounded bg-surface-container-lowest hover:bg-surface-container-low cursor-pointer transition-all">
+<input class="mt-1 accent-secondary" name="arbitrationAction" onchange="updateScore(9.5)" type="radio" value="partial"/>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-primary font-semibold">Grant Partial Adjustment</span>
+<span class="font-mono-data text-mono-data text-on-surface-variant">+0.5 or +1.0 pt (Compromise)</span>
+</div>
+</label>
+<label class="flex items-start gap-space-sm p-space-sm rounded bg-surface-container-lowest hover:bg-surface-container-low cursor-pointer transition-all">
+<input class="mt-1 accent-secondary" name="arbitrationAction" onchange="updateScore(8.5)" type="radio" value="uphold"/>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-primary font-semibold">Uphold TA Evaluation</span>
+<span class="font-mono-data text-mono-data text-on-surface-variant">Maintain 8.5/10 (Dismiss Objection)</span>
+</div>
+</label>
+</div>
+</div>
+<!-- Override Score Input -->
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-primary font-semibold flex items-center justify-between" for="overrideScore">
+<span>Final Authorized Score</span>
+<span class="font-mono-data text-mono-data text-on-surface-variant">Scale: 0.0 - 10.0</span>
+</label>
+<div class="relative">
+<input class="w-full px-space-md py-space-sm bg-surface-container-low font-mono-data text-headline-sm text-primary font-semibold rounded focus:outline-none focus:ring-1 focus:ring-secondary" id="overrideScore" max="10" min="0" step="0.1" type="number" value="10.0"/>
+<span class="absolute right-space-md top-1/2 -translate-y-1/2 font-mono-data text-body-md text-on-surface-variant font-semibold">
+                  / 10 pts
+                </span>
+</div>
+</div>
+<!-- Adjudication Justification Textarea -->
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-primary font-semibold flex items-center justify-between" for="justificationNote">
+<span>Faculty Adjudication Justification</span>
+<span class="font-mono-data text-[11px] text-secondary font-semibold">RECORDED IN AUDIT LOG</span>
+</label>
+<textarea class="w-full p-space-sm bg-surface-container-low font-body-md text-body-md text-primary rounded focus:outline-none focus:ring-1 focus:ring-secondary leading-relaxed resize-none" id="justificationNote" rows="4">Elena's critique was highly substantive and directly prompted Marcus Chen to add NUMA tail latency telemetry in v2. It is not generic. Adjusting score to 10.0/10.</textarea>
+<span class="font-mono-data text-[11px] text-on-surface-variant">
+                Official justification will be transmitted to both TA David Kim and Elena Rostova.
+              </span>
+</div>
+<!-- Action Controls Group -->
+<div class="flex flex-col gap-space-sm pt-space-xs">
+<button class="w-full py-space-sm px-space-md bg-secondary hover:bg-secondary-container text-on-secondary font-label-md text-label-md font-semibold rounded shadow-sm transition-all flex items-center justify-center gap-space-xs cursor-pointer" id="submitBtn" type="submit">
+<span class="material-symbols-outlined text-[18px]">verified_user</span>
+<span>Confirm &amp; Publish Faculty Override</span>
+</button>
+<button class="w-full py-space-sm px-space-md bg-surface-container hover:bg-surface-container-high text-primary font-label-md text-label-md font-semibold rounded transition-colors flex items-center justify-center gap-space-xs cursor-pointer" onclick="upholdTAAction()" type="button">
+<span class="material-symbols-outlined text-[18px]">rule</span>
+<span>Uphold TA Score (8.5/10)</span>
+</button>
+<a class="w-full py-space-xs text-center font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors flex items-center justify-center gap-1 mt-space-xxs" href="#">
+<span class="material-symbols-outlined text-[16px]">arrow_back</span>
+<span>Back to Faculty Objections</span>
+</a>
+</div>
+<!-- Adjudication Notification Toast (Hidden by default) -->
+<div class="hidden p-space-sm rounded bg-tertiary-fixed text-on-tertiary-fixed font-mono-data text-body-sm flex items-center gap-space-xs" id="statusToast">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+<span id="toastMessage">Override successfully published. Grade ledger updated.</span>
+</div>
+</form>
+</section>
+<!-- Compliance & Accreditation Watermark Card -->
+<div class="bg-surface-container-lowest p-space-md rounded shadow-sm flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px] shrink-0 mt-0.5">policy</span>
+<div class="flex flex-col gap-space-xxs">
+<span class="font-label-md text-label-md text-primary font-semibold">Institutional Grade Authority</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+              Pursuant to Graduate Council Policy Art. VII, faculty score overrides supersede TA evaluations unconditionally and write directly to the official gradebook.
+            </span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script>
+  function updateScore(score) {
+    const input = document.getElementById('overrideScore');
+    const justification = document.getElementById('justificationNote');
+    if (input) {
+      input.value = score.toFixed(1);
+    }
+    if (score === 8.5) {
+      justification.value = "After reviewing the peer comment against Section 5, TA David Kim's assessment is upheld. The critique lacked full hardware simulation schematics.";
+    } else if (score === 9.5) {
+      justification.value = "Critique contained actionable insight regarding PCIe Gen5 DMA counters incorporated by author, though lacking mathematical proof. Partial adjustment to 9.5/10.";
+    } else {
+      justification.value = "Elena's critique was highly substantive and directly prompted Marcus Chen to add NUMA tail latency telemetry in v2. It is not generic. Adjusting score to 10.0/10.";
+    }
+  }
+
+  function upholdTAAction() {
+    const radios = document.getElementsByName('arbitrationAction');
+    for (let r of radios) {
+      if (r.value === 'uphold') r.checked = true;
+    }
+    updateScore(8.5);
+    handlePublish('TA evaluation upheld at 8.5/10.');
+  }
+
+  function handlePublish(customMsg) {
+    const toast = document.getElementById('statusToast');
+    const msgElem = document.getElementById('toastMessage');
+    const submitBtn = document.getElementById('submitBtn');
+    const finalScore = document.getElementById('overrideScore').value;
+
+    if (toast && msgElem) {
+      msgElem.innerText = customMsg || `Override finalized: Score updated to ${finalScore}/10. Grade ledger updated.`;
+      toast.classList.remove('hidden');
+      if (submitBtn) {
+        submitBtn.classList.remove('bg-secondary', 'hover:bg-secondary-container');
+        submitBtn.classList.add('bg-tertiary-container', 'text-tertiary-fixed');
+        submitBtn.innerHTML = '<span class="material-symbols-outlined text-[18px]">done_all</span><span>Determination Registered</span>';
+      }
+    }
+  }
+</script></main><footer class="w-full bg-surface-container-lowest mt-space-2xl shadow-[0_-1px_6px_rgba(0,0,0,0.02)]"><div class="max-w-7xl mx-auto px-margin py-space-xl flex flex-col md:flex-row items-center justify-between gap-space-lg"><div class="flex flex-col text-center md:text-left"><span class="font-headline-sm text-headline-sm text-primary font-semibold">ScholarPulse</span><span class="font-body-sm text-body-sm text-on-surface-variant mt-space-xxs">Division of Computer Science &amp; Artificial Intelligence Systems</span></div><div class="flex flex-wrap items-center justify-center gap-space-lg font-body-sm text-body-sm text-on-surface-variant"><a class="hover:text-primary transition-colors" href="#">Academic Integrity Policy</a><a class="hover:text-primary transition-colors" href="#">IRB Ethics Protocol</a><a class="hover:text-primary transition-colors" href="#">Lab Repositories</a><span class="font-mono-data text-mono-data px-space-xs py-space-xxs bg-surface-container rounded text-on-surface-variant">v2.4.0-academics</span></div></div></footer></body></html>

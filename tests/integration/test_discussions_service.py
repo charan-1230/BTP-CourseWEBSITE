@@ -36,7 +36,7 @@ def test_every_role_can_post_and_reply(db, ta, ann, paper):
     assert thread.children[None] == [top] and thread.children[top.comment_id] == [reply]
     assert thread.replies == {top.comment_id: 1, reply.comment_id: 0}
     row = d.list_for_paper(db, paper.paper_id)[0]
-    assert (row.comments, row.author) == (2, "Test User")
+    assert (row.comments, row.author.full_name) == (2, "Test User")
 
 
 def test_validation(db, ann, paper):  # B26

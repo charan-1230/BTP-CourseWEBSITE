@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"primary-container":"#111c2e","on-error":"#ffffff","on-error-container":"#93000a","surface-container-low":"#f2f3ff","surface-container-highest":"#dae2fd","tertiary-fixed":"#85f8c4","background":"#faf8ff","error-container":"#ffdad6","on-secondary":"#ffffff","on-secondary-fixed-variant":"#0039b5","surface-container-lowest":"#ffffff","surface-container-high":"#e2e7ff","on-background":"#131b2e","on-tertiary":"#ffffff","secondary-container":"#4069f2","on-primary":"#ffffff","primary":"#091426","outline-variant":"#c5c6cd","surface-container":"#eaedff","on-tertiary-container":"#069669","on-surface":"#131b2e","on-primary-fixed-variant":"#3d475b","inverse-primary":"#bcc7df","primary-fixed":"#d8e2fc","on-primary-container":"#7a849b","surface-bright":"#faf8ff","on-surface-variant":"#45474c","surface-tint":"#545f74","on-secondary-container":"#fffbff","error":"#ba1a1a","outline":"#75777d","tertiary":"#00190e","secondary":"#1d4ed8","surface-dim":"#d2d9f4","secondary-fixed":"#dce1ff","on-primary-fixed":"#111c2e","inverse-surface":"#283044","on-tertiary-fixed":"#002114","surface":"#faf8ff","inverse-on-surface":"#eef0ff","on-secondary-fixed":"#001551","tertiary-fixed-dim":"#68dba9","primary-fixed-dim":"#bcc7df","on-tertiary-fixed-variant":"#005137","surface-variant":"#dae2fd","tertiary-container":"#002114","secondary-fixed-dim":"#b7c4ff"},borderRadius:{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},spacing:{"margin-sm":"1rem","space-2xl":"3rem","space-lg":"1.5rem","space-xl":"2rem","margin":"2rem","gutter":"1.5rem","space-xxs":"0.125rem","space-md":"1rem","space-sm":"0.5rem","gutter-sm":"1rem","space-xs":"0.25rem"},fontFamily:{"mono-data":["JetBrains Mono"],"headline-lg":["Newsreader"],"headline-sm":["Newsreader"],"headline-lg-mobile":["Newsreader"],"display-lg-mobile":["Newsreader"],"body-md":["Inter"],"headline-md":["Newsreader"],"body-editorial-lg":["Newsreader"],"label-sm":["Inter"],"body-lg":["Inter"],"label-md":["Inter"],"body-sm":["Inter"],"display-lg":["Newsreader"]},fontSize:{"mono-data":["12px",{"lineHeight":"16px","fontWeight":"400"}],"headline-lg":["32px",{"lineHeight":"40px","letterSpacing":"-0.015em","fontWeight":"600"}],"headline-sm":["20px",{"lineHeight":"28px","fontWeight":"600"}],"headline-lg-mobile":["26px",{"lineHeight":"34px","letterSpacing":"-0.01em","fontWeight":"600"}],"display-lg-mobile":["32px",{"lineHeight":"40px","letterSpacing":"-0.015em","fontWeight":"500"}],"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}],"headline-md":["24px",{"lineHeight":"32px","letterSpacing":"-0.01em","fontWeight":"600"}],"body-editorial-lg":["18px",{"lineHeight":"28px","fontWeight":"400"}],"label-sm":["11px",{"lineHeight":"16px","letterSpacing":"0.03em","fontWeight":"600"}],"body-lg":["16px",{"lineHeight":"24px","fontWeight":"400"}],"label-md":["13px",{"lineHeight":"18px","letterSpacing":"0.01em","fontWeight":"600"}],"body-sm":["12px",{"lineHeight":"16px","fontWeight":"400"}],"display-lg":["44px",{"lineHeight":"52px","letterSpacing":"-0.02em","fontWeight":"500"}]}}}};</script></head><body class="bg-surface font-body-md text-on-surface antialiased selection:bg-secondary-fixed selection:text-on-secondary-fixed"><header class="fixed top-0 left-0 w-full z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.03)]"><div class="h-28 max-w-7xl mx-auto px-margin"><div class="h-16 flex items-center justify-between"><div class="flex items-center gap-space-lg"><div class="flex flex-col"><span class="font-headline-md text-headline-md font-semibold text-primary leading-none tracking-tight">ScholarPulse</span><span class="font-mono-data text-mono-data text-on-surface-variant tracking-wider uppercase mt-space-xxs">CS 8803: Advanced Systems &amp; AI</span></div><nav class="hidden xl:flex items-center gap-space-xs" data-active-classes="bg-surface-container-high text-primary font-semibold shadow-sm"><a class="px-space-sm py-space-xs rounded font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" data-path="student-research-study" href="#">Student Research Study</a><a class="px-space-sm py-space-xs rounded font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" data-path="research-proposals" href="#">Research Proposals</a><a class="px-space-sm py-space-xs rounded font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" data-path="term-papers" href="#">Term Papers</a><a class="px-space-sm py-space-xs rounded font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors inline-flex items-center gap-space-xs" data-path="ta-management" href="#">TA Management<span class="px-1.5 py-0.5 rounded font-mono-data text-[10px] uppercase bg-surface-container-highest text-on-primary-container tracking-wider">FACULTY</span></a><a class="px-space-sm py-space-xs rounded font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" data-path="faculty-objections" href="#">Faculty Objections<span class="px-1.5 py-0.5 rounded font-mono-data text-[10px] uppercase bg-secondary-fixed text-on-secondary-fixed font-semibold tracking-wider">FACULTY</span></a></nav></div><div class="flex items-center gap-space-md"><div class="hidden sm:inline-flex p-space-xxs rounded bg-surface-container"><button class="px-space-sm py-space-xs rounded bg-surface-container-lowest text-primary shadow-sm font-label-sm text-label-sm font-semibold transition-all flex items-center gap-1.5" type="button"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>Faculty View • Prof. Eleanor Vance</button><button class="px-space-sm py-space-xs rounded text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm transition-colors" type="button">Student View</button></div><div class="flex items-center gap-space-xs pl-space-xs"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><span class="material-symbols-outlined text-on-surface-variant text-[18px] cursor-pointer hover:text-on-surface">expand_more</span></div></div></div><div class="h-12 flex items-center justify-between bg-surface-container-low/60 rounded px-space-md"><div class="flex items-center gap-space-xs font-mono-data text-mono-data text-on-surface-variant"><span class="hover:text-on-surface cursor-pointer">Faculty Portal</span><span>/</span><span class="hover:text-on-surface cursor-pointer">Course Administration</span><span>/</span><span class="text-primary font-semibold">Faculty Objections</span></div><div class="flex items-center gap-space-md"><span class="inline-flex items-center gap-1.5 px-space-sm py-space-xxs rounded-full bg-secondary-fixed text-on-secondary-fixed font-mono-data text-[11px] font-semibold tracking-wide"><span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span>FACULTY AUTHORIZATION REQUIRED</span><span class="font-mono-data text-mono-data text-on-surface-variant">Term: Fall 2025</span></div></div></div></header><main class="w-full pt-28 bg-surface"><div class="flex flex-col w-full">
+<div class="w-full max-w-7xl mx-auto px-margin py-space-xl">
+<!-- Breadcrumb & Administrative Context Navigation -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm mb-space-lg">
+<div class="flex items-center gap-space-xs font-mono-data text-mono-data text-on-surface-variant">
+<span class="hover:text-primary transition-colors cursor-pointer">Faculty Portal</span>
+<span>/</span>
+<span class="hover:text-primary transition-colors cursor-pointer">Faculty Objections</span>
+<span>/</span>
+<span class="text-primary font-semibold">Review: Proposal REF-2024-RD09</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="px-space-sm py-space-xxs rounded font-mono-data text-mono-data uppercase bg-secondary-fixed text-on-secondary-fixed font-semibold tracking-wider flex items-center gap-1.5 shadow-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+          CONFIDENTIAL FACULTY DOSSIER
+        </span>
+<span class="font-mono-data text-mono-data text-on-surface-variant">Auth: Prof. E. Vance</span>
+</div>
+</div>
+<!-- Master Header Dossier Card -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm p-space-xl relative overflow-hidden mb-space-xl">
+<div class="absolute top-0 right-0 w-96 h-96 bg-gradient-to-bl from-secondary-fixed-dim/20 via-surface-container/30 to-transparent pointer-events-none rounded-bl-full"></div>
+<div class="relative z-10 flex flex-col gap-space-md">
+<!-- Metadata Badges Strip -->
+<div class="flex flex-wrap items-center gap-space-xs">
+<span class="px-space-sm py-space-xxs rounded-full bg-secondary text-on-secondary font-label-sm text-label-sm uppercase tracking-wider font-semibold shadow-sm">
+            Research Proposal Objection
+          </span>
+<span class="px-space-sm py-space-xxs rounded-full bg-surface-container-highest text-primary font-mono-data text-mono-data font-semibold">
+            Dossier #SP-8803-02
+          </span>
+<span class="px-space-sm py-space-xxs rounded-full bg-surface-container-high text-on-surface-variant font-mono-data text-mono-data flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+            Status: Under Faculty Adjudication
+          </span>
+<span class="px-space-sm py-space-xxs rounded-full bg-surface-container text-on-surface-variant font-mono-data text-mono-data">
+            Ref: CS8803-F25-PROP-09
+          </span>
+</div>
+<!-- Academic Dossier Headline -->
+<div class="max-w-4xl">
+<h1 class="font-headline-lg text-headline-lg text-primary font-semibold tracking-tight">
+            Proposal Objection Review: Disaggregated Log Replication via NVMe-oF
+          </h1>
+<p class="font-body-editorial-lg text-body-editorial-lg text-on-surface-variant mt-space-xs italic">
+            Investigation of student contestation regarding testbed feasibility and RoCEv2 dual-socket fabric saturation benchmarks.
+          </p>
+</div>
+<!-- Meta Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-md pt-space-md mt-space-xs bg-surface-container-low/60 p-space-md rounded-lg">
+<div class="flex flex-col">
+<span class="font-mono-data text-[11px] uppercase tracking-wider text-on-surface-variant font-medium">Proposal Author</span>
+<div class="flex items-center gap-2 mt-1">
+<span class="font-body-md text-body-md font-semibold text-primary">Marcus Chen</span>
+<span class="font-mono-data text-mono-data text-on-surface-variant">#90349882</span>
+</div>
+<span class="font-mono-data text-mono-data text-on-surface-variant">mchen412@gatech.edu • M.S. Thesis Track</span>
+</div>
+<div class="flex flex-col">
+<span class="font-mono-data text-[11px] uppercase tracking-wider text-on-surface-variant font-medium">Graded By</span>
+<span class="font-body-md text-body-md font-semibold text-primary mt-1">David Kim</span>
+<span class="font-mono-data text-mono-data text-on-surface-variant">Graduate TA (Systems Lab)</span>
+</div>
+<div class="flex flex-col">
+<span class="font-mono-data text-[11px] uppercase tracking-wider text-on-surface-variant font-medium">Date Contested</span>
+<span class="font-body-md text-body-md font-semibold text-primary mt-1">Oct 25, 2025</span>
+<span class="font-mono-data text-mono-data text-on-surface-variant">14:32:08 EDT (5 days ago)</span>
+</div>
+<div class="flex flex-col">
+<span class="font-mono-data text-[11px] uppercase tracking-wider text-on-surface-variant font-medium">Contested Margin</span>
+<div class="flex items-baseline gap-2 mt-1">
+<span class="font-headline-sm text-headline-sm text-secondary font-bold">+3.0 pts</span>
+<span class="font-mono-data text-mono-data text-on-surface-variant">(94 → 97 / 100)</span>
+</div>
+<span class="font-mono-data text-mono-data text-on-surface-variant">Rubric: Testbed Feasibility</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Main Academic Layout: 4 Pillars Split Architecture -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+<!-- Left 7 Columns: Pillars 1, 2, 3 (The Evidence & Submissions Stream) -->
+<div class="lg:col-span-7 flex flex-col gap-space-xl">
+<!-- ================= PILLAR 1: ORIGINAL SUBMITTED PROPOSAL ================= -->
+<section class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+<div class="bg-surface-container-high px-space-lg py-space-md flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="w-6 h-6 rounded bg-primary text-on-primary font-mono-data text-mono-data flex items-center justify-center font-bold">1</span>
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider font-semibold text-on-surface-variant">Pillar 1</span>
+<h2 class="font-headline-sm text-headline-sm text-primary font-semibold leading-tight">Original Submitted Proposal Content</h2>
+</div>
+</div>
+<span class="px-space-sm py-space-xxs rounded bg-surface-container-lowest font-mono-data text-mono-data text-on-surface-variant">
+              Version: v1.4-Final
+            </span>
+</div>
+<div class="p-space-lg flex flex-col gap-space-md">
+<div>
+<span class="font-mono-data text-[11px] uppercase tracking-wider text-on-surface-variant">Formal Proposal Title</span>
+<h3 class="font-headline-sm text-headline-sm text-primary font-semibold mt-1">
+                Disaggregated Log Replication via NVMe-oF in Shared-Nothing Storage Architecture
+              </h3>
+</div>
+<!-- Problem Statement -->
+<div class="bg-surface-container-low/50 p-space-md rounded-lg flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[18px]">problem</span>
+<h4 class="font-label-md text-label-md uppercase text-primary font-semibold">Problem Statement</h4>
+</div>
+<p class="font-body-md text-body-md text-on-surface">
+                Network-bound I/O bottlenecks severely degrade throughput in disaggregated storage engines during write-ahead log (WAL) sync stages. Conventional TCP/IP transport stacks impose significant CPU interrupt overhead and copy operations, stalling multi-tenant disaggregated commit pipelines at 40Gbps line rates.
+              </p>
+</div>
+<!-- Proposed Architecture -->
+<div class="bg-surface-container-low/50 p-space-md rounded-lg flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[18px]">schema</span>
+<h4 class="font-label-md text-label-md uppercase text-primary font-semibold">Proposed Architecture &amp; Method</h4>
+</div>
+<p class="font-body-md text-body-md text-on-surface">
+                We introduce zero-copy NVMe-oF RDMA primitives for write-ahead log shipping natively mapped across dual-port PCIe Gen5 interconnect fabrics. By bypassing host kernel page caches and directly steering RDMA Read/Write primitives into remote non-volatile controller queues, the engine guarantees deterministic sub-5μs commit latencies.
+              </p>
+</div>
+<!-- Formal Hardware Invariant & Lemma IV.2 -->
+<div class="bg-surface-container p-space-md rounded-lg flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="font-mono-data text-mono-data font-semibold text-primary uppercase">Hardware Invariants &amp; Lemma IV.2 Formulation</span>
+<span class="font-mono-data text-[11px] px-2 py-0.5 rounded bg-surface-container-highest text-primary">LaTeX Formal Proof</span>
+</div>
+<div class="font-mono-data text-[12px] text-primary p-space-sm bg-surface-container-lowest rounded shadow-inner overflow-x-auto leading-relaxed">
+                \[ \forall e \in \mathcal{E}_{\text{WAL}}, \quad \mathcal{T}_{\text{sync}}(e) \le \tau_{\text{PCIe-Gen5}} + \min(\delta_{\text{RoCEv2}}, \delta_{\text{InfiniBand}}) + \epsilon_{\text{flush}} \]
+                <span class="text-on-surface-variant block mt-1 italic font-body-sm text-body-sm">
+                  Lemma IV.2: Quorum persistence boundary is guaranteed under arbitrary partition iff RDMA tail sequence offsets remain monotonic across remote non-volatile buffers.
+                </span>
+</div>
+</div>
+<!-- Visual Hardware Topology Diagram Inline SVG -->
+<div class="bg-surface-container-lowest p-space-md rounded-lg shadow-sm">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold">Submitted System Topology Diagram (Fig. 2)</span>
+<span class="font-mono-data text-[11px] text-on-surface-variant">PCIe Gen5 Fabric Bus</span>
+</div>
+<div class="w-full flex items-center justify-center py-2 bg-surface-container-low/40 rounded">
+<svg class="w-full max-w-lg h-36 text-primary" fill="none" viewbox="0 0 540 140" xmlns="http://www.w3.org/2000/svg">
+<!-- Node 1 -->
+<rect class="fill-surface-container-lowest stroke-outline-variant" height="90" rx="4" stroke-width="1.5" width="120" x="20" y="25"></rect>
+<text class="fill-primary font-mono-data font-semibold" font-size="11" text-anchor="middle" x="80" y="48">PRIMARY NODE</text>
+<rect class="fill-surface-container-high" height="20" rx="2" width="90" x="35" y="60"></rect>
+<text class="fill-on-surface font-mono-data" font-size="9" text-anchor="middle" x="80" y="74">WAL Engine</text>
+<rect class="fill-secondary" height="18" rx="2" width="90" x="35" y="85"></rect>
+<text class="fill-on-secondary font-mono-data font-semibold" font-size="9" text-anchor="middle" x="80" y="98">CX-7 200G NIC</text>
+<!-- Connectors -->
+<path d="M140 94 H 210" stroke="currentColor" stroke-dasharray="4 2" stroke-width="2"></path>
+<path d="M210 94 H 280" stroke="currentColor" stroke-width="2"></path>
+<circle class="fill-secondary" cx="210" cy="94" r="4"></circle>
+<text class="fill-secondary font-mono-data font-semibold" font-size="9" text-anchor="middle" x="210" y="84">RoCEv2 PFC</text>
+<!-- Fabric Switch -->
+<rect class="fill-surface-container-highest stroke-outline-variant" height="50" rx="4" stroke-width="1.5" width="100" x="220" y="25"></rect>
+<text class="fill-primary font-mono-data font-semibold" font-size="10" text-anchor="middle" x="270" y="46">8-Node Fabric</text>
+<text class="fill-on-surface-variant font-mono-data" font-size="8" text-anchor="middle" x="270" y="62">Dell PowerSwitch Z9432</text>
+<!-- Line to Target -->
+<path d="M320 50 H 380" stroke="currentColor" stroke-width="2"></path>
+<path d="M280 94 H 380" stroke="currentColor" stroke-dasharray="4 2" stroke-width="2"></path>
+<!-- Target NVMe Node -->
+<rect class="fill-surface-container-lowest stroke-outline-variant" height="90" rx="4" stroke-width="1.5" width="140" x="380" y="25"></rect>
+<text class="fill-primary font-mono-data font-semibold" font-size="11" text-anchor="middle" x="450" y="48">TARGET STORAGE JBOF</text>
+<rect class="fill-surface-container-high" height="20" rx="2" width="110" x="395" y="60"></rect>
+<text class="fill-on-surface font-mono-data" font-size="9" text-anchor="middle" x="450" y="74">NVMe-oF Controller</text>
+<rect class="fill-surface-container-highest" height="18" rx="2" width="110" x="395" y="85"></rect>
+<text class="fill-primary font-mono-data font-semibold" font-size="9" text-anchor="middle" x="450" y="98">Dual-port PCIe Gen5</text>
+</svg>
+</div>
+</div>
+<!-- References & Associated Term Paper Link -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md pt-space-xs">
+<div class="p-space-sm bg-surface-container-low rounded">
+<span class="font-mono-data text-[11px] uppercase tracking-wider text-on-surface-variant block mb-1.5 font-semibold">Key Research Citations</span>
+<ul class="font-body-sm text-body-sm text-on-surface flex flex-col gap-1">
+<li class="flex items-start gap-1.5">
+<span class="material-symbols-outlined text-[14px] text-secondary mt-0.5">menu_book</span>
+<span>Paxos Made Simple (Lamport, 2001)</span>
+</li>
+<li class="flex items-start gap-1.5">
+<span class="material-symbols-outlined text-[14px] text-secondary mt-0.5">menu_book</span>
+<span>Raft: In Search of Understandable Consensus (2014)</span>
+</li>
+<li class="flex items-start gap-1.5">
+<span class="material-symbols-outlined text-[14px] text-secondary mt-0.5">menu_book</span>
+<span>NVM Express over Fabrics Specification 1.1</span>
+</li>
+</ul>
+</div>
+<div class="p-space-sm bg-surface-container-low rounded flex flex-col justify-between">
+<div>
+<span class="font-mono-data text-[11px] uppercase tracking-wider text-on-surface-variant block mb-1 font-semibold">Associated Term Paper</span>
+<div class="flex items-center gap-2 mt-1">
+<span class="px-2 py-0.5 rounded bg-secondary-fixed text-on-secondary-fixed font-mono-data text-[11px] font-bold">TP-8803-04</span>
+<span class="font-body-md text-body-md font-semibold text-primary">Shared-Nothing Storage</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant block mt-1">Collaborators: Marcus Chen, Lucas Meyer</span>
+</div>
+<a class="inline-flex items-center gap-1 font-label-sm text-label-sm text-secondary hover:underline mt-2" href="#">
+<span>View Cross-Referenced Term Paper</span>
+<span class="material-symbols-outlined text-[14px]">arrow_outward</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- ================= PILLAR 2: TA EVALUATION & GRADING BREAKDOWN ================= -->
+<section class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+<div class="bg-surface-container-high px-space-lg py-space-md flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="w-6 h-6 rounded bg-primary text-on-primary font-mono-data text-mono-data flex items-center justify-center font-bold">2</span>
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider font-semibold text-on-surface-variant">Pillar 2</span>
+<h2 class="font-headline-sm text-headline-sm text-primary font-semibold leading-tight">TA Evaluation &amp; Grading Breakdown</h2>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-headline-sm text-primary font-bold">94</span>
+<span class="font-mono-data text-mono-data text-on-surface-variant">/ 100 pts (Grade: A)</span>
+</div>
+</div>
+<div class="p-space-lg flex flex-col gap-space-md">
+<!-- Rubric Items List -->
+<div class="flex flex-col gap-space-sm">
+<!-- Item 1 -->
+<div class="p-space-sm bg-surface-container-low rounded-lg flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-body-md text-body-md font-semibold text-primary">Problem Statement &amp; Scientific Merit</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Theoretical foundation, literature survey, and systems motivation.</span>
+</div>
+<div class="text-right">
+<span class="font-headline-sm text-headline-sm font-semibold text-on-tertiary-container">35 / 35</span>
+<span class="block font-mono-data text-[10px] uppercase text-on-surface-variant font-semibold">Full Score</span>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="p-space-sm bg-surface-container-low rounded-lg flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-body-md text-body-md font-semibold text-primary">Methodological Soundness &amp; Invariants</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Correctness of Lemma IV.2, RDMA primitives, concurrency model.</span>
+</div>
+<div class="text-right">
+<span class="font-headline-sm text-headline-sm font-semibold text-primary">32 / 35</span>
+<span class="block font-mono-data text-[10px] uppercase text-on-surface-variant font-semibold">Exemplary</span>
+</div>
+</div>
+<!-- Item 3: Contested Item -->
+<div class="p-space-sm bg-error-container/20 rounded-lg flex items-center justify-between">
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-body-md text-body-md font-semibold text-primary">Testbed Feasibility &amp; Experimental Design</span>
+<span class="px-2 py-0.5 rounded bg-error-container text-on-error-container font-mono-data text-[10px] font-bold uppercase tracking-wider">CONTESTED ITEM</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">PCIe Gen5 hardware verification, 8-node testbed saturation metrics.</span>
+</div>
+<div class="text-right">
+<div class="flex items-baseline justify-end gap-1">
+<span class="font-headline-sm text-headline-sm font-bold text-error">27</span>
+<span class="font-body-md text-body-md text-on-surface-variant">/ 30 pts</span>
+</div>
+<span class="block font-mono-data text-[11px] font-bold text-error">-3 pts deduction</span>
+</div>
+</div>
+</div>
+<!-- TA Commentary Box -->
+<div class="bg-surface-container-low/80 p-space-md rounded-lg flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-primary text-on-primary flex items-center justify-center font-mono-data text-[10px] font-bold">DK</div>
+<span class="font-label-md text-label-md font-semibold text-primary">TA Evaluation Feedback • David Kim</span>
+</div>
+<span class="font-mono-data text-mono-data text-on-surface-variant">Assigned Oct 24, 2025</span>
+</div>
+<blockquote class="font-body-md text-body-md text-on-surface pl-space-sm bg-surface-container-lowest/70 p-space-sm rounded italic">
+                "Solid theoretical formulation. However, 3 points deducted on Testbed Feasibility because RoCEv2 dual-socket PCIe Gen5 bandwidth saturation was not demonstrated for the proposed 8-node testbed, and buffer overflow risks under bursty traffic were unresolved."
+              </blockquote>
+</div>
+</div>
+</section>
+<!-- ================= PILLAR 3: STUDENT OBJECTION ================= -->
+<section class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+<div class="bg-surface-container-high px-space-lg py-space-md flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="w-6 h-6 rounded bg-primary text-on-primary font-mono-data text-mono-data flex items-center justify-center font-bold">3</span>
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider font-semibold text-on-surface-variant">Pillar 3</span>
+<h2 class="font-headline-sm text-headline-sm text-primary font-semibold leading-tight">Student Objection</h2>
+</div>
+</div>
+<span class="px-space-sm py-space-xxs rounded bg-secondary-fixed text-on-secondary-fixed font-mono-data text-mono-data font-bold">
+              Contesting -3.0 pts (Claiming 97/100)
+            </span>
+</div>
+<div class="p-space-lg flex flex-col gap-space-md">
+<!-- Objection Reason -->
+<div class="bg-surface-container-low/60 p-space-md rounded-lg flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-secondary text-on-secondary flex items-center justify-center font-mono-data text-[10px] font-bold">MC</div>
+<span class="font-label-md text-label-md font-semibold text-primary">Student Contestation Statement • Marcus Chen</span>
+</div>
+<span class="font-mono-data text-mono-data text-on-surface-variant">Submitted Oct 25, 2025</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface leading-relaxed pl-space-sm bg-surface-container-lowest p-space-sm rounded">
+                "The feedback noted that RoCEv2 dual-socket PCIe Gen5 bandwidth saturation was not demonstrated for the 8-node testbed. However, <strong class="text-primary font-semibold">Appendix B</strong> includes testbed topology benchmarks running <code class="font-mono-data text-xs bg-surface-container px-1 py-0.5 rounded">mlnx_ofed</code> with zero packet drops under 200Gbps sustained load across Dell R760 nodes. Furthermore, ECN and PFC threshold calculations are tabulated in <strong class="text-primary font-semibold">Table 3</strong>. I request reconsideration of the Testbed Feasibility rubric score."
+              </p>
+</div>
+<!-- Direct Verification References (Appendix B & Table 3) -->
+<div class="flex flex-col gap-space-sm">
+<span class="font-mono-data text-[11px] uppercase tracking-wider text-on-surface-variant font-semibold">Referenced Evidence in Submission File</span>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-sm">
+<!-- Reference Card 1 -->
+<div class="p-space-md bg-surface-container rounded-lg flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-1">
+<span class="font-mono-data text-mono-data font-bold text-primary">Appendix B.2</span>
+<span class="px-2 py-0.5 rounded bg-tertiary-fixed text-on-tertiary-fixed font-mono-data text-[10px] font-semibold">VERIFIED PRESENT</span>
+</div>
+<span class="font-body-md text-body-md font-semibold text-primary">Dual-Port 200Gbps I/O Benchmarks</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+                      Contains raw synthetic perf counters on Dell PowerEdge R760 showing 0 drops over 12-hour soak test with CX-7 adapters.
+                    </p>
+</div>
+<button class="mt-3 flex items-center justify-between text-left px-space-sm py-space-xs rounded bg-surface-container-lowest hover:bg-surface-bright text-primary font-label-sm text-label-sm font-semibold transition-colors" type="button">
+<span>Inspect Appendix B (Page 14)</span>
+<span class="material-symbols-outlined text-[16px] text-secondary">open_in_new</span>
+</button>
+</div>
+<!-- Reference Card 2 -->
+<div class="p-space-md bg-surface-container rounded-lg flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-1">
+<span class="font-mono-data text-mono-data font-bold text-primary">Table 3</span>
+<span class="px-2 py-0.5 rounded bg-tertiary-fixed text-on-tertiary-fixed font-mono-data text-[10px] font-semibold">VERIFIED PRESENT</span>
+</div>
+<span class="font-body-md text-body-md font-semibold text-primary">ECN &amp; PFC Threshold Matrix</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+                      Tabulated buffer headroom calculations (128KB headroom per port) mitigating bursty traffic overflow under RoCEv2.
+                    </p>
+</div>
+<button class="mt-3 flex items-center justify-between text-left px-space-sm py-space-xs rounded bg-surface-container-lowest hover:bg-surface-bright text-primary font-label-sm text-label-sm font-semibold transition-colors" type="button">
+<span>Inspect Table 3 (Page 16)</span>
+<span class="material-symbols-outlined text-[16px] text-secondary">open_in_new</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Student Verification Audit Stamp -->
+<div class="flex items-center gap-space-sm p-space-sm rounded bg-surface-container-low font-mono-data text-mono-data text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px] text-secondary">verified_user</span>
+<span>Git Commit SHA: <code class="text-primary font-semibold">8f9b21a8d0e74</code> (Timestamp confirmed identical to original Oct 22 deadline).</span>
+</div>
+</div>
+</section>
+</div>
+<!-- Right 5 Columns: Pillar 4 (Faculty Grade Override & Adjudication Controls - Sticky) -->
+<div class="lg:col-span-5 flex flex-col gap-space-lg lg:sticky lg:top-36">
+<!-- ================= PILLAR 4: FACULTY GRADE OVERRIDE & ADJUDICATION ================= -->
+<section class="bg-surface-container-lowest rounded-xl shadow-md overflow-hidden">
+<!-- Academic Authority Banner -->
+<div class="bg-primary text-on-primary px-space-lg py-space-md flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="w-6 h-6 rounded bg-secondary text-on-secondary font-mono-data text-mono-data flex items-center justify-center font-bold">4</span>
+<div>
+<span class="font-mono-data text-[10px] uppercase tracking-wider text-inverse-primary font-semibold">Faculty Authorization</span>
+<h2 class="font-headline-sm text-headline-sm text-on-primary font-semibold leading-tight">Adjudication &amp; Override</h2>
+</div>
+</div>
+<span class="material-symbols-outlined text-secondary-fixed text-[24px]">gavel</span>
+</div>
+<!-- Content Body -->
+<form class="p-space-lg flex flex-col gap-space-md" onsubmit="event.preventDefault(); document.getElementById('adjudication-modal').classList.remove('hidden');">
+<!-- Current Status Quick-Score Board -->
+<div class="p-space-md bg-surface-container-low rounded-lg flex items-center justify-between">
+<div>
+<span class="font-mono-data text-[11px] uppercase tracking-wider text-on-surface-variant font-semibold">Current Evaluation</span>
+<div class="flex items-baseline gap-1 mt-0.5">
+<span class="font-display-lg text-display-lg font-bold text-primary" id="currentScoreDisplay">94</span>
+<span class="font-body-md text-body-md text-on-surface-variant">/ 100 pts</span>
+</div>
+<span class="font-mono-data text-mono-data text-on-surface-variant">Recorded by: David Kim (TA)</span>
+</div>
+<div class="text-right pl-space-md">
+<span class="font-mono-data text-[11px] uppercase tracking-wider text-on-surface-variant font-semibold">Proposed Delta</span>
+<div class="flex items-baseline justify-end gap-1 mt-0.5">
+<span class="font-display-lg text-display-lg font-bold text-secondary" id="deltaDisplay">+3.0</span>
+<span class="font-body-md text-body-md text-secondary">pts</span>
+</div>
+<span class="font-mono-data text-mono-data text-secondary font-semibold" id="newScoreDisplay">New Score: 97 / 100</span>
+</div>
+</div>
+<!-- Arbitration Decision Mode Selector -->
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-primary font-semibold">
+                Faculty Adjudication Action
+              </label>
+<div class="flex flex-col gap-2">
+<!-- Option 1: Full Override (Default Selected) -->
+<label class="flex items-start gap-3 p-space-sm rounded-lg bg-surface-container-high cursor-pointer transition-all hover:bg-surface-container" id="radioLabel1">
+<input checked="" class="mt-1 accent-secondary" name="arbitration_decision" onchange="updateDecision('full')" type="radio" value="full"/>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-body-md text-body-md font-semibold text-primary">Grant Full Override</span>
+<span class="px-1.5 py-0.5 rounded bg-secondary-fixed text-on-secondary-fixed font-mono-data text-[10px] font-bold">+3.0 pts</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Accept student objection completely. Revise rubric score to 30/30 (Total: 97/100).</span>
+</div>
+</label>
+<!-- Option 2: Partial Adjustment -->
+<label class="flex items-start gap-3 p-space-sm rounded-lg bg-surface-container-low cursor-pointer transition-all hover:bg-surface-container" id="radioLabel2">
+<input class="mt-1 accent-secondary" name="arbitration_decision" onchange="updateDecision('partial')" type="radio" value="partial"/>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-body-md text-body-md font-semibold text-primary">Grant Partial Adjustment</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-highest text-primary font-mono-data text-[10px] font-bold">+1.5 pts</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Acknowledge Appendix B but assess residual buffer overflow documentation gaps (Total: 95.5/100).</span>
+</div>
+</label>
+<!-- Option 3: Uphold TA Grade -->
+<label class="flex items-start gap-3 p-space-sm rounded-lg bg-surface-container-low cursor-pointer transition-all hover:bg-surface-container" id="radioLabel3">
+<input class="mt-1 accent-secondary" name="arbitration_decision" onchange="updateDecision('uphold')" type="radio" value="uphold"/>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-body-md text-body-md font-semibold text-primary">Uphold TA Evaluation</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant font-mono-data text-[10px] font-bold">+0.0 pts</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Reject objection. Confirm David Kim's initial score of 94/100.</span>
+</div>
+</label>
+</div>
+</div>
+<!-- Override Score & Letter Grade Inputs -->
+<div class="grid grid-cols-2 gap-space-md">
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold" for="overrideScore">
+                  Override Score (pts)
+                </label>
+<div class="relative">
+<input class="w-full bg-surface-container-low rounded p-space-sm font-mono-data text-body-lg font-bold text-primary shadow-inner focus:outline-none focus:ring-1 focus:ring-secondary" id="overrideScore" max="100" min="0" oninput="recalculateDelta(this.value)" step="0.5" type="number" value="97"/>
+<span class="absolute right-3 top-2.5 font-mono-data text-mono-data text-on-surface-variant">/ 100</span>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold" for="letterGrade">
+                  Letter Grade
+                </label>
+<input class="w-full bg-surface-container rounded p-space-sm font-headline-sm text-headline-sm font-bold text-primary text-center cursor-default select-none shadow-inner" id="letterGrade" readonly="" type="text" value="A"/>
+</div>
+</div>
+<!-- Justification Textarea -->
+<div class="flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<label class="font-label-md text-label-md text-primary font-semibold" for="justification">
+                  Faculty Adjudication Justification
+                </label>
+<span class="font-mono-data text-[11px] text-on-surface-variant">Permanent Academic Record</span>
+</div>
+<textarea class="w-full bg-surface-container-low rounded p-space-sm font-body-md text-body-md text-on-surface shadow-inner focus:outline-none focus:ring-1 focus:ring-secondary leading-relaxed resize-none" id="justification" placeholder="Enter justification for the student and TA record..." rows="4">Verified Appendix B benchmarks on the mlnx_ofed testbed setup. Marcus provided adequate hardware saturation numbers and PFC headroom calculations for the 8-node topology. Overriding score to 97/100.</textarea>
+</div>
+<!-- Adjudicator Signature Strip -->
+<div class="p-space-sm bg-surface-container-low/60 rounded flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-secondary">draw</span>
+<div>
+<span class="font-label-sm text-label-sm font-semibold text-primary block leading-none">Prof. Eleanor Vance</span>
+<span class="font-mono-data text-[11px] text-on-surface-variant">Faculty Chair, CSAIS</span>
+</div>
+</div>
+<span class="font-mono-data text-[11px] text-on-surface-variant">Auto-Signed via SSO</span>
+</div>
+<!-- Action Buttons Group -->
+<div class="flex flex-col gap-2 pt-space-xs">
+<button class="w-full py-space-sm px-space-md rounded bg-secondary hover:bg-secondary-container text-on-secondary font-label-md text-label-md font-semibold shadow transition-all flex items-center justify-center gap-2" type="submit">
+<span class="material-symbols-outlined text-[18px]">gavel</span>
+<span>Confirm &amp; Publish Faculty Override</span>
+</button>
+<button class="w-full py-space-sm px-space-md rounded bg-surface-container hover:bg-surface-container-high text-primary font-label-md text-label-md font-semibold transition-colors flex items-center justify-center gap-2" onclick="updateDecision('uphold')" type="button">
+<span class="material-symbols-outlined text-[18px]">thumb_down</span>
+<span>Uphold Initial TA Grade (Reject)</span>
+</button>
+<a class="w-full py-space-xs text-center font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors flex items-center justify-center gap-1 mt-1" href="#">
+<span class="material-symbols-outlined text-[16px]">arrow_back</span>
+<span>Back to Faculty Objections Registry</span>
+</a>
+</div>
+</form>
+</section>
+<!-- Compliance & Protocol Advisory Notice -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-[20px] mt-0.5">policy</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm font-semibold text-primary uppercase tracking-wide">Adjudication Protocol Note</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+              Final published overrides immediately propagate to the Registrar grade-sync daemon and notify the Graduate TA of rubric amendments. Overrides are final and subject to Graduate Academic Integrity bylaws.
+            </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Interactive Confirmation Modal Overlay (Level 3 Elevation) -->
+<div class="fixed inset-0 z-50 flex items-center justify-center bg-primary/40 backdrop-blur-sm hidden p-margin" id="adjudication-modal">
+<div class="bg-surface-container-lowest rounded-xl max-w-md w-full shadow-xl overflow-hidden flex flex-col">
+<div class="p-space-lg flex flex-col gap-space-md">
+<div class="w-12 h-12 rounded-full bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-[28px]">verified</span>
+</div>
+<div>
+<span class="font-mono-data text-[11px] uppercase tracking-wider text-secondary font-bold">Faculty Authorization Action</span>
+<h3 class="font-headline-md text-headline-md text-primary font-semibold mt-1">
+            Confirm Grade Override to 97 / 100?
+          </h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2">
+            You are about to override TA David Kim's grade for <strong>Marcus Chen</strong> (GTID: 90349882) from 94 to 97 points (+3.0 pts). An official notification will be transmitted to both parties.
+          </p>
+</div>
+</div>
+<div class="p-space-md bg-surface-container-low flex items-center justify-end gap-space-sm">
+<button class="px-space-md py-space-sm rounded bg-surface-container hover:bg-surface-container-high text-primary font-label-md text-label-md font-semibold transition-colors" onclick="document.getElementById('adjudication-modal').classList.add('hidden')" type="button">
+          Cancel &amp; Edit
+        </button>
+<button class="px-space-md py-space-sm rounded bg-secondary hover:bg-secondary-container text-on-secondary font-label-md text-label-md font-semibold shadow transition-colors flex items-center gap-1.5" onclick="finalizeDecision()" type="button">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+<span>Publish Final Grade</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Inline Micro-interaction Script for Adjudication Controls -->
+<script>
+    function updateDecision(mode) {
+      const scoreInput = document.getElementById('overrideScore');
+      const justBox = document.getElementById('justification');
+      const radioLabels = [
+        document.getElementById('radioLabel1'),
+        document.getElementById('radioLabel2'),
+        document.getElementById('radioLabel3')
+      ];
+
+      // Reset label styles
+      radioLabels.forEach(lbl => {
+        lbl.classList.remove('bg-surface-container-high');
+        lbl.classList.add('bg-surface-container-low');
+      });
+
+      if (mode === 'full') {
+        radioLabels[0].classList.add('bg-surface-container-high');
+        radioLabels[0].classList.remove('bg-surface-container-low');
+        document.querySelector('input[value="full"]').checked = true;
+        scoreInput.value = '97';
+        justBox.value = "Verified Appendix B benchmarks on the mlnx_ofed testbed setup. Marcus provided adequate hardware saturation numbers and PFC headroom calculations for the 8-node topology. Overriding score to 97/100.";
+        recalculateDelta(97);
+      } else if (mode === 'partial') {
+        radioLabels[1].classList.add('bg-surface-container-high');
+        radioLabels[1].classList.remove('bg-surface-container-low');
+        document.querySelector('input[value="partial"]').checked = true;
+        scoreInput.value = '95.5';
+        justBox.value = "Granted partial +1.5 pts for Appendix B benchmarks on Dell R760 nodes. Partial deduction retained due to lack of simulated network congestion telemetry under peak 200Gbps bursts.";
+        recalculateDelta(95.5);
+      } else if (mode === 'uphold') {
+        radioLabels[2].classList.add('bg-surface-container-high');
+        radioLabels[2].classList.remove('bg-surface-container-low');
+        document.querySelector('input[value="uphold"]').checked = true;
+        scoreInput.value = '94';
+        justBox.value = "TA deduction affirmed. While Appendix B provides bench graphs, RoCEv2 dual-socket fabric saturation requires live ring-topology verification as per the project specification.";
+        recalculateDelta(94);
+      }
+    }
+
+    function recalculateDelta(val) {
+      const numericVal = parseFloat(val) || 94;
+      const base = 94;
+      const delta = numericVal - base;
+      const deltaDisplay = document.getElementById('deltaDisplay');
+      const newScoreDisplay = document.getElementById('newScoreDisplay');
+      
+      if (delta >= 0) {
+        deltaDisplay.textContent = '+' + delta.toFixed(1);
+        deltaDisplay.className = 'font-display-lg text-display-lg font-bold text-secondary';
+      } else {
+        deltaDisplay.textContent = delta.toFixed(1);
+        deltaDisplay.className = 'font-display-lg text-display-lg font-bold text-error';
+      }
+      
+      newScoreDisplay.textContent = 'New Score: ' + numericVal + ' / 100';
+    }
+
+    function finalizeDecision() {
+      const modal = document.getElementById('adjudication-modal');
+      modal.innerHTML = `
+        <div class="bg-surface-container-lowest rounded-xl max-w-md w-full shadow-xl p-space-lg flex flex-col items-center text-center gap-space-md">
+          <div class="w-16 h-16 rounded-full bg-tertiary-fixed text-on-tertiary-fixed flex items-center justify-center">
+            <span class="material-symbols-outlined text-[36px]">task_alt</span>
+          </div>
+          <div>
+            <h3 class="font-headline-md text-headline-md text-primary font-semibold">Faculty Override Published</h3>
+            <p class="font-body-md text-body-md text-on-surface-variant mt-2">
+              The objection for Dossier #SP-8803-02 has been resolved. The official grade is now registered as 97 / 100 (Grade: A).
+            </p>
+          </div>
+          <button type="button" onclick="location.reload()" class="w-full py-space-sm px-space-md rounded bg-primary text-on-primary font-label-md text-label-md font-semibold">
+            Return to Dossier
+          </button>
+        </div>
+      `;
+    }
+  </script>
+</div></main><footer class="w-full bg-surface-container-lowest mt-space-2xl shadow-[0_-1px_6px_rgba(0,0,0,0.02)]"><div class="max-w-7xl mx-auto px-margin py-space-xl flex flex-col md:flex-row items-center justify-between gap-space-lg"><div class="flex flex-col text-center md:text-left"><span class="font-headline-sm text-headline-sm text-primary font-semibold">ScholarPulse</span><span class="font-body-sm text-body-sm text-on-surface-variant mt-space-xxs">Division of Computer Science &amp; Artificial Intelligence Systems</span></div><div class="flex flex-wrap items-center justify-center gap-space-lg font-body-sm text-body-sm text-on-surface-variant"><a class="hover:text-primary transition-colors" href="#">Academic Integrity Policy</a><a class="hover:text-primary transition-colors" href="#">IRB Ethics Protocol</a><a class="hover:text-primary transition-colors" href="#">Lab Repositories</a><span class="font-mono-data text-mono-data px-space-xs py-space-xxs bg-surface-container rounded text-on-surface-variant">v2.4.0-academics</span></div></div></footer></body></html>

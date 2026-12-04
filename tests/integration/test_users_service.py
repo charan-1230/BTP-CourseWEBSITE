@@ -45,13 +45,15 @@ def test_deactivate_and_reactivate(db, make_user, prof):  # B4
         auth.get_active_user(db, ta.user_id)
     users.set_active(db, prof, ta.user_id, True)
     assert auth.get_active_user(db, ta.user_id) is ta
+
+
+def test_only_tas_can_be_switched_and_listed(db, make_user, prof):
     st = make_user("st@example.com")
-    assert users.set_active(db, prof, st.user_id, False).is_active is False
-
-
-def test_cannot_deactivate_self(db, prof):
-    with pytest.raises(RuleViolation):
-        users.set_active(db, prof, prof.user_id, False)
+    for target in (st, prof):  # students and the professor are not managed here (also: no self-deactivation)
+        with pytest.raises(NotFound):
+            users.set_active(db, prof, target.user_id, False)
+    ta, _ = users.add_ta(db, prof, "TA", "ta@example.com")
+    assert users.list_users(db, prof) == [prof, ta]
 
 
 def test_other_semester_user_not_found_and_not_listed(db, make_user, prof):
@@ -79,3 +81,27 @@ def test_bootstrap_professor(db):
 def test_bootstrap_rejects_short_password(db):
     with pytest.raises(ValidationFailed):
         users.bootstrap_professor(db, "Prof", "p@example.com", "short")
+
+
+def test_users_by_id_returns_users_with_roles(db, make_user):
+    from app.repositories import users as users_repo
+
+    ta, st = make_user("ta@example.com", role="TA"), make_user("st@example.com")
+    found = users_repo.users_by_id(db, {ta.user_id, st.user_id})
+    assert {u.role for u in found.values()} == {"TA", "student"} and found[ta.user_id] is ta
+
+
+def test_change_password(db, make_user):
+    st = make_user("st@example.com", password="old-password")
+    for current, new, confirm, words in (
+        ("wrong", "new-password", "new-password", "current password"),
+        ("old-password", "short", "short", "at least"),
+        ("old-password", "new-password", "different", "do not match"),
+        ("old-password", "old-password", "old-password", "different"),
+    ):
+        with pytest.raises(ValidationFailed, match=words):
+            users.change_password(db, st, current, new, confirm)
+    users.change_password(db, st, "old-password", "new-password", "new-password")
+    assert auth.authenticate(db, "st@example.com", "new-password").user_id == st.user_id
+    with pytest.raises(NotAuthenticated):
+        auth.authenticate(db, "st@example.com", "old-password")

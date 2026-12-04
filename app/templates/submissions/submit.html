@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% from "components/_macros.html" import breadcrumb, status_badge, field %}
+{% block title %}Submit summary{% endblock %}
+{% block breadcrumb %}{{ breadcrumb([("Modules", "/modules"), (module.module_name, "/modules"),
+                                     (paper.title, "/papers/" ~ paper.paper_id), ("Submit summary", None)]) }}{% endblock %}
+{% block content %}
+{% set sub = panel.submission %}
+<div class="narrow-page">
+  <div class="card mb-3"><div class="card-body">
+    <div class="mono mb-1">{{ module.module_order }}.{{ paper.position }} · {{ module.module_name }}</div>
+    <h1 class="h3">{{ "Edit your summary" if sub else "Submit a summary" }}</h1>
+    <p class="mb-1"><a href="/papers/{{ paper.paper_id }}">{{ paper.title }}</a>{% if paper.publication_year %} ({{ paper.publication_year }}){% endif %}
+      · <a href="{{ paper.paper_url }}" rel="noopener noreferrer">Open paper <i class="bi bi-box-arrow-up-right"></i></a></p>
+    <p class="small text-muted mb-0">
+      {{ status_badge("muted", "Closed") if panel.closed_reason else status_badge("ok", "Open") }}
+      {% if not paper.submission_enabled %}Submissions are off.{% elif paper.submission_deadline %}Deadline: {{ paper.submission_deadline | local_time }}{% else %}No deadline.{% endif %}
+    </p>
+  </div></div>
+
+  <div class="card"><div class="card-body">
+    {% if sub %}<p class="small text-muted">Submitted {{ sub.submitted_at | local_time }}{% if sub.updated_at %} · edited {{ sub.updated_at | local_time }}{% endif %}</p>{% endif %}
+    {% if panel.closed_reason %}
+      <div class="alert alert-secondary">{{ panel.closed_reason }}</div>
+      {% if sub %}<h2 class="h6">Your summary</h2><div class="prose">{{ sub.content | markdown | safe }}</div>{% endif %}
+      <a class="btn btn-outline-secondary mt-3" href="/papers/{{ paper.paper_id }}">Return to paper</a>
+    {% else %}
+      <form hx-post="/papers/{{ paper.paper_id }}/submission">
+        {{ field("Your summary or opinion", "content", value=sub.content if sub else "", maxlength=limits.SUBMISSION_CONTENT,
+                 rows=14, required=True, help="Markdown supported. You can edit until the deadline or until it is graded.") }}
+        <div class="d-flex flex-wrap justify-content-between gap-2">
+          <a class="btn btn-outline-secondary" href="/papers/{{ paper.paper_id }}"><i class="bi bi-arrow-left me-1"></i>Cancel and return to paper</a>
+          <button class="btn btn-primary" type="submit">{{ "Save changes" if sub else "Submit" }}</button>
+        </div>
+      </form>
+    {% endif %}
+  </div></div>
+</div>
+{% endblock %}

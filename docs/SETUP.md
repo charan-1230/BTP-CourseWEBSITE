@@ -58,6 +58,13 @@ pytest tests/integration/test_concurrency.py   # only the real-race tests (they 
 pytest tests/workflows tests/api       # journeys and the route sweeps
 ```
 
+## 4b. View the frontend locally
+1. Start the app (section 4) and create a professor with `scripts/bootstrap_professor.py` (section 4a). Log in at http://127.0.0.1:8000/login; the professor adds a TA on the Team page (the temporary password is shown once) and `scripts/provision_users.py` creates students.
+2. Look at each role: professor (Team page), TA (modules, papers, submissions), student (discussions, summaries, proposals, term papers).
+3. Check small screens with the browser device toolbar (F12, then Ctrl+Shift+M) at 375px and 768px.
+4. Supported browsers: current Chrome, Edge, Firefox, Safari and mobile Safari/Chrome (Bootstrap 5.3 range). No Internet Explorer.
+5. Bootstrap, Bootstrap Icons, htmx and the fonts load from CDNs, so the pages need Internet access (without it they fall back to system fonts and lose icons and the interactive parts).
+
 ## 4a. Create users (run from the repo root, venv active)
 There is no public registration. Accounts are created for `CURRENT_SEMESTER`:
 ```bash

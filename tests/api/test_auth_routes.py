@@ -72,3 +72,19 @@ def test_require_role(client, make_user):
     client.cookies.clear()
     _login(client, "ta@example.com")
     assert client.get("/_test/staff").json() == {"role": "TA"}
+
+
+def test_failed_login_keeps_email_but_never_the_password(client, make_user):
+    make_user()
+    r = _login(client, password="secret-wrong")
+    assert 'value="s@example.com"' in r.text and "secret-wrong" not in r.text
+
+
+def test_home_links_depend_on_role(client, make_user):
+    for role in ("student", "TA", "professor"):
+        client.cookies.clear()
+        make_user(f"{role}@example.com", role=role)
+        _login(client, f"{role}@example.com")
+        html = client.get("/").text
+        assert all(f'href="{h}"' in html for h in ("/modules", "/proposals", "/term-papers"))
+        assert html.count('class="tile"') == (4 if role == "professor" else 3)

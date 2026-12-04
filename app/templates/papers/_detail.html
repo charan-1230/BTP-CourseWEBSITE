@@ -1,22 +1,42 @@
+{% from "components/_macros.html" import field %}
 {% set staff = current_user.role in ("professor", "TA") %}
-<h1 class="h4">{{ paper.title }}</h1>
-<p class="text-muted">
-  {% if paper.publication_year %}{{ paper.publication_year }} · {% endif %}
-  {% if paper.doi %}DOI: <a href="https://doi.org/{{ paper.doi }}">{{ paper.doi }}</a> · {% endif %}
-  <a href="{{ paper.paper_url }}" rel="noopener noreferrer">Paper</a>
-  {% if paper.pdf_url %} · <a href="{{ paper.pdf_url }}" rel="noopener noreferrer">PDF</a>{% endif %}
-</p>
-{% if paper.abstract %}<div>{{ paper.abstract | markdown | safe }}</div>{% endif %}
-{% if staff %}
-<form class="row g-2 mt-3" hx-post="/papers/{{ paper.paper_id }}" hx-target="#paper-detail" hx-swap="innerHTML">
-  <div class="col-12"><input class="form-control" name="title" value="{{ paper.title }}" required></div>
-  <div class="col-md-6"><input class="form-control" name="paper_url" value="{{ paper.paper_url }}" required></div>
-  <div class="col-md-6"><input class="form-control" name="pdf_url" value="{{ paper.pdf_url or '' }}" placeholder="PDF URL (optional)"></div>
-  <div class="col-md-3"><input class="form-control" name="publication_year" value="{{ paper.publication_year or '' }}" placeholder="Year"></div>
-  <div class="col-md-9"><input class="form-control" name="doi" value="{{ paper.doi or '' }}" placeholder="DOI"></div>
-  <div class="col-12"><textarea class="form-control" name="abstract" rows="4" placeholder="Abstract (Markdown)">{{ paper.abstract or '' }}</textarea></div>
-  <div class="col-12"><button class="btn btn-primary" type="submit">Save</button>
-    <button type="button" class="btn btn-outline-danger" hx-delete="/papers/{{ paper.paper_id }}"
-      hx-confirm="This will also delete {{ impact.discussions }} discussions, {{ impact.comments }} comments and {{ impact.submissions }} ungraded submissions. Delete this paper?">Delete</button></div>
-</form>
-{% endif %}
+<div class="card"><div class="card-body">
+  <div class="collapse show edit-toggle">
+    <div class="d-flex justify-content-between align-items-start gap-3">
+      <div>
+        <div class="mb-2"><span class="mono">{{ module.module_order }}.{{ paper.position }} · {{ module.module_name }}</span></div>
+        <h1 class="h3">{{ paper.title }}</h1>
+      </div>
+      {% if staff %}
+      <div class="d-flex gap-2 flex-shrink-0">
+        <button class="btn btn-link icon-btn" type="button" aria-label="Edit paper" title="Edit"
+                data-bs-toggle="collapse" data-bs-target=".edit-toggle"><i class="bi bi-pencil"></i></button>
+        <button class="btn btn-link icon-btn danger" type="button" aria-label="Delete paper" title="Delete" hx-delete="/papers/{{ paper.paper_id }}"
+                hx-confirm="This will also delete {{ impact.discussions }} discussions, {{ impact.comments }} comments and {{ impact.submissions }} ungraded submissions. Delete this paper?"><i class="bi bi-trash"></i></button>
+      </div>
+      {% endif %}
+    </div>
+    <p class="text-muted">
+      {% if paper.publication_year %}{{ paper.publication_year }} · {% endif %}
+      <a href="{{ paper.paper_url }}" rel="noopener noreferrer"><i class="bi bi-box-arrow-up-right"></i> Paper</a>
+      {% if paper.pdf_url %} · <a href="{{ paper.pdf_url }}" rel="noopener noreferrer"><i class="bi bi-file-earmark-pdf"></i> PDF</a>{% endif %}
+    </p>
+    {% if paper.abstract %}<div class="prose">{{ paper.abstract | markdown | safe }}</div>
+    {% else %}<p class="text-muted mb-0">No abstract yet.</p>{% endif %}
+  </div>
+  {% if staff %}
+  <div class="collapse edit-toggle">
+    <form hx-post="/papers/{{ paper.paper_id }}" hx-target="#paper-detail" hx-swap="innerHTML">
+      {{ field("Title", "title", value=paper.title, maxlength=limits.PAPER_TITLE, required=True) }}
+      {{ field("Paper URL", "paper_url", value=paper.paper_url, type="url", required=True) }}
+      {{ field("PDF URL (optional)", "pdf_url", value=paper.pdf_url or "", type="url") }}
+      {{ field("Year", "publication_year", value=paper.publication_year or "", maxlength=4) }}
+      {{ field("Abstract (Markdown)", "abstract", value=paper.abstract or "", maxlength=limits.PAPER_ABSTRACT, rows=5) }}
+      <div class="d-flex gap-2">
+        <button class="btn btn-primary" type="submit">Save</button>
+        <button class="btn btn-outline-secondary" type="button" data-bs-toggle="collapse" data-bs-target=".edit-toggle">Cancel</button>
+      </div>
+    </form>
+  </div>
+  {% endif %}
+</div></div>

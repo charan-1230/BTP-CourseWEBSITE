@@ -1,14 +1,26 @@
-<div id="discussions-list">
-  {% for row in discussions %}
-  <div class="border-top py-1">
-    <a href="/discussions/{{ row.discussion.discussion_id }}">{{ row.discussion.title }}</a>
-    <span class="text-muted small">· {{ row.author }} · {{ row.discussion.created_at | local_time }} · {{ row.comments }} comment(s)</span>
+{% from "components/_macros.html" import role_badge, empty_state, field %}
+<div id="discussions-list" class="mt-5">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="h5 mb-0">Discussions <span class="badge text-bg-secondary">{{ discussions | length }}</span></h2>
+    <button class="btn btn-sm btn-primary" type="button" data-bs-toggle="collapse" data-bs-target="#new-discussion">
+      <i class="bi bi-plus-lg me-1"></i>Start discussion</button>
   </div>
-  {% else %}<p class="text-muted">No discussions yet.</p>
+  <div class="collapse mb-3" id="new-discussion"><div class="card"><div class="card-body">
+    <form hx-post="/papers/{{ paper.paper_id }}/discussions" hx-target="#discussions-list" hx-swap="outerHTML">
+      {{ field("Title", "title", maxlength=limits.DISCUSSION_TITLE, required=True, uid="new") }}
+      {{ field("Your question or thought (Markdown)", "body", maxlength=limits.DISCUSSION_BODY, rows=4, required=True, uid="new") }}
+      <button class="btn btn-primary" type="submit">Post discussion</button>
+    </form>
+  </div></div></div>
+  {% for row in discussions %}
+  <div class="card mb-2"><div class="card-body">
+    <div class="d-flex justify-content-between align-items-start gap-2">
+      <a class="h6 mb-1" href="/discussions/{{ row.discussion.discussion_id }}">{{ row.discussion.title }}</a>
+      <span class="badge text-bg-light border text-nowrap"><i class="bi bi-chat-left-text me-1"></i>{{ row.comments }}</span>
+    </div>
+    <div class="small text-muted mb-1">{{ row.author.full_name }} {{ role_badge(row.author.role) }} · {{ row.discussion.created_at | local_time }}</div>
+    <div class="small text-muted">{{ row.discussion.body | truncate(160) }}</div>
+  </div></div>
+  {% else %}{{ empty_state("No discussions yet. Start the first one.") }}
   {% endfor %}
-  <form class="mt-2" hx-post="/papers/{{ paper.paper_id }}/discussions" hx-target="#discussions-list" hx-swap="outerHTML">
-    <input class="form-control mb-1" name="title" placeholder="Discussion title" required>
-    <textarea class="form-control mb-1" name="body" rows="3" placeholder="Start a discussion (Markdown)" required></textarea>
-    <button class="btn btn-sm btn-primary" type="submit">Start discussion</button>
-  </form>
 </div>

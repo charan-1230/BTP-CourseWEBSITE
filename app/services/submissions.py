@@ -46,6 +46,12 @@ def get_panel(db: Session, actor: User, paper_id: int) -> Panel:
     return Panel(paper, submission, _closed_reason(db, paper, submission))
 
 
+def get_submit_page(db: Session, actor: User, paper_id: int) -> Panel:
+    """What the student's submit/edit page shows (B2): the paper, their summary and why it is closed, if it is."""
+    ensure_role(actor, "student")
+    return get_panel(db, actor, paper_id)
+
+
 def save_submission(db: Session, actor: User, paper_id: int, content: str) -> PaperSubmission:
     ensure_role(actor, "student")  # B2
     papers_service.get_paper(db, paper_id)  # 404 for other semesters

@@ -1,12 +1,29 @@
 {% extends "base.html" %}
+{% from "components/_macros.html" import page_header, empty_state %}
 {% block title %}Term papers{% endblock %}
 {% block content %}
-<h1 class="h4 mb-3">Term papers</h1>
+{{ page_header("Term papers", "Papers started from research proposals.", "Research") }}
+<div class="card mb-3"><div class="card-body">
+  <form hx-get="/term-papers" hx-target="#term-papers-table" hx-select="#term-papers-table" hx-swap="outerHTML" hx-trigger="submit, change">
+    <label class="visually-hidden" for="q">Search</label>
+    <div class="input-group">
+      <input class="form-control" id="q" name="q" value="{{ q }}" placeholder="Search title or description">
+      <button class="btn btn-outline-secondary" type="submit" aria-label="Search"><i class="bi bi-search"></i></button>
+    </div>
+  </form>
+</div></div>
+<div id="term-papers-table">
 {% for r in rows %}
-<div class="border-top py-2">
-  <a href="/term-papers/{{ r.term_paper.term_paper_id }}">{{ r.term_paper.title }}</a>
-  <span class="small text-muted">· {{ r.owner }} · from "{{ r.proposal_title }}" · {{ r.term_paper.created_at | local_time }}</span>
-</div>
-{% else %}<p class="text-muted">No term papers yet. Start one from an available proposal.</p>
+<div class="card mb-2"><div class="card-body">
+  <a class="h6 mb-1 d-inline-block" href="/term-papers/{{ r.term_paper.term_paper_id }}">{{ r.term_paper.title }}</a>
+  <div class="small text-muted">by {{ r.owner }} · {{ r.term_paper.created_at | local_time }}</div>
+  <div class="small text-muted">From proposal: <a href="/proposals/{{ r.term_paper.proposal_id }}">{{ r.proposal_title }}</a>
+    · <a href="{{ r.term_paper.github_repo_url }}" rel="noopener noreferrer">Repository <i class="bi bi-box-arrow-up-right"></i></a></div>
+</div></div>
+{% else %}
+{% if q %}{{ empty_state("No term papers match your search.", "bi-search") }}
+{% else %}{{ empty_state("No term papers yet. Start one from an available proposal.") }}
+<p class="text-center mt-3"><a class="btn btn-outline-primary" href="/proposals">Browse proposals</a></p>{% endif %}
 {% endfor %}
+</div>
 {% endblock %}

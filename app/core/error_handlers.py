@@ -1,9 +1,17 @@
 """Maps AppError and database errors to user-friendly responses (HTML, HTMX fragment or JSON)."""
+import logging
+
 from fastapi import FastAPI, Request
 from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse, Response
 from sqlalchemy.exc import IntegrityError
+from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from app.core.exceptions import AppError, Conflict, NotAuthenticated
+from app.core.templating import notify, templates
+
+log = logging.getLogger(__name__)
+
+TITLES = {403: "Not allowed", 404: "Not found", 405: "Not allowed", 409: "Not possible", 500: "Something went wrong"}
 
 FK_VIOLATION = "23503"
 UNIQUE_VIOLATION = "23505"
@@ -21,12 +29,12 @@ def translate_integrity_error(exc: IntegrityError) -> AppError:
 
 def _respond(request: Request, status_code: int, message: str) -> Response:
     if request.headers.get("hx-request"):
-        # HTMX: return a small alert fragment the page swaps in.
+        # HTMX: the page does not swap error responses; app.js shows the toast sent in HX-Trigger.
         html = f'<div class="alert alert-danger" role="alert">{_escape(message)}</div>'
-        return HTMLResponse(html, status_code=status_code, headers={"HX-Retarget": "#flash", "HX-Reswap": "innerHTML"})
+        return notify(HTMLResponse(html, status_code=status_code), message, "danger")
     if "text/html" in request.headers.get("accept", ""):
-        html = f"<h1>{status_code}</h1><p>{_escape(message)}</p>"
-        return HTMLResponse(html, status_code=status_code)
+        context = {"status_code": status_code, "title": TITLES.get(status_code, "Request refused"), "message": message}
+        return templates.TemplateResponse(request, "errors/error.html", context, status_code=status_code)
     return JSONResponse({"detail": message}, status_code=status_code)
 
 
@@ -51,3 +59,14 @@ def register_error_handlers(app: FastAPI) -> None:
     async def _integrity_error(request: Request, exc: IntegrityError):
         err = translate_integrity_error(exc)
         return _respond(request, err.status_code, err.message)
+
+    @app.exception_handler(StarletteHTTPException)
+    async def _http_error(request: Request, exc: StarletteHTTPException):
+        # Unknown URL (404) or wrong method (405): never show Starlette's plain text.
+        message = "That page does not exist." if exc.status_code == 404 else "This action is not allowed here."
+        return _respond(request, exc.status_code, message)
+
+    @app.exception_handler(Exception)
+    async def _unexpected(request: Request, exc: Exception):
+        log.exception("Unhandled error on %s %s", request.method, request.url.path)
+        return _respond(request, 500, "Something went wrong on our side. Please try again.")

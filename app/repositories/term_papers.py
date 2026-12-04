@@ -1,8 +1,9 @@
 """Term paper queries. A term paper's semester comes through its proposal (proposal -> creator)."""
-from sqlalchemy import select
+from sqlalchemy import or_, select
 from sqlalchemy.orm import Session
 
 from app.models import Feedback, FeedbackReview, GradedItemIssue, Proposal, TermPaper, TermPaperReview, User
+from app.repositories.proposals import like_pattern
 
 
 def _in_semester(semester: str):
@@ -14,8 +15,11 @@ def _in_semester(semester: str):
     )
 
 
-def list_in_semester(db: Session, semester: str) -> list[TermPaper]:
-    return list(db.scalars(_in_semester(semester).order_by(TermPaper.created_at.desc(), TermPaper.term_paper_id.desc())))
+def list_in_semester(db: Session, semester: str, q: str = "") -> list[TermPaper]:
+    stmt = _in_semester(semester)
+    if q:
+        stmt = stmt.where(or_(TermPaper.title.ilike(like_pattern(q), escape="\\"), TermPaper.description.ilike(like_pattern(q), escape="\\")))
+    return list(db.scalars(stmt.order_by(TermPaper.created_at.desc(), TermPaper.term_paper_id.desc())))
 
 
 def get_in_semester(db: Session, term_paper_id: int, semester: str, for_update: bool = False) -> TermPaper | None:

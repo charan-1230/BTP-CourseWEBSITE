@@ -21,7 +21,7 @@ def _ensure_csrf(request: Request) -> None:
 @router.get("/login")
 def login_page(request: Request):
     _ensure_csrf(request)
-    return templates.TemplateResponse(request, "auth/login.html", {"error": None})
+    return templates.TemplateResponse(request, "auth/login.html", {"error": None, "email": ""})
 
 
 @router.post("/login")
@@ -29,7 +29,7 @@ def login(request: Request, email: str = Form(...), password: str = Form(...), d
     try:
         user = auth_service.authenticate(db, email, password)
     except NotAuthenticated as exc:
-        return templates.TemplateResponse(request, "auth/login.html", {"error": exc.message}, status_code=401)
+        return templates.TemplateResponse(request, "auth/login.html", {"error": exc.message, "email": email}, status_code=401)
     request.session.clear()  # new session on login (fixation)
     request.session["user_id"] = user.user_id
     request.session["csrf_token"] = new_csrf_token()

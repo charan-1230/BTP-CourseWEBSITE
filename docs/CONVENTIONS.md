@@ -53,7 +53,7 @@ Start each phase from its list; every rule needs a service check and a test. B26
 | Reviews, objections, feedback (when built) | B3, B14-B18, B24 |
 
 ## Ordered lists (modules, and papers inside a module)
-`services/modules.py` is the reference feature: copy its layout. For anything with a gap-free order: append at `count+1`; move by swapping with the neighbour; renumber `1..n` after a delete; do it all in one `transaction(db)` after `repo.lock_ordering(...)` (a transaction-level advisory lock, needed because the DB has no unique on the order column). `ordering_locked` is enforced only by the service (B7): check it before any change to the locked item or its neighbours. `services/papers.py` follows the same recipe with one shared advisory lock per semester; moving between lists = renumber the source, append to the destination, and check the lock on both.
+`services/modules.py` is the reference feature: copy its layout. For anything with a gap-free order: append at `count+1`; move by swapping with the neighbour; renumber `1..n` after a delete; do it all in one `transaction(db)` after `repo.lock_ordering(...)` (a transaction-level advisory lock, needed because the DB has no unique on the order column). Order is changed only by `modules.save_order` (the whole order is posted at once from the Edit page and validated against the current rows). **B7 (`ordering_locked`) is superseded**: the column stays in the database for later use but nothing reads or writes it. `services/papers.py` appends at `count+1` and renumbers after a delete under the same per-semester advisory lock.
 
 ## User-generated content (discussions now; reused for summaries, feedback, objections)
 Reference: `services/discussions.py`. Any role may create unless a rule says otherwise; only the author edits (the service compares `author_user_id`); TA/professor moderate by deleting. Lengths come from `utils/limits.py`, text is required and stripped, and it is shown only through the `markdown` filter. The service sets `updated_at` on edit (NULL = never edited) and never changes a parent link. For "delete only if nobody depends on it" rules, load the parent row `FOR UPDATE` inside the transaction so a concurrent post cannot slip in.
@@ -74,6 +74,19 @@ Reference: `services/collaboration.py`. Move rows through states with a status c
 - CSRF is global: every POST/PUT/PATCH/DELETE needs the session token, sent by HTMX automatically (`hx-headers` on `<body>`) or as a hidden `csrf_token` field in plain forms.
 - Deferred: login rate limiting, password reset/change, IIIT CAS.
 
+## Frontend building blocks
+- **Layout:** every page extends `base.html` and fills `title`, optional `breadcrumb` and `content`. The navbar, the toast area, the confirm dialog, the loading bar and the CSRF header come from the base; do not repeat them.
+- **Macros:** `components/_macros.html` (`page_header`, `breadcrumb`, `status_badge`, `role_badge`, `empty_state`, `field`, `placeholder_card`). Add a macro only when three or more places need it. Inputs take `maxlength` from `limits` (`limits.MODULE_NAME`), the same constants the services check.
+- **Style:** Bootstrap classes plus the helpers in `static/css/app.css` (colours are tokens in `:root`); no inline `style=`. Markdown output is wrapped in `<div class="prose">`.
+- **Feedback (toasts):** every write route that answers an HTMX request calls `notify(response, "Saved.", focus="module-3")` (`core/templating.py`), which sets an `HX-Trigger-After-Swap` header that `static/js/app.js` turns into a toast, scrolls to `focus` and highlights it. A route that ends in `HX-Redirect` calls `flash(request, "...")` first; `base.html` shows it once on the next page. Errors send the same header with `kind="danger"`. Do not put "Saved." alerts inside partials.
+- **`static/js/app.js`:** the only script file (no inline JS, no `onclick`/`hx-on`). It handles toasts, the styled confirm dialog (it reuses the `hx-confirm` text), the top loading bar, `form[data-reset]` (clear and close after success), `data-copy` buttons and the modules Edit mode.
+- **Edit modes (modules page):** Edit opens a menu (Add, Reorder, Delete, Edit details); `data-mode` on `#modules-wrap` shows only the controls marked `.mode-add`, `.mode-reorder`, `.mode-delete` or `.mode-details`. Only Reorder is a draft (Save posts `POST /modules/order`, Cancel reloads); the others save at once. A paper delete from this page uses `DELETE /papers/{id}?from=modules`.
+- **Inline edit:** a detail card holds two blocks, `div.collapse.show.edit-toggle` (the content, with icon buttons for edit and delete) and `div.collapse.edit-toggle` (the form with Save and Cancel). The pencil and Cancel are `data-bs-toggle="collapse" data-bs-target=".edit-toggle"`, which flips both blocks without JS. Icon-only buttons need an `aria-label` and a `title`; delete keeps `hx-confirm`. Style them `btn btn-link icon-btn` (add `danger` for the trash): no box, grey, cobalt/crimson on hover. The professor role colour is the purple token (`--sp-purple`).
+- **Errors:** browsers get `errors/error.html`, HTMX gets a small alert body plus the error toast (not swapped), other clients get JSON; unexpected errors show a fixed message, never exception text. `base.html` carries an `htmx-config` meta that tells htmx not to swap 4xx/5xx bodies (the toast shows the message); do not remove it.
+- **Repeated forms:** `field(..., uid=...)` appends a suffix to the element id so several forms on one page never share ids.
+- **Contrast:** badge and button colours must keep 4.5:1 for text (white on `--sp-emerald`, white on amber `.text-bg-warning`); check new colours before adding them.
+- **Page sweep:** `tests/api/test_page_sweep.py` renders every GET page as student, other student, TA and professor and checks status, internal links, one `<h1>`, unique ids, labelled inputs and `rel="noopener"`. **A new GET route must be added to `PAGES` there** (a guard test fails otherwise).
+
 ## Testing layers
 | Folder | Proves | Session |
 |---|---|---|
@@ -93,7 +106,7 @@ The sweeps (`test_route_security.py`, `test_semester_isolation.py`, `test_delete
 | B4 deactivated users are out at once | `services/auth.py` | `test_auth_service`, study workflow |
 | B5 lowercase emails, one per semester | `services/users.py`, `auth.py` | `test_users_service`, `test_auth_service` |
 | B6 only staff change modules and papers | `services/modules.py`, `papers.py` | module/paper service tests, route security |
-| B7 ordering lock | `services/modules.py`, `papers.py` | module/paper service tests, study workflow |
+| B7 ordering lock | superseded (column kept, not enforced) | `test_locked_flag_is_ignored`, `test_locked_flag_no_longer_blocks_anything` |
 | B8 gap-free order numbers | `services/modules.py`, `papers.py` | service tests, `test_concurrency` |
 | B9 unique bare DOI | `services/papers.py` | `test_papers_service`, `test_concurrency` |
 | B10 no delete of a paper with graded summaries | `services/papers.py` | `test_papers_service`, delete messages, study workflow |

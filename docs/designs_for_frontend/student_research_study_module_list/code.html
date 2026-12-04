@@ -1,0 +1,806 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_standard" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"error-container":"#ffdad6","outline":"#75777d","on-error":"#ffffff","on-surface":"#131b2e","on-error-container":"#93000a","surface-container-high":"#e2e7ff","primary-container":"#1e293b","outline-variant":"#c5c6cd","on-tertiary":"#ffffff","tertiary-fixed-dim":"#68dba9","on-tertiary-fixed":"#002114","surface-variant":"#dae2fd","on-surface-variant":"#45474c","on-secondary-fixed-variant":"#0039b5","primary-fixed-dim":"#bcc7de","on-tertiary-fixed-variant":"#005137","tertiary-fixed":"#85f8c4","on-primary-fixed":"#111c2d","on-secondary-fixed":"#001551","inverse-surface":"#283044","surface-container":"#eaedff","surface-container-lowest":"#ffffff","on-primary-fixed-variant":"#3c475a","error":"#ba1a1a","on-secondary-container":"#fffbff","secondary-fixed-dim":"#b7c4ff","on-tertiary-container":"#24a375","tertiary-container":"#00301f","surface-bright":"#faf8ff","on-primary-container":"#8590a6","on-secondary":"#ffffff","secondary-container":"#4069f2","tertiary":"#00190e","primary":"#091426","surface-container-highest":"#dae2fd","surface-container-low":"#f2f3ff","secondary-fixed":"#dce1ff","on-primary":"#ffffff","primary-fixed":"#d8e3fb","on-background":"#131b2e","background":"#faf8ff","surface":"#faf8ff","secondary":"#1d4ed8","inverse-primary":"#bcc7de","surface-tint":"#545f73","inverse-on-surface":"#eef0ff","surface-dim":"#d2d9f4"},borderRadius:{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},spacing:{"gutter":"1.5rem","margin":"2rem","space-xs":"0.25rem","space-2xl":"3rem","space-xl":"2rem","gutter-sm":"1rem","space-sm":"0.5rem","margin-sm":"1rem","space-lg":"1.5rem","space-xxs":"0.125rem","space-md":"1rem"},fontFamily:{"headline-md":["Newsreader"],"mono-data":["JetBrains Mono"],"body-editorial-lg":["Newsreader"],"body-lg":["Inter"],"display-lg":["Newsreader"],"headline-lg":["Newsreader"],"label-sm":["Inter"],"body-sm":["Inter"],"display-lg-mobile":["Newsreader"],"headline-sm":["Newsreader"],"headline-lg-mobile":["Newsreader"],"label-md":["Inter"],"body-md":["Inter"]},fontSize:{"headline-md":["24px",{"lineHeight":"32px","letterSpacing":"-0.01em","fontWeight":"600"}],"mono-data":["12px",{"lineHeight":"16px","fontWeight":"400"}],"body-editorial-lg":["18px",{"lineHeight":"28px","fontWeight":"400"}],"body-lg":["16px",{"lineHeight":"24px","fontWeight":"400"}],"display-lg":["44px",{"lineHeight":"52px","letterSpacing":"-0.02em","fontWeight":"500"}],"headline-lg":["32px",{"lineHeight":"40px","letterSpacing":"-0.015em","fontWeight":"600"}],"label-sm":["11px",{"lineHeight":"16px","letterSpacing":"0.03em","fontWeight":"600"}],"body-sm":["12px",{"lineHeight":"16px","fontWeight":"400"}],"display-lg-mobile":["32px",{"lineHeight":"40px","letterSpacing":"-0.015em","fontWeight":"500"}],"headline-sm":["20px",{"lineHeight":"28px","fontWeight":"600"}],"headline-lg-mobile":["26px",{"lineHeight":"34px","letterSpacing":"-0.01em","fontWeight":"600"}],"label-md":["13px",{"lineHeight":"18px","letterSpacing":"0.01em","fontWeight":"600"}],"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}]}}}}</script></head><body class="bg-background font-body-md text-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 right-0 z-50 bg-surface/90 backdrop-blur-xl border-b border-outline-variant/40 shadow-[0_1px_8px_rgba(0,0,0,0.03)]"><div class="h-16 w-full max-w-7xl mx-auto px-gutter flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-lg"><a class="flex items-center gap-space-sm cursor-pointer" href="{{DATA:SCREEN:SCREEN_24}}"><img alt="Research Platform Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1VNYmxTpXD_AlTrduJ-9OCkHxdXsYx5EWAM9VPerhW-NU-fzh9YnRwBR087FKPg2DYWbU45Rnx1o4eCTHbE3Gwp_Va4TO2dqfKf7IgXi9E2EbArofFHBrmxA7S9s_jwd6qt8dMFcRr8qfXDexpBxthVJ4JePx2NnsJIWd3eNU-1-nnHqpdbax1CRBgcDIWQE_7EJ1ZPJBf4Qe0CYtkO7gOCuzx7f6Pu1OJITLW4PQUXyQarbM8pNJ1aVnMY"><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-primary tracking-tight leading-none">ScholarPulse</span><span class="font-mono-data text-mono-data text-on-surface-variant font-medium mt-0.5">CS 8803: Advanced Systems &amp; AI</span></div></a><div class="h-6 w-px bg-outline-variant/60 mx-space-xs hidden lg:block"></div><nav class="hidden md:flex items-center gap-1.5 p-1 bg-surface-container-low/60 rounded-xl" data-active-classes="bg-surface-container-high text-on-surface font-semibold shadow-sm border border-outline-variant/30"><a aria-current="page" class="px-3 py-1.5 rounded-lg transition-colors bg-surface-container-high text-on-surface font-semibold shadow-sm border border-outline-variant/30" data-path="student-research-study" href="{{DATA:SCREEN:SCREEN_34}}">Student Research Study</a><a class="px-3 py-1.5 rounded-lg text-on-surface-variant font-label-md text-label-md transition-colors hover:text-on-surface hover:bg-surface-container-high/60" data-path="ideas-for-new-research" href="{{DATA:SCREEN:SCREEN_22}}">Research Proposals</a><a class="px-3 py-1.5 rounded-lg text-on-surface-variant font-label-md text-label-md transition-colors hover:text-on-surface hover:bg-surface-container-high/60" data-path="term-papers" href="{{DATA:SCREEN:SCREEN_16}}">Term Papers</a><a class="px-3 py-1.5 rounded-lg text-on-surface-variant font-label-md text-label-md transition-colors hover:text-on-surface hover:bg-surface-container-high/60 inline-flex items-center gap-1.5" data-path="ta-management" href="{{DATA:SCREEN:SCREEN_12}}"><span>TA Management</span><span class="px-1.5 py-0.5 rounded text-[10px] uppercase tracking-wider font-semibold bg-surface-container text-secondary border border-outline-variant/40">Faculty</span></a><a class="px-3 py-1.5 rounded-lg text-on-surface-variant font-label-md text-label-md transition-colors hover:text-on-surface hover:bg-surface-container-high/60 inline-flex items-center gap-1.5" data-path="faculty-objections" href="{{DATA:SCREEN:SCREEN_10}}"><span>Faculty Objections</span><span class="px-1.5 py-0.5 rounded text-[10px] uppercase tracking-wider font-semibold bg-secondary-fixed text-on-secondary-fixed border border-outline-variant/40">Faculty</span></a></nav></div><div class="flex items-center gap-space-md"><div class="flex items-center p-0.5 bg-surface-container-low rounded-full border border-outline-variant/50"><div class="flex items-center gap-1.5 px-3 py-1 bg-surface-container-lowest rounded-full shadow-sm border border-outline-variant/40 text-on-surface"><span class="font-label-sm text-label-sm font-semibold text-secondary">Faculty View</span><span class="font-body-sm text-body-sm text-on-surface-variant hidden xl:inline">• Prof. Eleanor Vance</span></div><button class="px-2.5 py-1 text-on-surface-variant font-label-sm text-label-sm transition-colors hover:text-on-surface" type="button">Student View</button></div><div class="flex items-center gap-space-xs pl-space-xs border-l border-outline-variant/40"><div class="relative flex items-center gap-1.5 cursor-pointer p-0.5 rounded-full hover:bg-surface-container-high/50 transition-colors"><img alt="Profile" class="w-8 h-8 rounded-full object-cover ring-1 ring-outline-variant/60" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBNgYWN7abZparuuO9-nGfwJ7RwfIU9_K_Xis59f96Kc_63Sby-vjwYnxP_IgKGq84oRKXTY7RhENgsIVgm4nhn7JEoNM1Uw3tnh9A3iHRwtFpUo5glpalJpdzOKUslM7Tz-3xAqk0vxfdXCL2aOWWON6WFWBrkoQbvIXpqZ70be8X4DNaNNC_ooZhB1Q6iWDi8YF0XWZquCn4ZM6fYH7H85KTMaQZ5bWQAF7lV2IIA2k_Yat-gqh802A"><span class="material-symbols-outlined text-[18px] text-on-surface-variant">expand_more</span></div></div></div></div></header><main class="w-full pt-16 bg-background"><div class="w-full border-b border-outline-variant/30 bg-surface-container-lowest/60"><div class="max-w-7xl mx-auto px-gutter py-space-sm flex items-center justify-between font-label-sm text-label-sm"><div class="flex items-center gap-space-xs text-on-surface-variant"><span class="hover:text-on-surface transition-colors cursor-pointer">Courses</span><span class="text-outline-variant">/</span><span class="hover:text-on-surface transition-colors cursor-pointer">CS 8803</span><span class="text-outline-variant">/</span><span class="text-on-surface font-semibold">Curriculum &amp; Workspace</span></div><div class="flex items-center gap-space-sm font-mono-data text-mono-data text-on-surface-variant"><span class="inline-block w-2 h-2 rounded-full bg-tertiary-fixed-dim ring-2 ring-tertiary-fixed/30"></span><span>Spring Term 2025 • Active Session</span></div></div></div><div class="max-w-7xl mx-auto px-gutter py-space-lg"><div class="flex flex-col w-full">
+<!-- Role Controller & Mode Banner -->
+<div class="mb-space-lg flex flex-col md:flex-row md:items-center justify-between gap-space-md p-space-md bg-surface-container-low rounded-xl">
+<div class="flex items-center gap-space-md">
+<div class="flex items-center p-1 bg-surface-container-highest rounded-full">
+<button class="px-4 py-1.5 rounded-full font-label-md text-label-md transition-all text-on-surface-variant hover:text-on-surface" id="btn-mode-student" onclick="setRoleMode('student')">
+          Student View (Read-Only)
+        </button>
+<button class="px-4 py-1.5 rounded-full font-label-md text-label-md bg-surface-container-lowest text-on-surface shadow-sm font-semibold transition-all" id="btn-mode-faculty" onclick="setRoleMode('faculty')">
+          Professor / TA Mode (Active)
+        </button>
+</div>
+<div class="flex items-center gap-2 pl-space-sm border-l border-outline-variant/30" id="faculty-edit-switch">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold">Edit Mode:</span>
+<button class="flex items-center gap-1.5 px-3 py-1 rounded-full text-label-sm font-semibold transition-all bg-secondary text-on-secondary shadow-sm" id="toggle-edit-btn" onclick="toggleEditMode()">
+<span class="w-2 h-2 rounded-full bg-surface-container-lowest animate-pulse"></span>
+<span id="edit-mode-label">ACTIVE</span>
+</button>
+</div>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="font-mono-data text-mono-data text-on-surface-variant">Syllabus Index: 9 Required Citations</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-mono-data text-mono-data">v2025.1</span>
+</div>
+</div>
+<!-- Page Header -->
+<div class="mb-space-xl flex flex-col lg:flex-row lg:items-end justify-between gap-space-lg">
+<div class="max-w-3xl">
+<div class="flex items-center gap-2 mb-2">
+<span class="px-2 py-0.5 rounded font-mono-data text-mono-data bg-surface-container-high text-secondary font-medium">CURRICULUM ARCHIVE</span>
+<span class="font-mono-data text-mono-data text-on-surface-variant">CS 8803 Graduate Seminar</span>
+</div>
+<h1 class="font-display-lg text-display-lg text-primary tracking-tight">Student Research Study</h1>
+<p class="font-body-editorial-lg text-body-editorial-lg text-on-surface-variant mt-space-xs">
+        Foundational and contemporary research literature categorized across syllabus modules. Review assigned readings, opinion summaries, and submission links.
+      </p>
+</div>
+<!-- Quick Action / Add Trigger for Edit Mode -->
+<div class="flex items-center gap-space-sm" id="quick-action-container">
+<button class="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-primary text-on-primary hover:bg-primary-container shadow-sm transition-all font-label-md text-label-md" onclick="openAddPaperModal()">
+<span class="material-symbols-outlined text-[18px]">add_circle</span>
+<span>Add Research Paper</span>
+</button>
+</div>
+</div>
+<!-- Professor / TA Management & Auto-Reordering Panel (Conditional on Edit Mode) -->
+<div class="mb-space-2xl p-space-lg bg-surface-container-lowest rounded-xl shadow-sm transition-all" id="ai-reorder-panel">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md mb-space-md">
+<div class="flex items-start gap-space-sm">
+<div class="p-2 rounded-lg bg-secondary-container/20 text-secondary">
+<span class="material-symbols-outlined text-[22px]">auto_read_pause</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<h2 class="font-headline-sm text-headline-sm text-primary">Semantic Dependency &amp; Reordering Engine</h2>
+<span class="px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant font-label-sm text-label-sm font-semibold">AI Assistant</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+            Restructure module papers according to foundational prerequisites, historical chronology, or specific topic focus.
+          </p>
+</div>
+</div>
+<div class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container-low text-on-surface-variant font-mono-data text-mono-data">
+<span class="inline-block w-2 h-2 rounded-full bg-tertiary-fixed-dim"></span>
+<span>Auto-Save Enabled • Changes Persisted</span>
+</div>
+</div>
+<!-- Search & Reorder Input -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-space-sm items-center">
+<div class="md:col-span-9 relative">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">psychology</span>
+<input class="w-full pl-11 pr-4 py-2.5 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:bg-surface-container-lowest focus:ring-2 focus:ring-secondary/40 outline-none transition-all placeholder:text-outline" id="reorder-input" placeholder="Enter research focus or topic (e.g. 'Instruction Alignment &amp; Direct Preferences')..." type="text" value="Fault-Tolerant Consensus &amp; BFT Prerequisites">
+</div>
+<div class="md:col-span-3 flex items-center gap-2">
+<button class="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-secondary text-on-secondary hover:bg-secondary-container shadow-sm font-label-md text-label-md transition-all" onclick="simulateAiReorder()">
+<span class="material-symbols-outlined text-[18px]">reorder</span>
+<span>Generate Order</span>
+</button>
+</div>
+</div>
+<!-- Status helper / notification badge -->
+<div class="mt-space-md flex items-center justify-between gap-space-sm p-3 rounded-lg bg-surface-container text-on-surface" id="reorder-alert">
+<div class="flex items-center gap-2 font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[18px] text-secondary">info</span>
+<span>Order sequence synced: Thematic prerequisite ordering applied to <strong>Consensus &amp; Alignment</strong> sub-trees.</span>
+</div>
+<button class="text-on-surface-variant hover:text-on-surface" onclick="document.getElementById('reorder-alert').classList.add('hidden')">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+</div>
+<!-- MODULE 01 -->
+<section class="mb-space-2xl">
+<!-- Module Header -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm pb-space-sm mb-space-md">
+<div class="flex items-center gap-space-md">
+<span class="w-8 h-8 rounded-lg bg-primary text-on-primary flex items-center justify-center font-mono-data text-mono-data font-bold">01</span>
+<div>
+<h2 class="font-headline-md text-headline-md text-primary">Foundations of Distributed Consensus</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Replication protocols, synchrony assumptions, leader election, and Paxos state engines.</p>
+</div>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm font-semibold">4 Assigned Papers</span>
+<button class="faculty-action items-center gap-1.5 px-3 py-1 rounded-lg bg-surface-container-low text-secondary hover:bg-surface-container-high font-label-sm text-label-sm font-semibold transition-colors flex" onclick="openAddPaperModal(1)">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span>Add Paper to Module 1</span>
+</button>
+</div>
+</div>
+<!-- Paper Cards Container -->
+<div class="space-y-space-sm" id="module-1-papers">
+<!-- 1.1 Paxos Made Simple -->
+<div class="paper-item group flex flex-col md:flex-row md:items-center justify-between gap-space-md p-space-md bg-surface-container-lowest rounded-xl shadow-sm hover:shadow-md transition-all">
+<div class="flex items-start md:items-center gap-space-md min-w-0">
+<!-- Drag Affordance (Edit Mode) -->
+<div class="faculty-action items-center gap-1 text-outline cursor-grab active:cursor-grabbing hover:text-secondary flex">
+<span class="material-symbols-outlined text-[20px]">drag_indicator</span>
+</div>
+<!-- Order Tag -->
+<div class="flex flex-col items-center justify-center w-10 h-10 rounded-lg bg-surface-container-low text-primary shrink-0">
+<span class="font-mono-data text-mono-data font-bold">1.1</span>
+</div>
+<!-- Metadata & Details -->
+<div class="min-w-0">
+<div class="flex flex-wrap items-center gap-2 mb-1">
+<span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Foundational Protocol</span>
+<span class="font-mono-data text-mono-data text-on-surface-variant">DOI: 10.1145/581888.581890</span>
+<span class="font-mono-data text-mono-data text-on-surface-variant">• 2,410 Citations</span>
+</div>
+<a class="font-headline-sm text-headline-sm text-primary hover:text-secondary transition-colors block truncate" href="{{DATA:SCREEN:SCREEN_22}}">
+              Paxos Made Simple
+            </a>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+<span class="font-medium text-on-surface">Leslie Lamport</span> • ACM SIGACT News (2001)
+            </p>
+</div>
+</div>
+<div class="flex items-center justify-between md:justify-end gap-space-md shrink-0 pt-space-xs md:pt-0">
+<div class="flex items-center gap-1.5 flex-wrap">
+<span class="px-2 py-1 rounded bg-surface-container-low font-mono-data text-mono-data text-on-surface-variant">Replication</span>
+<span class="px-2 py-1 rounded bg-surface-container-low font-mono-data text-mono-data text-on-surface-variant">State Machine</span>
+</div>
+<!-- Faculty Reorder / Delete Controls -->
+<div class="faculty-action items-center gap-1 flex">
+<button class="p-1 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" title="Move Up">
+<span class="material-symbols-outlined text-[18px]">keyboard_arrow_up</span>
+</button>
+<button class="p-1 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" title="Move Down">
+<span class="material-symbols-outlined text-[18px]">keyboard_arrow_down</span>
+</button>
+<button class="p-1 rounded text-error hover:bg-error-container/40" onclick="removePaper(this)" title="Delete Item">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+<a class="flex items-center gap-1 text-secondary font-label-md text-label-md hover:underline" href="{{DATA:SCREEN:SCREEN_22}}">
+<span>Details &amp; Discussion</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- 1.2 Raft Consensus -->
+<div class="paper-item group flex flex-col md:flex-row md:items-center justify-between gap-space-md p-space-md bg-surface-container-lowest rounded-xl shadow-sm hover:shadow-md transition-all">
+<div class="flex items-start md:items-center gap-space-md min-w-0">
+<div class="faculty-action items-center gap-1 text-outline cursor-grab hover:text-secondary flex">
+<span class="material-symbols-outlined text-[20px]">drag_indicator</span>
+</div>
+<div class="flex flex-col items-center justify-center w-10 h-10 rounded-lg bg-surface-container-low text-primary shrink-0">
+<span class="font-mono-data text-mono-data font-bold">1.2</span>
+</div>
+<div class="min-w-0">
+<div class="flex flex-wrap items-center gap-2 mb-1">
+<span class="px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant font-label-sm text-label-sm">Primary Discussion</span>
+<span class="font-mono-data text-mono-data text-on-surface-variant">USENIX ATC '14</span>
+<span class="font-mono-data text-mono-data text-on-surface-variant">• 1,840 Citations</span>
+</div>
+<a class="font-headline-sm text-headline-sm text-primary hover:text-secondary transition-colors block truncate" href="#">
+              In Search of an Understandable Consensus Algorithm (Raft)
+            </a>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+<span class="font-medium text-on-surface">Diego Ongaro, John Ousterhout</span> • Stanford University (2014)
+            </p>
+</div>
+</div>
+<div class="flex items-center justify-between md:justify-end gap-space-md shrink-0 pt-space-xs md:pt-0">
+<div class="flex items-center gap-1.5 flex-wrap">
+<span class="px-2 py-1 rounded bg-surface-container-low font-mono-data text-mono-data text-on-surface-variant">Leader Election</span>
+<span class="px-2 py-1 rounded bg-surface-container-low font-mono-data text-mono-data text-on-surface-variant">Log Replication</span>
+</div>
+<div class="faculty-action items-center gap-1 flex">
+<button class="p-1 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" title="Move Up">
+<span class="material-symbols-outlined text-[18px]">keyboard_arrow_up</span>
+</button>
+<button class="p-1 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" title="Move Down">
+<span class="material-symbols-outlined text-[18px]">keyboard_arrow_down</span>
+</button>
+<button class="p-1 rounded text-error hover:bg-error-container/40" onclick="removePaper(this)" title="Delete Item">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+<a class="flex items-center gap-1 text-secondary font-label-md text-label-md hover:underline" href="#">
+<span>Details &amp; Discussion</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- 1.3 Spanner Database -->
+<div class="paper-item group flex flex-col md:flex-row md:items-center justify-between gap-space-md p-space-md bg-surface-container-lowest rounded-xl shadow-sm hover:shadow-md transition-all">
+<div class="flex items-start md:items-center gap-space-md min-w-0">
+<div class="faculty-action items-center gap-1 text-outline cursor-grab hover:text-secondary flex">
+<span class="material-symbols-outlined text-[20px]">drag_indicator</span>
+</div>
+<div class="flex flex-col items-center justify-center w-10 h-10 rounded-lg bg-surface-container-low text-primary shrink-0">
+<span class="font-mono-data text-mono-data font-bold">1.3</span>
+</div>
+<div class="min-w-0">
+<div class="flex flex-wrap items-center gap-2 mb-1">
+<span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Applied Industry Scale</span>
+<span class="font-mono-data text-mono-data text-on-surface-variant">OSDI '12</span>
+<span class="font-mono-data text-mono-data text-on-surface-variant">• 3,190 Citations</span>
+</div>
+<a class="font-headline-sm text-headline-sm text-primary hover:text-secondary transition-colors block truncate" href="#">
+              Spanner: Google’s Globally-Distributed Database
+            </a>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+<span class="font-medium text-on-surface">James C. Corbett, Jeffrey Dean, Michael Epstein, et al.</span> • Google (2012)
+            </p>
+</div>
+</div>
+<div class="flex items-center justify-between md:justify-end gap-space-md shrink-0 pt-space-xs md:pt-0">
+<div class="flex items-center gap-1.5 flex-wrap">
+<span class="px-2 py-1 rounded bg-surface-container-low font-mono-data text-mono-data text-on-surface-variant">TrueTime API</span>
+<span class="px-2 py-1 rounded bg-surface-container-low font-mono-data text-mono-data text-on-surface-variant">Multi-Paxos</span>
+</div>
+<div class="faculty-action items-center gap-1 flex">
+<button class="p-1 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" title="Move Up">
+<span class="material-symbols-outlined text-[18px]">keyboard_arrow_up</span>
+</button>
+<button class="p-1 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" title="Move Down">
+<span class="material-symbols-outlined text-[18px]">keyboard_arrow_down</span>
+</button>
+<button class="p-1 rounded text-error hover:bg-error-container/40" onclick="removePaper(this)" title="Delete Item">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+<a class="flex items-center gap-1 text-secondary font-label-md text-label-md hover:underline" href="#">
+<span>Details &amp; Discussion</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- 1.4 Practical Byzantine Fault Tolerance -->
+<div class="paper-item group flex flex-col md:flex-row md:items-center justify-between gap-space-md p-space-md bg-surface-container-lowest rounded-xl shadow-sm hover:shadow-md transition-all">
+<div class="flex items-start md:items-center gap-space-md min-w-0">
+<div class="faculty-action items-center gap-1 text-outline cursor-grab hover:text-secondary flex">
+<span class="material-symbols-outlined text-[20px]">drag_indicator</span>
+</div>
+<div class="flex flex-col items-center justify-center w-10 h-10 rounded-lg bg-surface-container-low text-primary shrink-0">
+<span class="font-mono-data text-mono-data font-bold">1.4</span>
+</div>
+<div class="min-w-0">
+<div class="flex flex-wrap items-center gap-2 mb-1">
+<span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Malicious Adversaries</span>
+<span class="font-mono-data text-mono-data text-on-surface-variant">OSDI '99</span>
+<span class="font-mono-data text-mono-data text-on-surface-variant">• 4,920 Citations</span>
+</div>
+<a class="font-headline-sm text-headline-sm text-primary hover:text-secondary transition-colors block truncate" href="#">
+              Practical Byzantine Fault Tolerance (PBFT)
+            </a>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+<span class="font-medium text-on-surface">Miguel Castro, Barbara Liskov</span> • MIT Laboratory for Computer Science (1999)
+            </p>
+</div>
+</div>
+<div class="flex items-center justify-between md:justify-end gap-space-md shrink-0 pt-space-xs md:pt-0">
+<div class="flex items-center gap-1.5 flex-wrap">
+<span class="px-2 py-1 rounded bg-surface-container-low font-mono-data text-mono-data text-on-surface-variant">BFT Model</span>
+<span class="px-2 py-1 rounded bg-surface-container-low font-mono-data text-mono-data text-on-surface-variant">Cryptographic Auth</span>
+</div>
+<div class="faculty-action items-center gap-1 flex">
+<button class="p-1 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" title="Move Up">
+<span class="material-symbols-outlined text-[18px]">keyboard_arrow_up</span>
+</button>
+<button class="p-1 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" title="Move Down">
+<span class="material-symbols-outlined text-[18px]">keyboard_arrow_down</span>
+</button>
+<button class="p-1 rounded text-error hover:bg-error-container/40" onclick="removePaper(this)" title="Delete Item">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+<a class="flex items-center gap-1 text-secondary font-label-md text-label-md hover:underline" href="#">
+<span>Details &amp; Discussion</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- MODULE 02 -->
+<section class="mb-space-2xl">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm pb-space-sm mb-space-md">
+<div class="flex items-center gap-space-md">
+<span class="w-8 h-8 rounded-lg bg-primary text-on-primary flex items-center justify-center font-mono-data text-mono-data font-bold">02</span>
+<div>
+<h2 class="font-headline-md text-headline-md text-primary">Large Language Model Alignment &amp; Inference</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Reinforcement learning from human feedback, direct preference objectives, and memory bandwidth bounds.</p>
+</div>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm font-semibold">3 Assigned Papers</span>
+<button class="faculty-action items-center gap-1.5 px-3 py-1 rounded-lg bg-surface-container-low text-secondary hover:bg-surface-container-high font-label-sm text-label-sm font-semibold transition-colors flex" onclick="openAddPaperModal(2)">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span>Add Paper to Module 2</span>
+</button>
+</div>
+</div>
+<!-- Paper Cards Container -->
+<div class="space-y-space-sm" id="module-2-papers">
+<!-- 2.1 RLHF -->
+<div class="paper-item group flex flex-col md:flex-row md:items-center justify-between gap-space-md p-space-md bg-surface-container-lowest rounded-xl shadow-sm hover:shadow-md transition-all">
+<div class="flex items-start md:items-center gap-space-md min-w-0">
+<div class="faculty-action items-center gap-1 text-outline cursor-grab hover:text-secondary flex">
+<span class="material-symbols-outlined text-[20px]">drag_indicator</span>
+</div>
+<div class="flex flex-col items-center justify-center w-10 h-10 rounded-lg bg-surface-container-low text-primary shrink-0">
+<span class="font-mono-data text-mono-data font-bold">2.1</span>
+</div>
+<div class="min-w-0">
+<div class="flex flex-wrap items-center gap-2 mb-1">
+<span class="px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm">Seminal Benchmark</span>
+<span class="font-mono-data text-mono-data text-on-surface-variant">NeurIPS '22</span>
+<span class="font-mono-data text-mono-data text-on-surface-variant">• 1,420 Citations</span>
+</div>
+<a class="font-headline-sm text-headline-sm text-primary hover:text-secondary transition-colors block truncate" href="#">
+              Training Language Models to Follow Instructions with Human Feedback
+            </a>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+<span class="font-medium text-on-surface">Long Ouyang, Jeffrey Wu, Xu Jiang, et al.</span> • OpenAI (2022)
+            </p>
+</div>
+</div>
+<div class="flex items-center justify-between md:justify-end gap-space-md shrink-0 pt-space-xs md:pt-0">
+<div class="flex items-center gap-1.5 flex-wrap">
+<span class="px-2 py-1 rounded bg-surface-container-low font-mono-data text-mono-data text-on-surface-variant">InstructGPT</span>
+<span class="px-2 py-1 rounded bg-surface-container-low font-mono-data text-mono-data text-on-surface-variant">PPO Alignment</span>
+</div>
+<div class="faculty-action items-center gap-1 flex">
+<button class="p-1 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" title="Move Up">
+<span class="material-symbols-outlined text-[18px]">keyboard_arrow_up</span>
+</button>
+<button class="p-1 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" title="Move Down">
+<span class="material-symbols-outlined text-[18px]">keyboard_arrow_down</span>
+</button>
+<button class="p-1 rounded text-error hover:bg-error-container/40" onclick="removePaper(this)" title="Delete Item">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+<a class="flex items-center gap-1 text-secondary font-label-md text-label-md hover:underline" href="#">
+<span>Details &amp; Discussion</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- 2.2 DPO -->
+<div class="paper-item group flex flex-col md:flex-row md:items-center justify-between gap-space-md p-space-md bg-surface-container-lowest rounded-xl shadow-sm hover:shadow-md transition-all">
+<div class="flex items-start md:items-center gap-space-md min-w-0">
+<div class="faculty-action items-center gap-1 text-outline cursor-grab hover:text-secondary flex">
+<span class="material-symbols-outlined text-[20px]">drag_indicator</span>
+</div>
+<div class="flex flex-col items-center justify-center w-10 h-10 rounded-lg bg-surface-container-low text-primary shrink-0">
+<span class="font-mono-data text-mono-data font-bold">2.2</span>
+</div>
+<div class="min-w-0">
+<div class="flex flex-wrap items-center gap-2 mb-1">
+<span class="px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant font-label-sm text-label-sm">High Impact</span>
+<span class="font-mono-data text-mono-data text-on-surface-variant">NeurIPS '23</span>
+<span class="font-mono-data text-mono-data text-on-surface-variant">• 890 Citations</span>
+</div>
+<a class="font-headline-sm text-headline-sm text-primary hover:text-secondary transition-colors block truncate" href="#">
+              Direct Preference Optimization: Your Language Model is Secretly a Reward Model
+            </a>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+<span class="font-medium text-on-surface">Rafael Rafailov, Archit Sharma, Eric Mitchell, et al.</span> • Stanford University (2023)
+            </p>
+</div>
+</div>
+<div class="flex items-center justify-between md:justify-end gap-space-md shrink-0 pt-space-xs md:pt-0">
+<div class="flex items-center gap-1.5 flex-wrap">
+<span class="px-2 py-1 rounded bg-surface-container-low font-mono-data text-mono-data text-on-surface-variant">Closed-form Loss</span>
+<span class="px-2 py-1 rounded bg-surface-container-low font-mono-data text-mono-data text-on-surface-variant">Reward Free</span>
+</div>
+<div class="faculty-action items-center gap-1 flex">
+<button class="p-1 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" title="Move Up">
+<span class="material-symbols-outlined text-[18px]">keyboard_arrow_up</span>
+</button>
+<button class="p-1 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" title="Move Down">
+<span class="material-symbols-outlined text-[18px]">keyboard_arrow_down</span>
+</button>
+<button class="p-1 rounded text-error hover:bg-error-container/40" onclick="removePaper(this)" title="Delete Item">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+<a class="flex items-center gap-1 text-secondary font-label-md text-label-md hover:underline" href="#">
+<span>Details &amp; Discussion</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- 2.3 FlashAttention -->
+<div class="paper-item group flex flex-col md:flex-row md:items-center justify-between gap-space-md p-space-md bg-surface-container-lowest rounded-xl shadow-sm hover:shadow-md transition-all">
+<div class="flex items-start md:items-center gap-space-md min-w-0">
+<div class="faculty-action items-center gap-1 text-outline cursor-grab hover:text-secondary flex">
+<span class="material-symbols-outlined text-[20px]">drag_indicator</span>
+</div>
+<div class="flex flex-col items-center justify-center w-10 h-10 rounded-lg bg-surface-container-low text-primary shrink-0">
+<span class="font-mono-data text-mono-data font-bold">2.3</span>
+</div>
+<div class="min-w-0">
+<div class="flex flex-wrap items-center gap-2 mb-1">
+<span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Hardware Co-Design</span>
+<span class="font-mono-data text-mono-data text-on-surface-variant">NeurIPS '22</span>
+<span class="font-mono-data text-mono-data text-on-surface-variant">• 1,150 Citations</span>
+</div>
+<a class="font-headline-sm text-headline-sm text-primary hover:text-secondary transition-colors block truncate" href="#">
+              FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness
+            </a>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+<span class="font-medium text-on-surface">Tri Dao, Daniel Y. Fu, Stefano Ermon, Atri Rudra, Christopher Ré</span> • Stanford / SUNY (2022)
+            </p>
+</div>
+</div>
+<div class="flex items-center justify-between md:justify-end gap-space-md shrink-0 pt-space-xs md:pt-0">
+<div class="flex items-center gap-1.5 flex-wrap">
+<span class="px-2 py-1 rounded bg-surface-container-low font-mono-data text-mono-data text-on-surface-variant">SRAM Tiling</span>
+<span class="px-2 py-1 rounded bg-surface-container-low font-mono-data text-mono-data text-on-surface-variant">GPU Kernel</span>
+</div>
+<div class="faculty-action items-center gap-1 flex">
+<button class="p-1 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" title="Move Up">
+<span class="material-symbols-outlined text-[18px]">keyboard_arrow_up</span>
+</button>
+<button class="p-1 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" title="Move Down">
+<span class="material-symbols-outlined text-[18px]">keyboard_arrow_down</span>
+</button>
+<button class="p-1 rounded text-error hover:bg-error-container/40" onclick="removePaper(this)" title="Delete Item">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+<a class="flex items-center gap-1 text-secondary font-label-md text-label-md hover:underline" href="#">
+<span>Details &amp; Discussion</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- MODULE 03 -->
+<section class="mb-space-2xl">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm pb-space-sm mb-space-md">
+<div class="flex items-center gap-space-md">
+<span class="w-8 h-8 rounded-lg bg-primary text-on-primary flex items-center justify-center font-mono-data text-mono-data font-bold">03</span>
+<div>
+<h2 class="font-headline-md text-headline-md text-primary">Applied Zero-Knowledge Proofs &amp; Verifiable Computation</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Arithmetic circuits, zk-SNARK constructions, transparent polynomial commitments, and recursive aggregation.</p>
+</div>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm font-semibold">2 Assigned Papers</span>
+<button class="faculty-action items-center gap-1.5 px-3 py-1 rounded-lg bg-surface-container-low text-secondary hover:bg-surface-container-high font-label-sm text-label-sm font-semibold transition-colors flex" onclick="openAddPaperModal(3)">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span>Add Paper to Module 3</span>
+</button>
+</div>
+</div>
+<!-- Paper Cards Container -->
+<div class="space-y-space-sm" id="module-3-papers">
+<!-- 3.1 Pinocchio -->
+<div class="paper-item group flex flex-col md:flex-row md:items-center justify-between gap-space-md p-space-md bg-surface-container-lowest rounded-xl shadow-sm hover:shadow-md transition-all">
+<div class="flex items-start md:items-center gap-space-md min-w-0">
+<div class="faculty-action items-center gap-1 text-outline cursor-grab hover:text-secondary flex">
+<span class="material-symbols-outlined text-[20px]">drag_indicator</span>
+</div>
+<div class="flex flex-col items-center justify-center w-10 h-10 rounded-lg bg-surface-container-low text-primary shrink-0">
+<span class="font-mono-data text-mono-data font-bold">3.1</span>
+</div>
+<div class="min-w-0">
+<div class="flex flex-wrap items-center gap-2 mb-1">
+<span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Foundational SNARK</span>
+<span class="font-mono-data text-mono-data text-on-surface-variant">IEEE S&amp;P '13</span>
+<span class="font-mono-data text-mono-data text-on-surface-variant">• 1,670 Citations</span>
+</div>
+<a class="font-headline-sm text-headline-sm text-primary hover:text-secondary transition-colors block truncate" href="#">
+              Pinocchio: Nearly Practical Verifiable Computation
+            </a>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+<span class="font-medium text-on-surface">Bryan Parno, Jon Howell, Craig Gentry, Mariana Raykova</span> • Microsoft Research (2013)
+            </p>
+</div>
+</div>
+<div class="flex items-center justify-between md:justify-end gap-space-md shrink-0 pt-space-xs md:pt-0">
+<div class="flex items-center gap-1.5 flex-wrap">
+<span class="px-2 py-1 rounded bg-surface-container-low font-mono-data text-mono-data text-on-surface-variant">QAP Encoding</span>
+<span class="px-2 py-1 rounded bg-surface-container-low font-mono-data text-mono-data text-on-surface-variant">C-to-Circuits</span>
+</div>
+<div class="faculty-action items-center gap-1 flex">
+<button class="p-1 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" title="Move Up">
+<span class="material-symbols-outlined text-[18px]">keyboard_arrow_up</span>
+</button>
+<button class="p-1 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" title="Move Down">
+<span class="material-symbols-outlined text-[18px]">keyboard_arrow_down</span>
+</button>
+<button class="p-1 rounded text-error hover:bg-error-container/40" onclick="removePaper(this)" title="Delete Item">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+<a class="flex items-center gap-1 text-secondary font-label-md text-label-md hover:underline" href="#">
+<span>Details &amp; Discussion</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- 3.2 Halo 2 -->
+<div class="paper-item group flex flex-col md:flex-row md:items-center justify-between gap-space-md p-space-md bg-surface-container-lowest rounded-xl shadow-sm hover:shadow-md transition-all">
+<div class="flex items-start md:items-center gap-space-md min-w-0">
+<div class="faculty-action items-center gap-1 text-outline cursor-grab hover:text-secondary flex">
+<span class="material-symbols-outlined text-[20px]">drag_indicator</span>
+</div>
+<div class="flex flex-col items-center justify-center w-10 h-10 rounded-lg bg-surface-container-low text-primary shrink-0">
+<span class="font-mono-data text-mono-data font-bold">3.2</span>
+</div>
+<div class="min-w-0">
+<div class="flex flex-wrap items-center gap-2 mb-1">
+<span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Recursive Setup</span>
+<span class="font-mono-data text-mono-data text-on-surface-variant">Cryptology ePrint</span>
+<span class="font-mono-data text-mono-data text-on-surface-variant">• 430 Citations</span>
+</div>
+<a class="font-headline-sm text-headline-sm text-primary hover:text-secondary transition-colors block truncate" href="#">
+              Halo 2: Recursive Proof Composition without a Trusted Setup
+            </a>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+<span class="font-medium text-on-surface">Sean Bowe, Jack Grigg, Daira Hopwood</span> • Electric Coin Company (2020)
+            </p>
+</div>
+</div>
+<div class="flex items-center justify-between md:justify-end gap-space-md shrink-0 pt-space-xs md:pt-0">
+<div class="flex items-center gap-1.5 flex-wrap">
+<span class="px-2 py-1 rounded bg-surface-container-low font-mono-data text-mono-data text-on-surface-variant">PLONK Arithmetization</span>
+<span class="px-2 py-1 rounded bg-surface-container-low font-mono-data text-mono-data text-on-surface-variant">IPA Commitments</span>
+</div>
+<div class="faculty-action items-center gap-1 flex">
+<button class="p-1 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" title="Move Up">
+<span class="material-symbols-outlined text-[18px]">keyboard_arrow_up</span>
+</button>
+<button class="p-1 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" title="Move Down">
+<span class="material-symbols-outlined text-[18px]">keyboard_arrow_down</span>
+</button>
+<button class="p-1 rounded text-error hover:bg-error-container/40" onclick="removePaper(this)" title="Delete Item">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+<a class="flex items-center gap-1 text-secondary font-label-md text-label-md hover:underline" href="#">
+<span>Details &amp; Discussion</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- ADD RESEARCH PAPER MODAL / DRAWER DIALOG -->
+<div class="fixed inset-0 z-50 hidden bg-primary/40 backdrop-blur-sm flex items-center justify-center p-space-md" id="add-paper-modal">
+<div class="w-full max-w-2xl bg-surface-container-lowest rounded-2xl shadow-xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+<div class="p-space-lg flex items-center justify-between border-b border-outline-variant/30">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-primary">Add Research Paper to Syllabus</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Integrate scholarly publication or peer-reviewed manuscript into module sequence.</p>
+</div>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors" onclick="closeAddPaperModal()">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<form class="p-space-lg space-y-space-md" id="add-paper-form" onsubmit="handlePaperSubmit(event)">
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1">Paper Title</label>
+<input class="w-full px-3 py-2 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:bg-surface-container-lowest focus:ring-2 focus:ring-secondary/50 outline-none transition-all placeholder:text-outline" id="paper-title" placeholder="e.g. Raft: A Consensus Algorithm for Mission-Critical Systems" required="" type="text">
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1">Author(s)</label>
+<input class="w-full px-3 py-2 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:bg-surface-container-lowest focus:ring-2 focus:ring-secondary/50 outline-none transition-all placeholder:text-outline" id="paper-authors" placeholder="e.g. Barbara Liskov, Leslie Lamport" required="" type="text">
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1">Publication / Conference Venue</label>
+<input class="w-full px-3 py-2 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:bg-surface-container-lowest focus:ring-2 focus:ring-secondary/50 outline-none transition-all placeholder:text-outline" id="paper-venue" placeholder="e.g. USENIX ATC, SOSP, NeurIPS" required="" type="text">
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1">Year</label>
+<input class="w-full px-3 py-2 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:bg-surface-container-lowest focus:ring-2 focus:ring-secondary/50 outline-none transition-all" id="paper-year" max="2030" min="1970" required="" type="number" value="2024">
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1">Target Module</label>
+<select class="w-full px-3 py-2 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:bg-surface-container-lowest focus:ring-2 focus:ring-secondary/50 outline-none transition-all" id="paper-module">
+<option value="1">Module 01: Consensus</option>
+<option value="2">Module 02: Alignment</option>
+<option value="3">Module 03: ZK Proofs</option>
+</select>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1">Sequence Position</label>
+<input class="w-full px-3 py-2 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:bg-surface-container-lowest focus:ring-2 focus:ring-secondary/50 outline-none transition-all placeholder:text-outline" id="paper-order" placeholder="Auto-Append (End)" type="text">
+</div>
+</div>
+<div class="flex items-center justify-end gap-space-sm pt-space-sm border-t border-outline-variant/30">
+<button class="px-4 py-2 rounded-lg bg-surface-container-low text-on-surface font-label-md text-label-md hover:bg-surface-container-high transition-colors" onclick="closeAddPaperModal()" type="button">
+            Cancel
+          </button>
+<button class="px-4 py-2 rounded-lg bg-secondary text-on-secondary font-label-md text-label-md hover:bg-secondary-container shadow-sm transition-all" type="submit">
+            Add to Syllabus
+          </button>
+</div>
+</form>
+</div>
+</div>
+<!-- Interactive State Controller Script -->
+<script>
+    let currentRole = 'faculty'; // 'student' or 'faculty'
+    let editModeActive = true;
+
+    function updateUiState() {
+      const editSwitch = document.getElementById('faculty-edit-switch');
+      const facultyControls = document.querySelectorAll('.faculty-action');
+      const quickAction = document.getElementById('quick-action-container');
+      const aiPanel = document.getElementById('ai-reorder-panel');
+      const btnStudent = document.getElementById('btn-mode-student');
+      const btnFaculty = document.getElementById('btn-mode-faculty');
+      const toggleEditBtn = document.getElementById('toggle-edit-btn');
+      const editModeLabel = document.getElementById('edit-mode-label');
+
+      if (currentRole === 'student') {
+        // Student Mode: Pure Read-Only
+        btnStudent.className = 'px-4 py-1.5 rounded-full font-label-md text-label-md bg-surface-container-lowest text-on-surface shadow-sm font-semibold transition-all';
+        btnFaculty.className = 'px-4 py-1.5 rounded-full font-label-md text-label-md transition-all text-on-surface-variant hover:text-on-surface';
+        
+        editSwitch.classList.add('hidden');
+        quickAction.classList.add('hidden');
+        aiPanel.classList.add('hidden');
+        
+        facultyControls.forEach(el => {
+          el.classList.add('hidden');
+          el.classList.remove('flex');
+        });
+      } else {
+        // Faculty / Professor Mode
+        btnFaculty.className = 'px-4 py-1.5 rounded-full font-label-md text-label-md bg-surface-container-lowest text-on-surface shadow-sm font-semibold transition-all';
+        btnStudent.className = 'px-4 py-1.5 rounded-full font-label-md text-label-md transition-all text-on-surface-variant hover:text-on-surface';
+        
+        editSwitch.classList.remove('hidden');
+
+        if (editModeActive) {
+          toggleEditBtn.className = 'flex items-center gap-1.5 px-3 py-1 rounded-full text-label-sm font-semibold transition-all bg-secondary text-on-secondary shadow-sm';
+          editModeLabel.innerText = 'ACTIVE';
+          quickAction.classList.remove('hidden');
+          aiPanel.classList.remove('hidden');
+
+          facultyControls.forEach(el => {
+            el.classList.remove('hidden');
+            el.classList.add('flex');
+          });
+        } else {
+          toggleEditBtn.className = 'flex items-center gap-1.5 px-3 py-1 rounded-full text-label-sm font-semibold transition-all bg-surface-container-high text-on-surface-variant';
+          editModeLabel.innerText = 'OFF';
+          quickAction.classList.add('hidden');
+          aiPanel.classList.add('hidden');
+
+          facultyControls.forEach(el => {
+            el.classList.add('hidden');
+            el.classList.remove('flex');
+          });
+        }
+      }
+    }
+
+    function setRoleMode(role) {
+      currentRole = role;
+      updateUiState();
+    }
+
+    function toggleEditMode() {
+      if (currentRole !== 'faculty') return;
+      editModeActive = !editModeActive;
+      updateUiState();
+    }
+
+    function openAddPaperModal(moduleId) {
+      if (moduleId) {
+        document.getElementById('paper-module').value = moduleId;
+      }
+      document.getElementById('add-paper-modal').classList.remove('hidden');
+    }
+
+    function closeAddPaperModal() {
+      document.getElementById('add-paper-modal').classList.add('hidden');
+    }
+
+    function handlePaperSubmit(event) {
+      event.preventDefault();
+      const title = document.getElementById('paper-title').value;
+      const authors = document.getElementById('paper-authors').value;
+      const venue = document.getElementById('paper-venue').value;
+      const year = document.getElementById('paper-year').value;
+      const moduleId = document.getElementById('paper-module').value;
+
+      const container = document.getElementById(`module-${moduleId}-papers`);
+      const count = container.children.length + 1;
+      const itemNumber = `${moduleId}.${count}`;
+
+      const newCard = document.createElement('div');
+      newCard.className = 'paper-item group flex flex-col md:flex-row md:items-center justify-between gap-space-md p-space-md bg-surface-container-lowest rounded-xl shadow-sm hover:shadow-md transition-all';
+      newCard.innerHTML = `
+        <div class="flex items-start md:items-center gap-space-md min-w-0">
+          <div class="faculty-action flex items-center gap-1 text-outline cursor-grab hover:text-secondary">
+            <span class="material-symbols-outlined text-[20px]">drag_indicator</span>
+          </div>
+          <div class="flex flex-col items-center justify-center w-10 h-10 rounded-lg bg-surface-container-low text-primary shrink-0">
+            <span class="font-mono-data text-mono-data font-bold">${itemNumber}</span>
+          </div>
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-2 mb-1">
+              <span class="px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant font-label-sm text-label-sm">Recently Added</span>
+              <span class="font-mono-data text-mono-data text-on-surface-variant">${venue}</span>
+            </div>
+            <a href="#" class="font-headline-sm text-headline-sm text-primary hover:text-secondary transition-colors block truncate">
+              ${title}
+            </a>
+            <p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+              <span class="font-medium text-on-surface">${authors}</span> • (${year})
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between md:justify-end gap-space-md shrink-0 pt-space-xs md:pt-0">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <span class="px-2 py-1 rounded bg-surface-container-low font-mono-data text-mono-data text-on-surface-variant">Assigned Reading</span>
+          </div>
+          <div class="faculty-action flex items-center gap-1">
+            <button title="Move Up" class="p-1 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface">
+              <span class="material-symbols-outlined text-[18px]">keyboard_arrow_up</span>
+            </button>
+            <button title="Move Down" class="p-1 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface">
+              <span class="material-symbols-outlined text-[18px]">keyboard_arrow_down</span>
+            </button>
+            <button title="Delete Item" onclick="removePaper(this)" class="p-1 rounded text-error hover:bg-error-container/40">
+              <span class="material-symbols-outlined text-[18px]">delete</span>
+            </button>
+          </div>
+          <a href="#" class="flex items-center gap-1 text-secondary font-label-md text-label-md hover:underline">
+            <span>Details & Discussion</span>
+            <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+          </a>
+        </div>
+      `;
+
+      container.appendChild(newCard);
+      closeAddPaperModal();
+      document.getElementById('add-paper-form').reset();
+      updateUiState();
+    }
+
+    function removePaper(buttonEl) {
+      const card = buttonEl.closest('.paper-item');
+      if (card) {
+        card.style.opacity = '0';
+        card.style.transform = 'scale(0.98)';
+        setTimeout(() => card.remove(), 150);
+      }
+    }
+
+    function simulateAiReorder() {
+      const alert = document.getElementById('reorder-alert');
+      alert.classList.remove('hidden');
+      alert.innerHTML = `
+        <div class="flex items-center gap-2 font-body-sm text-body-sm">
+          <span class="material-symbols-outlined text-[18px] text-tertiary-fixed-dim">verified</span>
+          <span>Syllabus rearranged: Re-sequenced according to <strong>"${document.getElementById('reorder-input').value}"</strong>. Prerequisite logic verified across 9 citations.</span>
+        </div>
+        <button onclick="document.getElementById('reorder-alert').classList.add('hidden')" class="text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-[18px]">close</span>
+        </button>
+      `;
+    }
+
+    // Initialize state on render
+    document.addEventListener('DOMContentLoaded', () => {
+      updateUiState();
+    });
+    // Fallback trigger in case DOMContentLoaded has already run
+    updateUiState();
+  </script>
+</div></div></main><footer class="w-full border-t border-outline-variant/40 bg-surface-container-low/50 py-space-xl mt-space-2xl"><div class="max-w-7xl mx-auto px-gutter flex flex-col md:flex-row items-center justify-between gap-space-md text-on-surface-variant font-label-md text-label-md"><div><span class="font-headline-sm text-headline-sm text-primary">ScholarPulse</span><p class="font-body-sm text-body-sm text-on-surface-variant mt-space-xxs">Division of Computer Science &amp; Artificial Intelligence Systems</p></div><div class="flex items-center gap-space-lg font-body-sm text-body-sm"><a class="hover:text-on-surface transition-colors" href="#">Academic Integrity Policy</a><a class="hover:text-on-surface transition-colors" href="#">IRB Ethics Protocol</a><a class="hover:text-on-surface transition-colors" href="#">Lab Repositories</a><span class="font-mono-data text-mono-data text-outline">v2.4.0-academics</span></div></div></footer>
+
+
+
+
+
+</body></html>

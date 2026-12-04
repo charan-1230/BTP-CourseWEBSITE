@@ -1,0 +1,47 @@
+1. After adding the module (via creating), the section doesn't appear it kind of gives the vibes that it didn't work, even though in actuality it di work.
+2. The pop-ups which are being used are default and kind of feel blant. and also maybe we can update how we show these kind of things such as a successfull event or failed event.
+3. And whole UI feels to simple and nothing of interest. Follow the design provided by the stich templated from docs folder.
+4. Pages such as discussion not found or other similar pages do not have a proper UI. 
+5. When a collaborator volunteerly leaves, the owner doesn't get to anything by the app.  we could do something like creating a request which would that collaborater has left/withdrawn similar to how accepted and rejected requests are shown.
+6. There is no showing any popup or something which shows that adding new paper to locked module fails. And also do we have an option of unlocking a locked module ?
+7. When creating/adding TA, it provides a temporary password. But we also don't seem to have an option of update password by using existing password for the users.
+8. Change the word "Reactivate" to "Activate" in the managing the team page for the Professor.
+9. When creating the proposal, there should also be an option to link the papers present in the app directly, since "reference links" is used for paper links which are not in the app.
+10. when an event happens and it is successfull, is it possible to refresh the website ? this could help remove the previous events messages.
+11. Best to also have to implement the buffering or loading for any component or page.
+12. I think it is best to show available proposal at first in default view in proposals page.
+
+Changes based on the Manaul_test_scenarios.md:
+1. Scenario 1: when being responsive towards a smaller screen can we like decrease the font size slightly as it felt conjested in mobiles.
+
+3. Scenario 3: when reactivating a it doesn't show anything which tells us that the event was successfull.
+
+4. Scenario 4: 
+    (i) I think the locking feacture of module is unintuitative. I think make it something like global edit and save for the modules and papers inside it. There is no need to remove locked attribute from database, instead use such that when edit button is not clicked everything is locked and when clicked all will be unlocked and there will also be save button which will save the ordering of modules and the research papers.
+
+5. Scenario 5:
+    (i) For now remove the DOI feature from the app, let it be in database for future extensions.
+
+8. Scenario 8: 
+    (i) the dropdown options don't seem to be directly below the corresponding field in the mobile view, seems to be the issue with the reponsiveness of issue.
+    (ii) remove the separate "mine" option, just have it in the dropdown itself which would show "My Proposals"
+
+
+
+Further Fixes: v1 
+- have the search option in the search bar itself as icon, and make the search bar about 75 and other 25 the dropdown.
+- now it is showing the withdrawn/left for the ownwer of the term paper when a collaborater is removed or left. Similarly show to the collaborater who is involved in this.
+- can we verify in the reference links, that one https llink per line, like only allow save if there is one per line.
+- the deletion and addition of modules or papers doesn't seem to be affected by the save or cancel option in edit mode. those two options seem to be only seem to be working for ordering of the modules or paper, it is misleading. maybe we can do something like on clicking the edit option, it should show three options Add, reorder, Delete options. only clicking add option does it have to show the add option for each module or add module option. Similarly for delete, and for the reorder show the arrow options which we have currently along with cancel & save option for the reorder optino. And for the Add or Delete option after clicking allow the user to exit or cancel this mode without anychanges also.
+- when something is selected, a highlighted box surrounding that. In that I want to have to some gap between the boundary of the highlighted box and the content inside. makes the UI clean
+- there also seems to be very minimal gap between many components in the UI in many pages, make the gap slightly big that before.
+
+Further Fixes: v2
+- Add a search bar similar to that of proposal page in the term paper page, no need of the filtering dropdown.
+- when I cllick the edit option in the proposal page of a proposal as an owner of that proposal, why is it showing separately instead of having the edit option on the existing content of that proposal. there is no need of manage container as seperate, instead have the edit,delete as icons on the main block as well, when the edit option is clicked allow the changes and have a save option.
+- in the research papar page, there doesn't seem to be proper gap above the Discussions headings.
+- in the discussion page of any discussion, for the main discussion have edit or delete icon instead of big boxes for those , have those icons on the main block.
+- Also for the term paper page of any term paper, no need of the separate container of Manage, instead have icons for them on the main block directly and have edit option on the main container block itself.
+- also remove the black border for the log out button, it kind of feels out of place.
+
+

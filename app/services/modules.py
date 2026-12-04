@@ -1,15 +1,17 @@
-"""Course modules (B6, B7, B8, B26). Reference feature: copy this layout for new ones.
+"""Course modules (B6, B8, B26). Reference feature: copy this layout for new ones.
 
-`ordering_locked` freezes a module: it cannot be moved (nor swapped past) or deleted, and, from Phase 4 on,
-its papers cannot be added, moved, reordered or deleted.
+Order is changed only through `save_order` (the Edit/Save page). B7 (`ordering_locked`) is superseded: the column
+stays in the database but is no longer read or written.
 """
 from sqlalchemy.orm import Session
 
 from app.core.config import get_settings
 from app.core.exceptions import NotFound, RuleViolation, ValidationFailed
+from app.utils.time import utcnow
 from app.core.unit_of_work import transaction
 from app.models import CourseModule, User
 from app.repositories import modules as modules_repo
+from app.repositories import papers as papers_repo
 from app.services.auth import ensure_role
 from app.utils import limits
 from app.utils.validators import check_length
@@ -34,7 +36,7 @@ def _semester() -> str:
     return get_settings().current_semester
 
 
-def _get(db: Session, module_id: int) -> CourseModule:
+def get_module(db: Session, module_id: int) -> CourseModule:
     module = modules_repo.get_in_semester(db, module_id, _semester())
     if module is None:
         raise NotFound("Module not found.")
@@ -58,40 +60,39 @@ def create_module(db: Session, actor: User, name: str, description: str | None) 
         )
 
 
-def update_module(db: Session, actor: User, module_id: int, name: str, description: str | None, locked: bool) -> CourseModule:
+def update_module(db: Session, actor: User, module_id: int, name: str, description: str | None) -> CourseModule:
     ensure_role(actor, *STAFF)
-    module = _get(db, module_id)
+    module = get_module(db, module_id)
     name, description = _clean(name, description)
     with transaction(db):
-        module.module_name, module.module_description, module.ordering_locked = name, description, locked
+        module.module_name, module.module_description = name, description
     return module
 
 
-def move_module(db: Session, actor: User, module_id: int, direction: str) -> None:
-    """Swap with the neighbour above ("up") or below ("down"). No-op at the ends. B7: both modules must be unlocked."""
+def save_order(db: Session, actor: User, module_ids: list[int], papers_by_module: dict[int, list[int]]) -> None:
+    """Save the whole order at once: modules in `module_ids` order, each module's papers in its list order.
+    Papers may change module. The ids must be exactly the semester's current modules and papers (B8: 1..n)."""
     ensure_role(actor, *STAFF)
-    if direction not in ("up", "down"):
-        raise ValidationFailed("Direction must be up or down.")
     with transaction(db):
         modules_repo.lock_ordering(db, _semester())
-        modules = list_modules(db)
-        index = next((i for i, m in enumerate(modules) if m.module_id == module_id), None)
-        if index is None:
-            raise NotFound("Module not found.")
-        other = index - 1 if direction == "up" else index + 1
-        if not 0 <= other < len(modules):
-            return
-        if modules[index].ordering_locked or modules[other].ordering_locked:
-            raise RuleViolation("Cannot reorder: ordering is locked for this module or its neighbour. Unlock it first.")
-        modules[index], modules[other] = modules[other], modules[index]
-        _renumber(modules)
+        modules = {m.module_id: m for m in list_modules(db)}
+        papers = {p.paper_id: p for p in papers_repo.list_in_semester(db, _semester())}
+        placed = [pid for ids in papers_by_module.values() for pid in ids]
+        if (sorted(module_ids) != sorted(modules) or sorted(placed) != sorted(papers)
+                or not set(papers_by_module) <= set(modules)):
+            raise ValidationFailed("The list changed while you were editing. Reload the page and try again.")
+        _renumber([modules[i] for i in module_ids])
+        for module_id, ids in papers_by_module.items():
+            for position, paper_id in enumerate(ids, start=1):
+                paper = papers[paper_id]
+                if (paper.module_id, paper.position) != (module_id, position):
+                    paper.module_id, paper.position = module_id, position
+                    paper.placed_by_user_id, paper.placed_at = actor.user_id, utcnow()
 
 
 def delete_module(db: Session, actor: User, module_id: int) -> None:
     ensure_role(actor, *STAFF)
-    module = _get(db, module_id)
-    if module.ordering_locked:
-        raise RuleViolation("Cannot delete: ordering is locked for this module. Unlock it first.")
+    module = get_module(db, module_id)
     papers = modules_repo.count_papers(db, module.module_id)
     if papers:
         raise RuleViolation(f"Cannot delete: {papers} paper(s) are in this module. Move or delete them first.")

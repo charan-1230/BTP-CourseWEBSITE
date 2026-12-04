@@ -1,7 +1,7 @@
 """Research papers (B6-B10, B26). Same layout as services/modules.py.
 
-Papers are ordered per module (position 1..n, no gaps). `ordering_locked` on a module freezes its papers: nothing
-can be added, reordered, moved in/out or deleted while it is locked (B7). Metadata edits are still allowed.
+Papers are ordered per module (position 1..n, no gaps). Order changes go through `modules.save_order`.
+B7 (`ordering_locked`) is superseded and no longer enforced.
 """
 from collections import defaultdict
 
@@ -16,7 +16,6 @@ from app.repositories import papers as papers_repo
 from app.services.auth import ensure_role
 from app.services.modules import STAFF
 from app.utils import limits
-from app.utils.time import utcnow
 from app.utils.validators import check_length, normalize_doi, validate_url
 
 
@@ -59,11 +58,6 @@ def _module(db: Session, module_id: int) -> CourseModule:
     return module
 
 
-def _require_unlocked(module: CourseModule) -> None:  # B7
-    if module.ordering_locked:
-        raise RuleViolation(f"Cannot change papers: ordering is locked for module '{module.module_name}'. Unlock it first.")
-
-
 def _check_doi_free(db: Session, doi: str | None, exclude_id: int | None = None) -> None:  # B9
     if doi and papers_repo.doi_exists(db, _semester(), doi, exclude_id):
         raise Conflict("A paper with this DOI already exists.")
@@ -90,8 +84,7 @@ def delete_impact(db: Session, paper_id: int) -> dict[str, int]:
 def add_paper(db: Session, actor: User, module_id: int, title: str, paper_url: str, abstract: str | None = None,
               publication_year: str | None = None, doi: str | None = None, pdf_url: str | None = None) -> ResearchPaper:
     ensure_role(actor, *STAFF)
-    module = _module(db, module_id)
-    _require_unlocked(module)
+    _module(db, module_id)
     fields = _clean(title, paper_url, abstract, publication_year, doi, pdf_url)
     with transaction(db):
         modules_repo.lock_ordering(db, _semester())
@@ -111,55 +104,17 @@ def update_paper(db: Session, actor: User, paper_id: int, title: str, paper_url:
     fields = _clean(title, paper_url, abstract, publication_year, doi, pdf_url)
     with transaction(db):
         modules_repo.lock_ordering(db, _semester())
-        _check_doi_free(db, fields["doi"], exclude_id=paper.paper_id)
+        if doi is not None:
+            _check_doi_free(db, fields["doi"], exclude_id=paper.paper_id)
         for name, value in fields.items():
-            setattr(paper, name, value)
+            if name != "doi" or doi is not None:  # the pages no longer send a DOI: leave the stored one alone
+                setattr(paper, name, value)
     return paper
-
-
-def reorder_paper(db: Session, actor: User, paper_id: int, direction: str) -> None:
-    """Swap with the neighbour above ("up") or below ("down") inside the module. No-op at the ends."""
-    ensure_role(actor, *STAFF)
-    if direction not in ("up", "down"):
-        raise ValidationFailed("Direction must be up or down.")
-    paper = get_paper(db, paper_id)
-    _require_unlocked(_module(db, paper.module_id))
-    with transaction(db):
-        modules_repo.lock_ordering(db, _semester())
-        papers = _in_module(db, paper.module_id)
-        index = papers.index(paper)
-        other = index - 1 if direction == "up" else index + 1
-        if not 0 <= other < len(papers):
-            return
-        papers[index], papers[other] = papers[other], papers[index]
-        _renumber(papers)
-        for swapped in (papers[index], papers[other]):  # both changed position: record who and when
-            swapped.placed_by_user_id, swapped.placed_at = actor.user_id, utcnow()
-
-
-def move_paper(db: Session, actor: User, paper_id: int, target_module_id: int) -> None:
-    """Move to the end of another module. B7: both the source and the destination module must be unlocked."""
-    ensure_role(actor, *STAFF)
-    paper = get_paper(db, paper_id)
-    source = _module(db, paper.module_id)
-    target = _module(db, target_module_id)
-    if source.module_id == target.module_id:
-        raise ValidationFailed("The paper is already in this module.")
-    _require_unlocked(source)
-    _require_unlocked(target)
-    with transaction(db):
-        modules_repo.lock_ordering(db, _semester())
-        remaining = [p for p in _in_module(db, source.module_id) if p.paper_id != paper.paper_id]
-        paper.position = len(_in_module(db, target.module_id)) + 1  # deferred unique allows the transient state
-        paper.module_id = target.module_id
-        paper.placed_by_user_id, paper.placed_at = actor.user_id, utcnow()
-        _renumber(remaining)
 
 
 def delete_paper(db: Session, actor: User, paper_id: int) -> None:
     ensure_role(actor, *STAFF)
     paper = get_paper(db, paper_id)
-    _require_unlocked(_module(db, paper.module_id))
     if papers_repo.has_graded_submission(db, paper.paper_id):  # B10
         raise RuleViolation("Cannot delete: a submission for this paper has already been graded.")
     with transaction(db):

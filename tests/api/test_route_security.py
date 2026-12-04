@@ -48,11 +48,10 @@ def test_writes_without_csrf_token_are_refused(client, make_user, method, path):
 STAFF_ONLY = [
     ("POST", "/modules", {"module_name": "M"}),
     ("POST", "/modules/1", {"module_name": "M"}),
-    ("POST", "/modules/1/move", {"direction": "up"}),
+    ("POST", "/modules/order", {"modules": "1", "papers": "1:"}),
     ("DELETE", "/modules/1", None),
     ("POST", "/modules/1/papers", {"title": "T", "paper_url": "https://e.org"}),
     ("POST", "/papers/1", {"title": "T", "paper_url": "https://e.org"}),
-    ("POST", "/papers/1/move", {"direction": "up"}),
     ("DELETE", "/papers/1", None),
     ("POST", "/papers/1/submission-settings", {}),
     ("GET", "/papers/1/submissions", None),
@@ -84,3 +83,4 @@ def test_only_students_submit_summaries(client, make_user, role):  # B2
     make_user("x@example.com", role=role)
     h = login(client, "x@example.com")
     assert client.post("/papers/1/submission", data={"content": "text"}, headers=h).status_code == 403
+    assert client.get("/papers/1/submission").status_code == 403

@@ -1,17 +1,31 @@
 {% extends "base.html" %}
+{% from "components/_macros.html" import page_header, role_badge, field, avatar %}
 {% block title %}Profile{% endblock %}
 {% block content %}
-<h1 class="h4 mb-3">Profile</h1>
-{% if saved %}<div class="alert alert-success">Saved.</div>{% endif %}
-<dl class="row">
-  <dt class="col-sm-2">Name</dt><dd class="col-sm-10">{{ current_user.full_name }}</dd>
-  <dt class="col-sm-2">Email</dt><dd class="col-sm-10">{{ current_user.email }}</dd>
-  <dt class="col-sm-2">Role</dt><dd class="col-sm-10">{{ current_user.role }}</dd>
-</dl>
-<form method="post" action="/profile" class="row g-2">
-  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
-  <div class="col-md-4"><label class="form-label" for="gh">GitHub username</label>
-    <input class="form-control" id="gh" name="github_username" value="{{ current_user.github_username or '' }}"></div>
-  <div class="col-12"><button class="btn btn-primary" type="submit">Save</button></div>
-</form>
+{{ page_header("Profile", None, "Account") }}
+<div class="row g-4">
+  <div class="col-lg-6"><div class="card"><div class="card-body p-4">
+    <div class="d-flex align-items-center gap-3 mb-3">{{ avatar(current_user.full_name) }}
+      <div><div class="fw-semibold">{{ current_user.full_name }}</div><div class="mono">{{ current_user.email }}</div></div>
+      <span class="ms-auto">{{ role_badge(current_user.role) }}</span></div>
+    {% if error %}<div class="alert alert-danger" role="alert">{{ error }}</div>{% endif %}
+    <form method="post" action="/profile">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      {{ field("GitHub username", "github_username", value=current_user.github_username or "", maxlength=39,
+               help="Optional. Leave blank to clear.") }}
+      <button class="btn btn-primary" type="submit">Save</button>
+    </form>
+  </div></div></div>
+  <div class="col-lg-6"><div class="card"><div class="card-body p-4">
+    <h2 class="h5">Change password</h2>
+    {% if password_error %}<div class="alert alert-danger" role="alert">{{ password_error }}</div>{% endif %}
+    <form method="post" action="/profile/password">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      {{ field("Current password", "current_password", type="password", required=True) }}
+      {{ field("New password", "new_password", type="password", required=True, help="At least 8 characters.") }}
+      {{ field("Repeat new password", "confirm_password", type="password", required=True) }}
+      <button class="btn btn-primary" type="submit">Change password</button>
+    </form>
+  </div></div></div>
+</div>
 {% endblock %}

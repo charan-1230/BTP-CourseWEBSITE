@@ -19,3 +19,8 @@ def anonymous_csrf(client) -> dict:
 
 def first_id(pattern: str, html: str) -> int:
     return int(re.search(pattern, html).group(1))
+
+
+def created_id(response) -> int:
+    """The id of what a create call made, read from its HX-Redirect (/<kind>/<id>)."""
+    return int(response.headers["HX-Redirect"].rsplit("/", 1)[1])

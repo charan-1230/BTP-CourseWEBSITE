@@ -3,7 +3,7 @@ from sqlalchemy.orm import Session
 
 from app.core.config import get_settings
 from app.core.exceptions import Conflict, NotFound, RuleViolation, ValidationFailed
-from app.core.security import generate_password, hash_password
+from app.core.security import generate_password, hash_password, verify_password
 from app.core.unit_of_work import transaction
 from app.models import User
 from app.repositories import users as users_repo
@@ -45,21 +45,33 @@ def add_ta(db: Session, actor: User, full_name: str, email: str) -> tuple[User, 
 
 
 def list_users(db: Session, actor: User) -> list[User]:
+    """The team: the professor and the TAs."""
     ensure_role(actor, "professor")
-    return users_repo.list_by_semester(db, get_settings().current_semester)
+    return users_repo.list_staff(db, get_settings().current_semester)
 
 
 def set_active(db: Session, actor: User, user_id: int, active: bool) -> User:
-    """B1/B4: removing a TA or student = deactivate. History stays; nothing is deleted."""
+    """B1/B4: removing a TA = deactivate. History stays; nothing is deleted. Only TAs can be switched here."""
     ensure_role(actor, "professor")
     user = users_repo.get_in_semester(db, user_id, get_settings().current_semester)
-    if user is None:
-        raise NotFound("User not found.")
-    if user.user_id == actor.user_id and not active:
-        raise RuleViolation("You cannot deactivate your own account.")
+    if user is None or user.role != "TA":
+        raise NotFound("TA not found.")
     with transaction(db):
         user.is_active = active
     return user
+
+
+def change_password(db: Session, actor: User, current: str, new: str, confirm: str) -> None:
+    if not verify_password(current or "", actor.password_hash):
+        raise ValidationFailed("Your current password is not correct.")
+    if len(new or "") < MIN_PASSWORD_LENGTH:
+        raise ValidationFailed(f"Password must be at least {MIN_PASSWORD_LENGTH} characters.")
+    if new != confirm:
+        raise ValidationFailed("The new passwords do not match.")
+    if new == current:
+        raise ValidationFailed("Choose a password different from the current one.")
+    with transaction(db):
+        actor.password_hash = hash_password(new)
 
 
 def update_github(db: Session, actor: User, github_username: str | None) -> User:

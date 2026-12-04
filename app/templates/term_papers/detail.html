@@ -1,7 +1,13 @@
 {% extends "base.html" %}
+{% from "components/_macros.html" import breadcrumb, placeholder_card %}
 {% block title %}{{ d.term_paper.title }}{% endblock %}
+{% block breadcrumb %}{{ breadcrumb([("Term papers", "/term-papers"), (d.term_paper.title, None)]) }}{% endblock %}
 {% block content %}
-<p><a href="/term-papers">&larr; Term papers</a></p>
-<div id="term-paper-detail">{% include "term_papers/_detail.html" %}</div>
-<div id="collaboration-panel">{% include "collaboration/_panel.html" %}</div>
+<div class="row g-4">
+  <div class="col-lg-8"><div id="term-paper-detail">{% include "term_papers/_detail.html" %}</div></div>
+  <div class="col-lg-4 d-grid gap-3 align-content-start">
+    <div id="collaboration-panel">{% include "collaboration/_panel.html" %}</div>
+    {{ placeholder_card("Grading and feedback arrive in a later version.") }}
+  </div>
+</div>
 {% endblock %}

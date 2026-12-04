@@ -1,6 +1,8 @@
 {% extends "base.html" %}
+{% from "components/_macros.html" import breadcrumb %}
 {% block title %}{{ thread.discussion.title }}{% endblock %}
+{% block breadcrumb %}{{ breadcrumb([("Modules", "/modules"), (module.module_name, "/modules"),
+                                     (paper.title, "/papers/" ~ paper.paper_id), ("Discussion", None)]) }}{% endblock %}
 {% block content %}
-<p><a href="/papers/{{ thread.discussion.paper_id }}">&larr; Paper</a></p>
 <div id="thread">{% include "discussions/_thread.html" %}</div>
 {% endblock %}

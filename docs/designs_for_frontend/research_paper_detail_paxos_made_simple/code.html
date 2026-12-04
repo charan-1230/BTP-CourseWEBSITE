@@ -1,0 +1,625 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_standard" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"error-container":"#ffdad6","outline":"#75777d","on-error":"#ffffff","on-surface":"#131b2e","on-error-container":"#93000a","surface-container-high":"#e2e7ff","primary-container":"#1e293b","outline-variant":"#c5c6cd","on-tertiary":"#ffffff","tertiary-fixed-dim":"#68dba9","on-tertiary-fixed":"#002114","surface-variant":"#dae2fd","on-surface-variant":"#45474c","on-secondary-fixed-variant":"#0039b5","primary-fixed-dim":"#bcc7de","on-tertiary-fixed-variant":"#005137","tertiary-fixed":"#85f8c4","on-primary-fixed":"#111c2d","on-secondary-fixed":"#001551","inverse-surface":"#283044","surface-container":"#eaedff","surface-container-lowest":"#ffffff","on-primary-fixed-variant":"#3c475a","error":"#ba1a1a","on-secondary-container":"#fffbff","secondary-fixed-dim":"#b7c4ff","on-tertiary-container":"#24a375","tertiary-container":"#00301f","surface-bright":"#faf8ff","on-primary-container":"#8590a6","on-secondary":"#ffffff","secondary-container":"#4069f2","tertiary":"#00190e","primary":"#091426","surface-container-highest":"#dae2fd","surface-container-low":"#f2f3ff","secondary-fixed":"#dce1ff","on-primary":"#ffffff","primary-fixed":"#d8e3fb","on-background":"#131b2e","background":"#faf8ff","surface":"#faf8ff","secondary":"#1d4ed8","inverse-primary":"#bcc7de","surface-tint":"#545f73","inverse-on-surface":"#eef0ff","surface-dim":"#d2d9f4"},borderRadius:{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},spacing:{"gutter":"1.5rem","margin":"2rem","space-xs":"0.25rem","space-2xl":"3rem","space-xl":"2rem","gutter-sm":"1rem","space-sm":"0.5rem","margin-sm":"1rem","space-lg":"1.5rem","space-xxs":"0.125rem","space-md":"1rem"},fontFamily:{"headline-md":["Newsreader"],"mono-data":["JetBrains Mono"],"body-editorial-lg":["Newsreader"],"body-lg":["Inter"],"display-lg":["Newsreader"],"headline-lg":["Newsreader"],"label-sm":["Inter"],"body-sm":["Inter"],"display-lg-mobile":["Newsreader"],"headline-sm":["Newsreader"],"headline-lg-mobile":["Newsreader"],"label-md":["Inter"],"body-md":["Inter"]},fontSize:{"headline-md":["24px",{"lineHeight":"32px","letterSpacing":"-0.01em","fontWeight":"600"}],"mono-data":["12px",{"lineHeight":"16px","fontWeight":"400"}],"body-editorial-lg":["18px",{"lineHeight":"28px","fontWeight":"400"}],"body-lg":["16px",{"lineHeight":"24px","fontWeight":"400"}],"display-lg":["44px",{"lineHeight":"52px","letterSpacing":"-0.02em","fontWeight":"500"}],"headline-lg":["32px",{"lineHeight":"40px","letterSpacing":"-0.015em","fontWeight":"600"}],"label-sm":["11px",{"lineHeight":"16px","letterSpacing":"0.03em","fontWeight":"600"}],"body-sm":["12px",{"lineHeight":"16px","fontWeight":"400"}],"display-lg-mobile":["32px",{"lineHeight":"40px","letterSpacing":"-0.015em","fontWeight":"500"}],"headline-sm":["20px",{"lineHeight":"28px","fontWeight":"600"}],"headline-lg-mobile":["26px",{"lineHeight":"34px","letterSpacing":"-0.01em","fontWeight":"600"}],"label-md":["13px",{"lineHeight":"18px","letterSpacing":"0.01em","fontWeight":"600"}],"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}]}}}}</script></head><body class="bg-background font-body-md text-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 right-0 z-50 bg-surface/90 backdrop-blur-xl border-b border-outline-variant/40 shadow-[0_1px_8px_rgba(0,0,0,0.03)]"><div class="h-16 w-full max-w-7xl mx-auto px-gutter flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-lg"><a href="{{DATA:SCREEN:SCREEN_24}}" class="flex items-center gap-space-sm cursor-pointer hover:opacity-95 transition-opacity"><img alt="Research Platform Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1VNYmxTpXD_AlTrduJ-9OCkHxdXsYx5EWAM9VPerhW-NU-fzh9YnRwBR087FKPg2DYWbU45Rnx1o4eCTHbE3Gwp_Va4TO2dqfKf7IgXi9E2EbArofFHBrmxA7S9s_jwd6qt8dMFcRr8qfXDexpBxthVJ4JePx2NnsJIWd3eNU-1-nnHqpdbax1CRBgcDIWQE_7EJ1ZPJBf4Qe0CYtkO7gOCuzx7f6Pu1OJITLW4PQUXyQarbM8pNJ1aVnMY"><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-primary tracking-tight leading-none">ScholarPulse</span><span class="font-mono-data text-mono-data text-on-surface-variant font-medium mt-0.5">CS 8803: Advanced Systems &amp; AI</span></div></a><div class="h-6 w-px bg-outline-variant/60 mx-space-xs hidden lg:block"></div><nav class="hidden md:flex items-center gap-1.5 p-1 bg-surface-container-low/60 rounded-xl" data-active-classes="bg-surface-container-high text-on-surface font-semibold shadow-sm border border-outline-variant/30"><a class="px-3 py-1.5 rounded-lg text-on-surface-variant font-label-md text-label-md transition-colors hover:text-on-surface hover:bg-surface-container-high/60" data-path="student-research-study" href="{{DATA:SCREEN:SCREEN_34}}">Student Research Study</a><a class="px-3 py-1.5 rounded-lg text-on-surface-variant font-label-md text-label-md transition-colors hover:text-on-surface hover:bg-surface-container-high/60" data-path="ideas-for-new-research" href="{{DATA:SCREEN:SCREEN_22}}">Research Proposals</a><a class="px-3 py-1.5 rounded-lg text-on-surface-variant font-label-md text-label-md transition-colors hover:text-on-surface hover:bg-surface-container-high/60" data-path="term-papers" href="{{DATA:SCREEN:SCREEN_16}}">Term Papers</a><a class="px-3 py-1.5 rounded-lg text-on-surface-variant font-label-md text-label-md transition-colors hover:text-on-surface hover:bg-surface-container-high/60 inline-flex items-center gap-1.5" data-path="ta-management" href="{{DATA:SCREEN:SCREEN_12}}"><span>TA Management</span><span class="px-1.5 py-0.5 rounded text-[10px] uppercase tracking-wider font-semibold bg-surface-container text-secondary border border-outline-variant/40">Faculty</span></a><a class="px-3 py-1.5 rounded-lg text-on-surface-variant font-label-md text-label-md transition-colors hover:text-on-surface hover:bg-surface-container-high/60 inline-flex items-center gap-1.5" data-path="faculty-objections" href="{{DATA:SCREEN:SCREEN_10}}"><span>Faculty Objections</span><span class="px-1.5 py-0.5 rounded text-[10px] uppercase tracking-wider font-semibold bg-surface-container text-secondary border border-outline-variant/40">Faculty</span></a></nav></div><div class="flex items-center gap-space-md"><div class="flex items-center p-0.5 bg-surface-container-low rounded-full border border-outline-variant/50"><div class="flex items-center gap-1.5 px-3 py-1 bg-surface-container-lowest rounded-full shadow-sm border border-outline-variant/40 text-on-surface"><span class="font-label-sm text-label-sm font-semibold text-secondary">Faculty View</span><span class="font-body-sm text-body-sm text-on-surface-variant hidden xl:inline">• Prof. Eleanor Vance</span></div><button class="px-2.5 py-1 text-on-surface-variant font-label-sm text-label-sm transition-colors hover:text-on-surface" type="button">Student View</button></div><div class="flex items-center gap-space-xs pl-space-xs border-l border-outline-variant/40"><div class="relative flex items-center gap-1.5 cursor-pointer p-0.5 rounded-full hover:bg-surface-container-high/50 transition-colors"><img alt="Profile" class="w-8 h-8 rounded-full object-cover ring-1 ring-outline-variant/60" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBNgYWN7abZparuuO9-nGfwJ7RwfIU9_K_Xis59f96Kc_63Sby-vjwYnxP_IgKGq84oRKXTY7RhENgsIVgm4nhn7JEoNM1Uw3tnh9A3iHRwtFpUo5glpalJpdzOKUslM7Tz-3xAqk0vxfdXCL2aOWWON6WFWBrkoQbvIXpqZ70be8X4DNaNNC_ooZhB1Q6iWDi8YF0XWZquCn4ZM6fYH7H85KTMaQZ5bWQAF7lV2IIA2k_Yat-gqh802A"><span class="material-symbols-outlined text-[18px] text-on-surface-variant">expand_more</span></div></div></div></div></header><main class="w-full pt-16 bg-background"><div class="flex flex-col w-full">
+<div class="w-full max-w-7xl mx-auto px-gutter py-space-xl flex flex-col gap-space-xl">
+<!-- Top Bar: Academic Breadcrumb & Contextual Role Switcher -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md">
+<!-- Breadcrumbs -->
+<nav aria-label="Breadcrumb" class="flex items-center flex-wrap gap-2 text-on-surface-variant font-label-md text-label-md">
+<a class="hover:text-on-surface transition-colors" href="{{DATA:SCREEN:SCREEN_24}}">Courses</a>
+<span class="text-outline-variant font-mono-data">/</span>
+<a class="hover:text-on-surface transition-colors" href="{{DATA:SCREEN:SCREEN_24}}">CS 8803</a>
+<span class="text-outline-variant font-mono-data">/</span>
+<a class="hover:text-on-surface transition-colors" href="{{DATA:SCREEN:SCREEN_24}}">Student Research Study</a>
+<span class="text-outline-variant font-mono-data">/</span>
+<span class="text-on-surface-variant font-medium">Module 1.1</span>
+<span class="text-outline-variant font-mono-data">/</span>
+<span class="text-primary font-semibold truncate max-w-xs sm:max-w-md">Paxos Made Simple</span>
+</nav>
+<!-- Role-Switcher Pill & Status Scope Indicator -->
+<div class="flex items-center gap-space-sm self-start lg:self-auto">
+<div class="h-8 p-1 bg-surface-container rounded-full flex items-center shadow-sm">
+<button class="h-6 px-3 rounded-full text-on-surface-variant font-label-sm text-label-sm transition-all hover:text-on-surface" id="btnRoleStudent" onclick="switchRoleView('student')">
+            Student View
+          </button>
+<button class="h-6 px-3 rounded-full bg-surface-container-lowest text-on-surface font-label-sm text-label-sm font-semibold shadow-sm flex items-center gap-1.5 transition-all" id="btnRoleFaculty" onclick="switchRoleView('faculty')">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span>Professor / TA View (Active)</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Active Perspective Notification Pill -->
+<div class="w-full px-space-md py-space-xs bg-surface-container-low rounded-xl flex items-center justify-between gap-space-md shadow-sm" id="roleContextCallout">
+<div class="flex items-center gap-space-sm text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px] text-secondary">admin_panel_settings</span>
+<span>Viewing as <strong>Course Instructor / Teaching Assistant</strong>. You have administrative authority over review pipelines, student submission windows, and rubric parameters.</span>
+</div>
+<span class="font-mono-data text-mono-data text-outline hidden md:inline">ROLE_AUTH: LVL_4_FACULTY</span>
+</div>
+<!-- Primary 12-Column Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-start">
+<!-- Main Content Column (7 cols on lg, 8 on xl) -->
+<div class="lg:col-span-7 xl:col-span-8 flex flex-col gap-space-xl">
+<!-- Paper Dossier Panel -->
+<article class="bg-surface-container-lowest rounded-xl p-space-xl shadow-sm flex flex-col gap-space-lg relative overflow-hidden">
+<div class="absolute top-0 left-0 w-1.5 h-full bg-secondary"></div>
+<!-- Taxonomy & Metadata Badges -->
+<div class="flex flex-wrap items-center gap-2">
+<span class="px-2.5 py-1 rounded-full bg-surface-container-high text-primary font-label-sm text-label-sm font-semibold">
+              Module 01: Foundations of Distributed Consensus
+            </span>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-mono-data text-mono-data">
+              Prereq Rank #1.1
+            </span>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-mono-data text-mono-data">
+              DOI: 10.1145/581888.581890
+            </span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container text-secondary font-mono-data text-mono-data font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">format_quote</span> 2,410 Citations
+            </span>
+</div>
+<!-- Paper Title & Authorship -->
+<div class="flex flex-col gap-space-xs">
+<h1 class="font-headline-lg text-headline-lg text-primary tracking-tight">
+              Paxos Made Simple
+            </h1>
+<div class="flex flex-wrap items-center gap-x-space-md gap-y-1 font-body-md text-body-md text-on-surface-variant">
+<span class="text-on-surface font-medium">Leslie Lamport</span>
+<span class="text-outline-variant">•</span>
+<span>Microsoft Research</span>
+<span class="text-outline-variant">•</span>
+<span class="italic font-headline-sm text-body-md">ACM SIGACT News (Distributed Computing Column), Vol. 32, No. 4 (2001)</span>
+</div>
+</div>
+<!-- Academic Topics -->
+<div class="flex items-center gap-2 pt-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Keywords:</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-low text-on-surface font-label-sm text-label-sm">Fault-Tolerant Consensus</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-low text-on-surface font-label-sm text-label-sm">State Machine Replication</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-low text-on-surface font-label-sm text-label-sm">Asynchronous Networks</span>
+</div>
+<!-- Executive Abstract / Synopsis -->
+<div class="flex flex-col gap-space-sm pt-space-sm">
+<h2 class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-secondary">menu_book</span>
+              Paper Synopsis &amp; Protocol Thesis
+            </h2>
+<div class="font-body-editorial-lg text-body-editorial-lg text-on-surface leading-relaxed flex flex-col gap-3 text-justify">
+<p>
+                The Paxos algorithm, when presented in plain mathematical terms, is straightforward. It guarantees that in an asynchronous, fault-prone network of processes where messages may be delayed, reordered, or duplicated (without Byzantine corruption), a single value will be chosen among multiple proposals once a majority quorum has reached consensus.
+              </p>
+<p>
+                The protocol operates across two distinct symmetric phases:
+              </p>
+<!-- Structural Protocol Visual Breakdown -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md my-space-xs font-body-md text-body-md">
+<div class="p-space-md bg-surface-container-low rounded-lg flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<span class="font-mono-data text-mono-data font-semibold text-secondary">PHASE 1 (Prepare / Promise)</span>
+<span class="material-symbols-outlined text-[18px] text-outline">call_made</span>
+</div>
+<p class="text-on-surface-variant text-body-sm">
+<strong>Phase 1a:</strong> Proposer selects ballot number <em>n</em> and transmits <code class="font-mono-data text-mono-data bg-surface-container px-1 py-0.5 rounded">Prepare(n)</code> to acceptors.<br>
+<strong>Phase 1b:</strong> Acceptor promises not to accept proposals strictly less than <em>n</em>, returning the highest-numbered proposal accepted so far.
+                  </p>
+</div>
+<div class="p-space-md bg-surface-container-low rounded-lg flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<span class="font-mono-data text-mono-data font-semibold text-secondary">PHASE 2 (Accept / Acknowledged)</span>
+<span class="material-symbols-outlined text-[18px] text-outline">verified</span>
+</div>
+<p class="text-on-surface-variant text-body-sm">
+<strong>Phase 2a:</strong> Proposer sends <code class="font-mono-data text-mono-data bg-surface-container px-1 py-0.5 rounded">Accept(n, v)</code> where <em>v</em> is the value of the highest ballot returned in Phase 1b (or free choice if empty).<br>
+<strong>Phase 2b:</strong> Acceptor accepts proposal unless it previously responded to <code class="font-mono-data text-mono-data bg-surface-container px-1 py-0.5 rounded">Prepare(n' &gt; n)</code>.
+                  </p>
+</div>
+</div>
+<p>
+                Lamport demonstrates that state machine replication is synthesized naturally by chaining multiple independent consensus instances to order an immutable log of execution commands.
+              </p>
+</div>
+</div>
+<!-- Document Action Toolbar -->
+<div class="pt-space-md mt-space-sm flex flex-wrap items-center justify-between gap-space-md bg-surface-container-low/60 -mx-space-xl -mb-space-xl p-space-lg">
+<div class="flex items-center gap-space-sm">
+<a class="inline-flex items-center gap-2 px-space-md py-2.5 bg-primary-container text-on-primary rounded text-label-md font-label-md transition-colors hover:bg-primary shadow-sm" href="#">
+<span class="material-symbols-outlined text-[18px]">picture_as_pdf</span>
+<span>Download Research Paper (PDF, 142 KB)</span>
+</a>
+<button class="inline-flex items-center gap-1.5 px-3 py-2 bg-surface-container-lowest text-on-surface rounded text-label-md font-label-md hover:bg-surface-container shadow-sm transition-colors" onclick="copyBibtexCitation()">
+<span class="material-symbols-outlined text-[16px] text-outline">content_copy</span>
+<span id="bibtexBtnLabel">BibTeX Citation</span>
+</button>
+</div>
+<div class="flex items-center gap-space-sm font-mono-data text-mono-data text-outline">
+<span class="inline-block w-2 h-2 rounded-full bg-tertiary-fixed-dim"></span>
+<span>Archived in ACM OpenTOC</span>
+</div>
+</div>
+</article>
+<!-- Discussions Board Section -->
+<section class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between flex-wrap gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<h2 class="font-headline-md text-headline-md text-primary">Paper Discussions</h2>
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container-high text-secondary font-label-sm text-label-sm font-semibold">
+                6 Active Threads
+              </span>
+</div>
+<button class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-secondary text-on-secondary rounded text-label-md font-label-md hover:bg-primary transition-colors shadow-sm" onclick="openNewThreadModal()">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span>Create New Discussion</span>
+</button>
+</div>
+<!-- Discussions Thread Stack -->
+<div class="flex flex-col gap-space-sm">
+<!-- Thread 1 -->
+<a class="group block p-space-lg bg-surface-container-lowest rounded-xl shadow-sm transition-all hover:bg-surface-container-low/40" href="{{DATA:SCREEN:SCREEN_14}}">
+<div class="flex items-start justify-between gap-space-md">
+<div class="flex items-start gap-space-md">
+<!-- User Avatar / Initials -->
+<div class="w-10 h-10 rounded-full bg-surface-container-high text-secondary flex items-center justify-center font-label-md text-label-md font-semibold shrink-0">
+                    ER
+                  </div>
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2 flex-wrap">
+<span class="font-label-md text-label-md font-semibold text-primary">Elena Rostova</span>
+<span class="px-1.5 py-0.5 rounded text-[10px] font-label-sm bg-surface-container text-on-surface-variant font-medium">Student</span>
+<span class="text-outline-variant font-mono-data text-[11px]">•</span>
+<span class="text-outline font-body-sm text-body-sm">2h ago</span>
+</div>
+<h3 class="font-headline-sm text-body-lg font-semibold text-primary group-hover:text-secondary transition-colors">
+                      Handling simultaneous ballot numbers in Phase 1a: Why doesn't Lamport specify leader election?
+                    </h3>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">
+                      In section 2.2, Lamport states that if two proposers concurrently attempt to prepare proposals, they could continually duel by issuing progressively higher ballot numbers without any proposal ever being chosen. Is an explicit leader election protocol intentionally omitted to keep safety orthogonal to liveness?
+                    </p>
+</div>
+</div>
+<!-- Reply Stats & Affordance -->
+<div class="flex flex-col items-end gap-2 shrink-0">
+<span class="px-2.5 py-1 rounded-full bg-surface-container text-on-surface font-mono-data text-mono-data flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-outline">chat_bubble</span> 8
+                  </span>
+<span class="font-label-sm text-label-sm text-secondary font-semibold group-hover:translate-x-1 transition-transform inline-flex items-center gap-0.5">
+                    Open Discussion <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</span>
+</div>
+</div>
+</a>
+<!-- Thread 2 -->
+<a class="group block p-space-lg bg-surface-container-lowest rounded-xl shadow-sm transition-all hover:bg-surface-container-low/40" href="{{DATA:SCREEN:SCREEN_14}}">
+<div class="flex items-start justify-between gap-space-md">
+<div class="flex items-start gap-space-md">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest text-primary flex items-center justify-center font-label-md text-label-md font-semibold shrink-0">
+                    MC
+                  </div>
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2 flex-wrap">
+<span class="font-label-md text-label-md font-semibold text-primary">Marcus Chen</span>
+<span class="px-1.5 py-0.5 rounded text-[10px] font-label-sm bg-surface-container text-on-surface-variant font-medium">Student</span>
+<span class="text-outline-variant font-mono-data text-[11px]">•</span>
+<span class="text-outline font-body-sm text-body-sm">5h ago</span>
+</div>
+<h3 class="font-headline-sm text-body-lg font-semibold text-primary group-hover:text-secondary transition-colors">
+                      Comparison with Raft's log matching invariant in edge network partitions
+                    </h3>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">
+                      When analyzing Ongaro &amp; Ousterhout's comparative paper, they claim Paxos' symmetric structure makes catch-up mechanism implementations ambiguous compared to Raft's strong leader invariant. What happens when an acceptor recovers after missing 10,000 instances?
+                    </p>
+</div>
+</div>
+<div class="flex flex-col items-end gap-2 shrink-0">
+<span class="px-2.5 py-1 rounded-full bg-surface-container text-on-surface font-mono-data text-mono-data flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-outline">chat_bubble</span> 14
+                  </span>
+<span class="font-label-sm text-label-sm text-secondary font-semibold group-hover:translate-x-1 transition-transform inline-flex items-center gap-0.5">
+                    Open Discussion <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</span>
+</div>
+</div>
+</a>
+<!-- Thread 3 (Verified Answer / Faculty) -->
+<a class="group block p-space-lg bg-surface-container-lowest rounded-xl shadow-sm transition-all hover:bg-surface-container-low/40" href="{{DATA:SCREEN:SCREEN_14}}">
+<div class="flex items-start justify-between gap-space-md">
+<div class="flex items-start gap-space-md">
+<div class="w-10 h-10 rounded-full bg-secondary text-on-secondary flex items-center justify-center font-label-md text-label-md font-semibold shrink-0">
+                    EV
+                  </div>
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2 flex-wrap">
+<span class="font-label-md text-label-md font-semibold text-primary">Prof. Eleanor Vance</span>
+<span class="px-1.5 py-0.5 rounded text-[10px] font-label-sm bg-surface-container-high text-secondary font-semibold">Faculty</span>
+<span class="px-2 py-0.5 rounded-full bg-tertiary-fixed/30 text-on-tertiary-container text-[11px] font-label-sm font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">check_circle</span> Verified Answer
+                      </span>
+<span class="text-outline-variant font-mono-data text-[11px]">•</span>
+<span class="text-outline font-body-sm text-body-sm">1d ago</span>
+</div>
+<h3 class="font-headline-sm text-body-lg font-semibold text-primary group-hover:text-secondary transition-colors">
+                      Proof of Theorem 2: Consensus safety invariant under message loss
+                    </h3>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">
+                      Clarification on the induction step for condition P2c: Note that any two majorities must overlap in at least one acceptor. Therefore, any proposer executing Phase 2 with quorum Q must receive reports from at least one acceptor that participated in the prior decision.
+                    </p>
+</div>
+</div>
+<div class="flex flex-col items-end gap-2 shrink-0">
+<span class="px-2.5 py-1 rounded-full bg-surface-container text-on-surface font-mono-data text-mono-data flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-outline">chat_bubble</span> 5
+                  </span>
+<span class="font-label-sm text-label-sm text-secondary font-semibold group-hover:translate-x-1 transition-transform inline-flex items-center gap-0.5">
+                    Open Discussion <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</span>
+</div>
+</div>
+</a>
+<!-- Thread 4 -->
+<a class="group block p-space-lg bg-surface-container-lowest rounded-xl shadow-sm transition-all hover:bg-surface-container-low/40" href="{{DATA:SCREEN:SCREEN_14}}">
+<div class="flex items-start justify-between gap-space-md">
+<div class="flex items-start gap-space-md">
+<div class="w-10 h-10 rounded-full bg-surface-container-high text-on-surface-variant flex items-center justify-center font-label-md text-label-md font-semibold shrink-0">
+                    DK
+                  </div>
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2 flex-wrap">
+<span class="font-label-md text-label-md font-semibold text-primary">David K.</span>
+<span class="px-1.5 py-0.5 rounded text-[10px] font-label-sm bg-surface-container text-secondary font-semibold">TA</span>
+<span class="text-outline-variant font-mono-data text-[11px]">•</span>
+<span class="text-outline font-body-sm text-body-sm">2d ago</span>
+</div>
+<h3 class="font-headline-sm text-body-lg font-semibold text-primary group-hover:text-secondary transition-colors">
+                      Multi-Paxos implementation practicalities: Lease mechanisms vs heartbeat rounds
+                    </h3>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">
+                      When implementing Lab 2, pay close attention to Section 3 ("Implementing a State Machine"). A single master proposal round can be amortized for thousands of log instances if masters hold continuous master leases without round-tripping Phase 1.
+                    </p>
+</div>
+</div>
+<div class="flex flex-col items-end gap-2 shrink-0">
+<span class="px-2.5 py-1 rounded-full bg-surface-container text-on-surface font-mono-data text-mono-data flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-outline">chat_bubble</span> 11
+                  </span>
+<span class="font-label-sm text-label-sm text-secondary font-semibold group-hover:translate-x-1 transition-transform inline-flex items-center gap-0.5">
+                    Open Discussion <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</span>
+</div>
+</div>
+</a>
+</div>
+</section>
+</div>
+<!-- Sidebar Column (5 cols on lg, 4 on xl): Submissions & Governance -->
+<aside class="lg:col-span-5 xl:col-span-4 flex flex-col gap-space-lg sticky top-20">
+<!-- Live Submission Status Banner Card -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Module Submission Status</span>
+<!-- Active Status Pill with pulse indicator -->
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-tertiary-fixed/30 text-on-tertiary-container font-label-sm text-label-sm font-semibold" id="badgeLiveStatus">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-tertiary-fixed-dim opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-on-tertiary-container"></span>
+</span>
+              Submissions Open
+            </span>
+</div>
+<div class="flex flex-col gap-1">
+<div class="font-body-md text-body-md text-on-surface font-semibold flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px] text-secondary">event_available</span>
+<span id="deadlineDisplayString">Due Friday, March 28, 2025 at 11:59 PM EST</span>
+</div>
+<p class="font-mono-data text-mono-data text-on-surface-variant pl-6" id="remainingTimeDisplay">
+              (4 days remaining in evaluation window)
+            </p>
+</div>
+<!-- Progress Ring/Visual Metric for Submission Window -->
+<div class="w-full bg-surface-container-low rounded-lg p-space-md flex items-center gap-space-md">
+<svg class="w-12 h-12 shrink-0 -rotate-90 text-surface-container" viewBox="0 0 36 36">
+<!-- Background Circle -->
+<path class="stroke-current" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke-width="3.5"></path>
+<!-- Progress Arc (65% elapsed) -->
+<path class="stroke-secondary" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke-dasharray="68, 100" stroke-linecap="round" stroke-width="3.5"></path>
+</svg>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm font-semibold text-primary">Cohort Completion Rate</span>
+<span class="font-mono-data text-mono-data text-on-surface-variant">24 of 27 students submitted (88%)</span>
+</div>
+</div>
+</div>
+<!-- Student Perspective Panel (Toggled via Role pill) -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col gap-space-md" id="studentPerspectiveCard">
+<div class="flex items-center justify-between pb-space-xs">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-primary">school</span>
+<h3 class="font-headline-sm text-headline-sm text-primary">Student Submission</h3>
+</div>
+<span class="px-2 py-0.5 rounded text-[11px] font-mono-data bg-surface-container text-on-surface-variant">Assignment 1.1</span>
+</div>
+<!-- Submission Guidelines -->
+<div class="p-space-md bg-surface-container-low rounded-lg flex flex-col gap-1.5 text-body-sm text-on-surface-variant">
+<span class="font-label-sm text-label-sm font-semibold text-on-surface flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px] text-secondary">info</span> Synthesis Criteria
+            </span>
+<p>Prepare a 500–800 word analytical synthesis. Must address: (1) Safety guarantees under partition, (2) Liveness non-guarantees, and (3) Concrete system critique comparing consensus overhead against centralized commit.</p>
+</div>
+<!-- Active Action Button -->
+<div class="flex flex-col gap-2" id="studentActionContainer">
+<a class="w-full text-center py-2.5 px-space-md bg-secondary text-on-secondary rounded text-label-md font-label-md hover:bg-primary transition-colors shadow-sm flex items-center justify-center gap-2" href="{{DATA:SCREEN:SCREEN_20}}">
+<span class="material-symbols-outlined text-[18px]">edit_document</span>
+<span>Submit Summary / Opinion</span>
+</a>
+<span class="font-mono-data text-[11px] text-center text-outline">Formats: Markdown, PDF or Direct Editorial Entry</span>
+</div>
+<!-- Future Closed State Preview -->
+<div class="pt-space-xs flex items-center gap-2 text-on-surface-variant font-label-sm text-label-sm bg-surface-container-low/50 p-2.5 rounded-lg">
+<span class="material-symbols-outlined text-[16px] text-outline">lock_clock</span>
+<span>Policy Note: Submissions close strictly at deadline; revision submissions lock automatically.</span>
+</div>
+</div>
+<!-- Professor / TA Administrative Controls Card (Toggled via Role pill) -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col gap-space-lg relative" id="facultyPerspectiveCard">
+<div class="flex items-center justify-between pb-space-xs">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-secondary">tune</span>
+<h3 class="font-headline-sm text-headline-sm text-primary">Instructor Administration</h3>
+</div>
+<span class="px-2 py-0.5 rounded-full text-[11px] font-label-sm font-semibold bg-surface-container-high text-secondary">
+              Facilitator Mode
+            </span>
+</div>
+<!-- Grading & Roster Access -->
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Grading &amp; Assessment Pipeline</span>
+<a class="w-full py-2.5 px-space-md bg-primary-container text-on-primary rounded text-label-md font-label-md hover:bg-primary transition-colors shadow-sm flex items-center justify-between" href="{{DATA:SCREEN:SCREEN_18}}">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">rule</span>
+<span>View Submissions Roster</span>
+</div>
+<span class="px-2 py-0.5 rounded bg-surface-container-lowest/20 font-mono-data text-mono-data">
+                24 Submitted / 3 Pending
+              </span>
+</a>
+</div>
+<!-- Deadline Configuration Form -->
+<form class="flex flex-col gap-space-md pt-space-xs" onsubmit="handleDeadlineUpdate(event)">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Modify Submission Window</span>
+<label class="flex items-center gap-2 cursor-pointer">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Gate Status:</span>
+<input checked="" class="sr-only peer" id="deadlineStatusToggle" onchange="toggleGateState(this.checked)" type="checkbox">
+<div class="w-8 h-4.5 bg-outline-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-3.5 after:w-3.5 after:transition-all peer-checked:bg-secondary"></div>
+<span class="font-mono-data text-mono-data text-secondary font-medium" id="gateStateText">OPEN</span>
+</label>
+</div>
+<div class="grid grid-cols-2 gap-space-sm">
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-on-surface-variant font-medium" for="inputDeadlineDate">Closing Date</label>
+<input class="w-full bg-surface-container-low px-3 py-2 rounded text-body-md font-mono-data text-on-surface focus:outline-none focus:ring-1 focus:ring-secondary" id="inputDeadlineDate" type="date" value="2025-03-28">
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-on-surface-variant font-medium" for="inputDeadlineTime">Closing Time (EST)</label>
+<input class="w-full bg-surface-container-low px-3 py-2 rounded text-body-md font-mono-data text-on-surface focus:outline-none focus:ring-1 focus:ring-secondary" id="inputDeadlineTime" type="time" value="23:59">
+</div>
+</div>
+<div class="flex items-center gap-space-sm pt-space-xxs">
+<button class="flex-1 py-2 px-space-md bg-secondary text-on-secondary rounded text-label-md font-label-md hover:bg-primary transition-colors shadow-sm flex items-center justify-center gap-1.5" type="submit">
+<span class="material-symbols-outlined text-[16px]">save</span>
+<span>Update Submission Deadline</span>
+</button>
+<button class="px-3 py-2 bg-surface-container-low text-error rounded text-label-md font-label-md hover:bg-error-container transition-colors" onclick="closeSubmissionsEarly()" title="Close Immediately" type="button">
+<span class="material-symbols-outlined text-[18px]">lock</span>
+</button>
+</div>
+<p class="hidden text-on-tertiary-container font-mono-data text-mono-data bg-tertiary-fixed/30 p-2 rounded text-center" id="deadlineUpdateFeedback">
+              Deadline updated &amp; notified to 27 enrollees.
+            </p>
+</form>
+<!-- Teaching Assistant Notes -->
+<div class="pt-space-xs text-body-sm text-on-surface-variant flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">Grading Protocol</span>
+<p>Peer reviews will automatically generate 2 randomized assignments per completed submission once this window terminates.</p>
+</div>
+</div>
+<!-- Academic Integrity & IRB Verification Note -->
+<div class="bg-surface-container-low/60 rounded-xl p-space-md flex items-start gap-space-sm text-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px] text-outline shrink-0 mt-0.5">verified_user</span>
+<div>
+<span class="font-label-sm text-label-sm font-semibold text-primary block">Integrity Compliance</span>
+            Original prose checked through Turnitin Academic API and LLM-synthesized discourse detectors upon arrival.
+          </div>
+</div>
+</aside>
+</div>
+</div>
+<!-- Create New Discussion Thread Modal (Accessible via script) -->
+<dialog class="p-0 rounded-xl backdrop:bg-primary/40 shadow-xl max-w-xl w-full bg-surface-container-lowest m-auto" id="newDiscussionModal">
+<div class="p-space-xl flex flex-col gap-space-lg">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-secondary">forum</span>
+<h3 class="font-headline-sm text-headline-sm text-primary">Start New Discussion</h3>
+</div>
+<button class="text-outline hover:text-on-surface transition-colors" onclick="closeNewThreadModal()">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<div class="flex flex-col gap-space-md">
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm font-semibold text-on-surface">Thread Topic / Question</label>
+<input class="w-full bg-surface-container-low px-3 py-2 rounded text-body-md text-on-surface focus:outline-none focus:ring-1 focus:ring-secondary" placeholder="e.g., Understanding Quorum Intersection in Asymmetric Networks" type="text">
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm font-semibold text-on-surface">Discussion Body &amp; Mathematical Notation</label>
+<textarea class="w-full bg-surface-container-low px-3 py-2 rounded text-body-md text-on-surface focus:outline-none focus:ring-1 focus:ring-secondary resize-none" placeholder="Detail your scholarly interpretation, cite specific sections of Paxos Made Simple, or present edge conditions..." rows="4"></textarea>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant font-mono-data text-mono-data">
+<span>Markdown and LaTeX ($...$) supported</span>
+<span>Posting as Prof. Eleanor Vance</span>
+</div>
+</div>
+<div class="flex items-center justify-end gap-space-sm pt-space-sm">
+<button class="px-4 py-2 bg-surface-container-low text-on-surface rounded text-label-md font-label-md hover:bg-surface-container transition-colors" onclick="closeNewThreadModal()">
+          Cancel
+        </button>
+<button class="px-4 py-2 bg-secondary text-on-secondary rounded text-label-md font-label-md hover:bg-primary transition-colors" onclick="publishNewThread()">
+          Post Discussion Thread
+        </button>
+</div>
+</div>
+</dialog>
+</div>
+<script>
+  // Dynamic Role View Management
+  function switchRoleView(role) {
+    const studentBtn = document.getElementById('btnRoleStudent');
+    const facultyBtn = document.getElementById('btnRoleFaculty');
+    const callout = document.getElementById('roleContextCallout');
+    const studentCard = document.getElementById('studentPerspectiveCard');
+    const facultyCard = document.getElementById('facultyPerspectiveCard');
+
+    if (role === 'student') {
+      studentBtn.className = "h-6 px-3 rounded-full bg-surface-container-lowest text-on-surface font-label-sm text-label-sm font-semibold shadow-sm flex items-center gap-1.5 transition-all";
+      studentBtn.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span><span>Student View (Active)</span>';
+      
+      facultyBtn.className = "h-6 px-3 rounded-full text-on-surface-variant font-label-sm text-label-sm transition-all hover:text-on-surface";
+      facultyBtn.innerHTML = 'Professor / TA View';
+
+      callout.innerHTML = `
+        <div class="flex items-center gap-space-sm text-on-surface-variant font-label-sm text-label-sm">
+          <span class="material-symbols-outlined text-[16px] text-secondary">school</span>
+          <span>Viewing as <strong>Enrolled Graduate Scholar</strong>. You may submit syntheses, review published critiques, and participate in peer discussions.</span>
+        </div>
+        <span class="font-mono-data text-mono-data text-outline hidden md:inline">ROLE_AUTH: LVL_1_STUDENT</span>
+      `;
+      // Visual focus: highlight student card subtly
+      studentCard.classList.add('ring-2', 'ring-secondary');
+      facultyCard.classList.remove('ring-2', 'ring-secondary');
+      facultyCard.style.opacity = '0.7';
+      studentCard.style.opacity = '1.0';
+    } else {
+      facultyBtn.className = "h-6 px-3 rounded-full bg-surface-container-lowest text-on-surface font-label-sm text-label-sm font-semibold shadow-sm flex items-center gap-1.5 transition-all";
+      facultyBtn.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span><span>Professor / TA View (Active)</span>';
+
+      studentBtn.className = "h-6 px-3 rounded-full text-on-surface-variant font-label-sm text-label-sm transition-all hover:text-on-surface";
+      studentBtn.innerHTML = 'Student View';
+
+      callout.innerHTML = `
+        <div class="flex items-center gap-space-sm text-on-surface-variant font-label-sm text-label-sm">
+          <span class="material-symbols-outlined text-[16px] text-secondary">admin_panel_settings</span>
+          <span>Viewing as <strong>Course Instructor / Teaching Assistant</strong>. You have administrative authority over review pipelines, student submission windows, and rubric parameters.</span>
+        </div>
+        <span class="font-mono-data text-mono-data text-outline hidden md:inline">ROLE_AUTH: LVL_4_FACULTY</span>
+      `;
+      facultyCard.classList.add('ring-2', 'ring-secondary');
+      studentCard.classList.remove('ring-2', 'ring-secondary');
+      studentCard.style.opacity = '1.0';
+      facultyCard.style.opacity = '1.0';
+    }
+  }
+
+  // Toggle Gate State
+  function toggleGateState(isOpen) {
+    const statusPill = document.getElementById('badgeLiveStatus');
+    const gateLabel = document.getElementById('gateStateText');
+    const studentAction = document.getElementById('studentActionContainer');
+    const remainingTime = document.getElementById('remainingTimeDisplay');
+
+    if (isOpen) {
+      gateLabel.textContent = "OPEN";
+      gateLabel.className = "font-mono-data text-mono-data text-secondary font-medium";
+      statusPill.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-tertiary-fixed/30 text-on-tertiary-container font-label-sm text-label-sm font-semibold";
+      statusPill.innerHTML = `
+        <span class="relative flex h-2 w-2">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-tertiary-fixed-dim opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-on-tertiary-container"></span>
+        </span>
+        Submissions Open
+      `;
+      studentAction.innerHTML = `
+        <a href="#" class="w-full text-center py-2.5 px-space-md bg-secondary text-on-secondary rounded text-label-md font-label-md hover:bg-primary transition-colors shadow-sm flex items-center justify-center gap-2">
+          <span class="material-symbols-outlined text-[18px]">edit_document</span>
+          <span>Submit Summary / Opinion</span>
+        </a>
+        <span class="font-mono-data text-[11px] text-center text-outline">Formats: Markdown, PDF or Direct Editorial Entry</span>
+      `;
+      remainingTime.textContent = "(Submission window is active)";
+    } else {
+      gateLabel.textContent = "CLOSED";
+      gateLabel.className = "font-mono-data text-mono-data text-error font-medium";
+      statusPill.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm font-semibold";
+      statusPill.innerHTML = `
+        <span class="material-symbols-outlined text-[14px]">lock</span>
+        Submissions Closed
+      `;
+      studentAction.innerHTML = `
+        <button disabled class="w-full text-center py-2.5 px-space-md bg-surface-container-high text-on-surface-variant/60 rounded text-label-md font-label-md cursor-not-allowed flex items-center justify-center gap-2">
+          <span class="material-symbols-outlined text-[18px]">lock</span>
+          <span>Submissions Closed (Action disabled after deadline)</span>
+        </button>
+        <span class="font-mono-data text-[11px] text-center text-error">Deadline has concluded. Submissions no longer accepted.</span>
+      `;
+      remainingTime.textContent = "(Submissions locked by instructional staff)";
+    }
+  }
+
+  function closeSubmissionsEarly() {
+    const toggle = document.getElementById('deadlineStatusToggle');
+    toggle.checked = false;
+    toggleGateState(false);
+  }
+
+  function handleDeadlineUpdate(e) {
+    e.preventDefault();
+    const date = document.getElementById('inputDeadlineDate').value;
+    const time = document.getElementById('inputDeadlineTime').value;
+    const display = document.getElementById('deadlineDisplayString');
+    const feedback = document.getElementById('deadlineUpdateFeedback');
+
+    display.textContent = `Due ${date} at ${time} EST`;
+    feedback.classList.remove('hidden');
+    setTimeout(() => {
+      feedback.classList.add('hidden');
+    }, 3500);
+  }
+
+  // BibTeX Citation Copy Micro-interaction
+  function copyBibtexCitation() {
+    const bibtex = `@article{lamport2001paxos,
+  title={Paxos made simple},
+  author={Lamport, Leslie},
+  journal={ACM SIGACT News (Distributed Computing Column)},
+  volume={32},
+  number={4},
+  pages={18--25},
+  year={2001}
+}`;
+    navigator.clipboard.writeText(bibtex).then(() => {
+      const btnLabel = document.getElementById('bibtexBtnLabel');
+      btnLabel.textContent = "Copied to Clipboard!";
+      setTimeout(() => {
+        btnLabel.textContent = "BibTeX Citation";
+      }, 2500);
+    });
+  }
+
+  // Modal handlers
+  const modal = document.getElementById('newDiscussionModal');
+  function openNewThreadModal() {
+    modal.showModal();
+  }
+  function closeNewThreadModal() {
+    modal.close();
+  }
+  function publishNewThread() {
+    modal.close();
+    alert("Discussion thread posted successfully to CS 8803 forum!");
+  }
+</script></main><footer class="w-full border-t border-outline-variant/40 bg-surface-container-low/50 py-space-xl mt-space-2xl"><div class="max-w-7xl mx-auto px-gutter flex flex-col md:flex-row items-center justify-between gap-space-md text-on-surface-variant font-label-md text-label-md"><div><span class="font-headline-sm text-headline-sm text-primary">ScholarPulse</span><p class="font-body-sm text-body-sm text-on-surface-variant mt-space-xxs">Division of Computer Science &amp; Artificial Intelligence Systems</p></div><div class="flex items-center gap-space-lg font-body-sm text-body-sm"><a class="hover:text-on-surface transition-colors" href="#">Academic Integrity Policy</a><a class="hover:text-on-surface transition-colors" href="#">IRB Ethics Protocol</a><a class="hover:text-on-surface transition-colors" href="#">Lab Repositories</a><span class="font-mono-data text-mono-data text-outline">v2.4.0-academics</span></div></div></footer>
+
+
+
+
+
+</body></html>

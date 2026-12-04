@@ -1,6 +1,7 @@
 {% extends "base.html" %}
+{% from "components/_macros.html" import breadcrumb %}
 {% block title %}{{ d.proposal.title }}{% endblock %}
+{% block breadcrumb %}{{ breadcrumb([("Proposals", "/proposals"), (d.proposal.title, None)]) }}{% endblock %}
 {% block content %}
-<p><a href="/proposals">&larr; Proposals</a></p>
 <div id="proposal-detail">{% include "proposals/_detail.html" %}</div>
 {% endblock %}

@@ -25,14 +25,14 @@ class Thread:
     discussion: Discussion
     children: dict[int | None, list[DiscussionComment]]  # parent_comment_id (None = top level) -> replies
     replies: dict[int, int]  # comment_id -> number of replies below it (all depths)
-    names: dict[int, str]  # user_id -> full name
+    people: dict[int, User]  # user_id -> author (name and role for the badges)
 
 
 @dataclass
 class Row:
     discussion: Discussion
     comments: int
-    author: str
+    author: User
 
 
 def _semester() -> str:
@@ -66,8 +66,8 @@ def list_for_paper(db: Session, paper_id: int) -> list[Row]:
     papers_service.get_paper(db, paper_id)  # 404 for other semesters
     discussions = repo.list_for_paper(db, paper_id)
     counts = repo.comment_counts(db, paper_id)
-    names = users_repo.names_by_id(db, {d.author_user_id for d in discussions})
-    return [Row(d, counts.get(d.discussion_id, 0), names.get(d.author_user_id, "")) for d in discussions]
+    people = users_repo.users_by_id(db, {d.author_user_id for d in discussions})
+    return [Row(d, counts.get(d.discussion_id, 0), people[d.author_user_id]) for d in discussions]
 
 
 def get_thread(db: Session, discussion_id: int) -> Thread:
@@ -84,8 +84,8 @@ def get_thread(db: Session, discussion_id: int) -> Thread:
 
     for top in children.get(None, []):
         count(top.comment_id)
-    names = users_repo.names_by_id(db, {discussion.author_user_id, *(c.author_user_id for c in comments)})
-    return Thread(discussion, children, replies, names)
+    people = users_repo.users_by_id(db, {discussion.author_user_id, *(c.author_user_id for c in comments)})
+    return Thread(discussion, children, replies, people)
 
 
 def create_discussion(db: Session, actor: User, paper_id: int, title: str, body: str) -> Discussion:

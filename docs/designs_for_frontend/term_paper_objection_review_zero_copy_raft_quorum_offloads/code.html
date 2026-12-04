@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"primary-container":"#111c2e","on-error":"#ffffff","on-error-container":"#93000a","surface-container-low":"#f2f3ff","surface-container-highest":"#dae2fd","tertiary-fixed":"#85f8c4","background":"#faf8ff","error-container":"#ffdad6","on-secondary":"#ffffff","on-secondary-fixed-variant":"#0039b5","surface-container-lowest":"#ffffff","surface-container-high":"#e2e7ff","on-background":"#131b2e","on-tertiary":"#ffffff","secondary-container":"#4069f2","on-primary":"#ffffff","primary":"#091426","outline-variant":"#c5c6cd","surface-container":"#eaedff","on-tertiary-container":"#069669","on-surface":"#131b2e","on-primary-fixed-variant":"#3d475b","inverse-primary":"#bcc7df","primary-fixed":"#d8e2fc","on-primary-container":"#7a849b","surface-bright":"#faf8ff","on-surface-variant":"#45474c","surface-tint":"#545f74","on-secondary-container":"#fffbff","error":"#ba1a1a","outline":"#75777d","tertiary":"#00190e","secondary":"#1d4ed8","surface-dim":"#d2d9f4","secondary-fixed":"#dce1ff","on-primary-fixed":"#111c2e","inverse-surface":"#283044","on-tertiary-fixed":"#002114","surface":"#faf8ff","inverse-on-surface":"#eef0ff","on-secondary-fixed":"#001551","tertiary-fixed-dim":"#68dba9","primary-fixed-dim":"#bcc7df","on-tertiary-fixed-variant":"#005137","surface-variant":"#dae2fd","tertiary-container":"#002114","secondary-fixed-dim":"#b7c4ff"},borderRadius:{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},spacing:{"margin-sm":"1rem","space-2xl":"3rem","space-lg":"1.5rem","space-xl":"2rem","margin":"2rem","gutter":"1.5rem","space-xxs":"0.125rem","space-md":"1rem","space-sm":"0.5rem","gutter-sm":"1rem","space-xs":"0.25rem"},fontFamily:{"mono-data":["JetBrains Mono"],"headline-lg":["Newsreader"],"headline-sm":["Newsreader"],"headline-lg-mobile":["Newsreader"],"display-lg-mobile":["Newsreader"],"body-md":["Inter"],"headline-md":["Newsreader"],"body-editorial-lg":["Newsreader"],"label-sm":["Inter"],"body-lg":["Inter"],"label-md":["Inter"],"body-sm":["Inter"],"display-lg":["Newsreader"]},fontSize:{"mono-data":["12px",{"lineHeight":"16px","fontWeight":"400"}],"headline-lg":["32px",{"lineHeight":"40px","letterSpacing":"-0.015em","fontWeight":"600"}],"headline-sm":["20px",{"lineHeight":"28px","fontWeight":"600"}],"headline-lg-mobile":["26px",{"lineHeight":"34px","letterSpacing":"-0.01em","fontWeight":"600"}],"display-lg-mobile":["32px",{"lineHeight":"40px","letterSpacing":"-0.015em","fontWeight":"500"}],"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}],"headline-md":["24px",{"lineHeight":"32px","letterSpacing":"-0.01em","fontWeight":"600"}],"body-editorial-lg":["18px",{"lineHeight":"28px","fontWeight":"400"}],"label-sm":["11px",{"lineHeight":"16px","letterSpacing":"0.03em","fontWeight":"600"}],"body-lg":["16px",{"lineHeight":"24px","fontWeight":"400"}],"label-md":["13px",{"lineHeight":"18px","letterSpacing":"0.01em","fontWeight":"600"}],"body-sm":["12px",{"lineHeight":"16px","fontWeight":"400"}],"display-lg":["44px",{"lineHeight":"52px","letterSpacing":"-0.02em","fontWeight":"500"}]}}}};</script></head><body class="bg-surface font-body-md text-on-surface antialiased selection:bg-secondary-fixed selection:text-on-secondary-fixed"><header class="fixed top-0 left-0 w-full z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.03)]"><div class="h-28 max-w-7xl mx-auto px-margin"><div class="h-16 flex items-center justify-between"><div class="flex items-center gap-space-lg"><div class="flex flex-col"><span class="font-headline-md text-headline-md font-semibold text-primary leading-none tracking-tight">ScholarPulse</span><span class="font-mono-data text-mono-data text-on-surface-variant tracking-wider uppercase mt-space-xxs">CS 8803: Advanced Systems &amp; AI</span></div><nav class="hidden xl:flex items-center gap-space-xs" data-active-classes="bg-surface-container-high text-primary font-semibold shadow-sm"><a class="px-space-sm py-space-xs rounded font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" data-path="student-research-study" href="#">Student Research Study</a><a class="px-space-sm py-space-xs rounded font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" data-path="research-proposals" href="#">Research Proposals</a><a class="px-space-sm py-space-xs rounded font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" data-path="term-papers" href="#">Term Papers</a><a class="px-space-sm py-space-xs rounded font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors inline-flex items-center gap-space-xs" data-path="ta-management" href="#">TA Management<span class="px-1.5 py-0.5 rounded font-mono-data text-[10px] uppercase bg-surface-container-highest text-on-primary-container tracking-wider">FACULTY</span></a><a class="px-space-sm py-space-xs rounded font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" data-path="faculty-objections" href="#">Faculty Objections<span class="px-1.5 py-0.5 rounded font-mono-data text-[10px] uppercase bg-secondary-fixed text-on-secondary-fixed font-semibold tracking-wider">FACULTY</span></a></nav></div><div class="flex items-center gap-space-md"><div class="hidden sm:inline-flex p-space-xxs rounded bg-surface-container"><button class="px-space-sm py-space-xs rounded bg-surface-container-lowest text-primary shadow-sm font-label-sm text-label-sm font-semibold transition-all flex items-center gap-1.5" type="button"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>Faculty View • Prof. Eleanor Vance</button><button class="px-space-sm py-space-xs rounded text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm transition-colors" type="button">Student View</button></div><div class="flex items-center gap-space-xs pl-space-xs"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><span class="material-symbols-outlined text-on-surface-variant text-[18px] cursor-pointer hover:text-on-surface">expand_more</span></div></div></div><div class="h-12 flex items-center justify-between bg-surface-container-low/60 rounded px-space-md"><div class="flex items-center gap-space-xs font-mono-data text-mono-data text-on-surface-variant"><span class="hover:text-on-surface cursor-pointer">Faculty Portal</span><span>/</span><span class="hover:text-on-surface cursor-pointer">Course Administration</span><span>/</span><span class="text-primary font-semibold">Faculty Objections</span></div><div class="flex items-center gap-space-md"><span class="inline-flex items-center gap-1.5 px-space-sm py-space-xxs rounded-full bg-secondary-fixed text-on-secondary-fixed font-mono-data text-[11px] font-semibold tracking-wide"><span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span>FACULTY AUTHORIZATION REQUIRED</span><span class="font-mono-data text-mono-data text-on-surface-variant">Term: Fall 2025</span></div></div></div></header><main class="w-full pt-28 bg-surface"><div class="flex flex-col w-full">
+<!-- Top Context & Header Dossier Block -->
+<section class="w-full bg-surface-container-lowest shadow-sm mb-space-xl">
+<div class="max-w-7xl mx-auto px-margin py-space-xl">
+<!-- Breadcrumb Bar -->
+<nav class="flex items-center gap-space-xs font-mono-data text-mono-data text-on-surface-variant mb-space-md">
+<a class="hover:text-primary transition-colors" href="#">Faculty Portal</a>
+<span>/</span>
+<a class="hover:text-primary transition-colors" href="#">Faculty Objections</a>
+<span>/</span>
+<span class="text-primary font-semibold">Review: Term Paper TP-8803-04</span>
+</nav>
+<!-- Badges Cluster -->
+<div class="flex flex-wrap items-center gap-space-xs mb-space-sm">
+<span class="inline-flex items-center gap-1.5 px-space-sm py-space-xxs rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-mono-data text-label-sm font-semibold tracking-wide">
+<span class="w-1.5 h-1.5 rounded-full bg-on-tertiary-container animate-pulse"></span>
+          Term Paper Objection
+        </span>
+<span class="inline-flex items-center px-space-sm py-space-xxs rounded bg-surface-container-high text-primary font-mono-data text-label-sm font-semibold">
+          Dossier #SP-8803-03
+        </span>
+<span class="inline-flex items-center gap-1.5 px-space-sm py-space-xxs rounded bg-secondary-fixed text-on-secondary-fixed font-mono-data text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[14px]">gavel</span>
+          Status: Under Faculty Adjudication
+        </span>
+<span class="inline-flex items-center px-space-sm py-space-xxs rounded bg-surface-container-low text-on-surface-variant font-mono-data text-label-sm">
+          TP-8803-04
+        </span>
+</div>
+<!-- Main Review Title -->
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-space-lg mb-space-lg">
+<div class="max-w-4xl">
+<h1 class="font-headline-lg text-headline-lg text-primary font-semibold tracking-tight">
+            Term Paper Objection Review: Zero-Copy Raft Quorum Offloads in User-Space
+          </h1>
+<p class="font-body-editorial-lg text-body-editorial-lg text-on-surface-variant mt-space-xs">
+            Faculty adjudication file for contested protocol soundness evaluation in CS 8803 term paper submission.
+          </p>
+</div>
+<div class="flex items-center gap-space-xs shrink-0">
+<div class="flex flex-col text-right">
+<span class="font-mono-data text-label-sm text-on-surface-variant uppercase tracking-wider">Assigned Arbitrator</span>
+<span class="font-label-md text-label-md text-primary font-semibold">Prof. Eleanor Vance</span>
+</div>
+<div class="w-10 h-10 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-mono-data text-label-md">
+            EV
+          </div>
+</div>
+</div>
+<!-- Dossier Metadata Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter pt-space-md border-t border-transparent bg-surface-container-low/70 rounded-xl p-space-md">
+<div class="flex flex-col">
+<span class="font-mono-data text-label-sm text-on-surface-variant uppercase tracking-wider">Associated Research Proposal</span>
+<div class="flex items-center gap-1.5 mt-space-xxs">
+<span class="material-symbols-outlined text-secondary text-[18px]">account_tree</span>
+<span class="font-label-md text-label-md text-primary font-semibold">REF-2024-RD09</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Disaggregated Log Replication</span>
+</div>
+<div class="flex flex-col">
+<span class="font-mono-data text-label-sm text-on-surface-variant uppercase tracking-wider">Paper Owners &amp; Collaborators</span>
+<div class="flex items-center gap-1.5 mt-space-xxs">
+<span class="material-symbols-outlined text-primary text-[18px]">school</span>
+<span class="font-label-md text-label-md text-primary font-semibold">Lucas Meyer</span>
+<span class="font-mono-data text-[11px] text-on-surface-variant">(Lead, #90355419)</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Co-author: Marcus Chen</span>
+</div>
+<div class="flex flex-col">
+<span class="font-mono-data text-label-sm text-on-surface-variant uppercase tracking-wider">Evaluating TA</span>
+<div class="flex items-center gap-1.5 mt-space-xxs">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">verified_user</span>
+<span class="font-label-md text-label-md text-primary font-semibold">Sophia Lindqvist</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Senior Graduate Teaching Assistant</span>
+</div>
+<div class="flex flex-col">
+<span class="font-mono-data text-label-sm text-on-surface-variant uppercase tracking-wider">Arbitration Timeline</span>
+<div class="flex items-center gap-1.5 mt-space-xxs">
+<span class="material-symbols-outlined text-secondary text-[18px]">event</span>
+<span class="font-label-md text-label-md text-primary font-semibold">Contested: Oct 26, 2025</span>
+</div>
+<span class="font-body-sm text-body-sm text-secondary font-semibold">Decision Window: 48h Remaining</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Four Structured Pillars Workspace -->
+<div class="max-w-7xl mx-auto px-margin w-full pb-space-2xl">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+<!-- LEFT COLUMN: Primary Evidentiary Dossier (8 Columns) -->
+<div class="lg:col-span-8 flex flex-col gap-space-xl">
+<!-- ============================================================== -->
+<!-- PILLAR 1: Original Submitted Term Paper Content & Manuscript Access -->
+<!-- ============================================================== -->
+<section class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden" id="pillar-manuscript">
+<div class="p-space-lg bg-surface-container-low/40 flex flex-col sm:flex-row sm:items-center justify-between gap-space-md">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="px-space-xs py-0.5 rounded bg-primary-container text-on-primary font-mono-data text-[10px] uppercase font-semibold">Pillar 1</span>
+<span class="font-mono-data text-mono-data text-on-surface-variant uppercase tracking-wider">Submitted Manuscript Evidence</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-primary font-semibold">
+                Original Submitted Term Paper Content
+              </h2>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-space-sm py-1 rounded bg-surface-container-high text-primary font-mono-data text-label-sm font-semibold">
+                Format: IEEE Conference
+              </span>
+</div>
+</div>
+<div class="p-space-lg flex flex-col gap-space-lg">
+<!-- Full Title & Manuscript Header -->
+<div>
+<span class="font-mono-data text-label-sm text-secondary font-semibold uppercase tracking-wider">Official Title of Record</span>
+<h3 class="font-headline-sm text-headline-sm text-primary mt-space-xxs">
+                "Zero-Copy Raft Quorum Offloads in User-Space via eBPF XDP and RDMA"
+              </h3>
+</div>
+<!-- Download PDF & Artifact Card -->
+<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col md:flex-row md:items-center justify-between gap-space-md">
+<div class="flex items-start gap-space-md">
+<div class="w-12 h-12 rounded-lg bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[28px]">picture_as_pdf</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs flex-wrap">
+<span class="font-mono-data text-label-md text-primary font-semibold">draft-tp8803-04-v2.4.pdf</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-highest text-primary font-mono-data text-[10px] font-semibold">v2.4 Final Defense</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+                    3.8 MB • Compiled via XeLaTeX • 18 Pages • IEEE Transactions 2-Column Standard
+                  </span>
+<span class="font-mono-data text-[11px] text-on-surface-variant mt-1">
+                    SHA256: <code class="text-primary font-medium">9f84b1d03a119e8cf78e604081cbb40026a798f</code>
+</span>
+</div>
+</div>
+<div class="flex items-center gap-space-sm shrink-0">
+<button class="px-space-md py-space-sm bg-primary-container text-on-primary rounded font-label-md text-label-md font-semibold hover:bg-primary transition-colors flex items-center gap-2 shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">download</span>
+                  Download Term Paper PDF
+                </button>
+</div>
+</div>
+<!-- GitHub Artifact Banner -->
+<div class="flex items-center justify-between p-space-sm px-space-md rounded bg-surface-container text-on-surface">
+<div class="flex items-center gap-2 font-mono-data text-mono-data">
+<span class="material-symbols-outlined text-[18px] text-primary">terminal</span>
+<span class="text-on-surface-variant">Open Verification Repo:</span>
+<a class="text-secondary font-semibold hover:underline" href="#">github.com/scholarpulse-lab/raft-xdp-offload</a>
+</div>
+<span class="font-mono-data text-[11px] text-on-tertiary-container bg-tertiary-fixed/60 px-2 py-0.5 rounded font-medium">
+                Branch: artifacts-camera-ready (Commit #4df3e1a)
+              </span>
+</div>
+<!-- Complete Abstract & Core Sections Preview (Dossier View) -->
+<div class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between pb-space-xs border-b border-transparent">
+<span class="font-mono-data text-label-sm uppercase tracking-wider text-on-surface-variant">Core Sections Preview (Arbitration Scope)</span>
+<span class="font-mono-data text-[11px] text-on-surface-variant">Excerpts validated against submission hash</span>
+</div>
+<!-- Abstract Preview Box -->
+<div class="p-space-md rounded-lg bg-surface-container-lowest shadow-sm flex flex-col gap-1.5">
+<span class="font-mono-data text-[11px] uppercase font-semibold text-secondary">Manuscript Abstract</span>
+<p class="font-body-editorial-lg text-body-editorial-lg text-on-surface leading-relaxed">
+                  Distributed consensus algorithms such as Raft suffer substantial CPU cache invalidations and context switches under PCIe bus saturations. We present <span class="font-semibold text-primary">XDP-Raft</span>, a hardware-assisted zero-copy consensus quorum substrate engineered directly inside the kernel datapath using extended Berkeley Packet Filters (eBPF) coupled with userspace RDMA write-barriers. By moving log quorum serialization into driver-space XDP hooks before socket allocation, we eliminate socket buffer allocations completely while retaining strict linearizability guarantees across asymmetric partitions.
+                </p>
+</div>
+<!-- Section 3 Architecture Preview -->
+<div class="p-space-md rounded-lg bg-surface-container-low/60 flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md font-semibold text-primary">Section 3: Zero-Copy Ring Pipeline Architecture</span>
+<span class="font-mono-data text-[11px] text-on-surface-variant">pp. 5–8</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                  The substrate organizes memory using circular lockless ring buffers allocated in hugepage memory (2MB chunks). When a leader dispatches an <code class="font-mono-data text-xs bg-surface-container px-1 py-0.5 rounded text-primary">AppendEntries</code> RPC, the network interface card parses the packet header at the NIC driver layer through an <code class="font-mono-data text-xs bg-surface-container px-1 py-0.5 rounded text-primary">XDP_REDIRECT</code> action. The payload is copied via direct DMA into persistent memory regions, bypassing TCP stack buffering.
+                </p>
+</div>
+<!-- Section 4 Formal Verification & Invariants (Contested Core) -->
+<div class="p-space-md rounded-lg bg-surface-container-high/60 flex flex-col gap-space-sm ring-1 ring-secondary/20">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-label-md text-label-md font-semibold text-primary">Section 4: Formal Verification (TLA+ Specification)</span>
+</div>
+<span class="px-2 py-0.5 rounded bg-secondary-fixed text-on-secondary-fixed font-mono-data text-[10px] font-semibold">CONTESTED SECTION</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface leading-relaxed">
+                  The consensus safety invariant <code class="font-mono-data text-xs bg-surface-container px-1 rounded text-primary">Inv_LeaderCompleteness</code> was modeled in TLA+ under varying partition conditions. The state space captures asymmetric partitions where a deposed leader retains unexpired local leases while a candidate achieves majority acknowledgment in an overlapping sub-cluster.
+                </p>
+<!-- Equations 7-9 Preview -->
+<div class="p-space-md rounded bg-surface-container-lowest flex flex-col gap-space-xs font-mono-data text-xs">
+<span class="text-[11px] text-on-surface-variant uppercase tracking-wider font-semibold">Equations (7) through (9): Epoch Barrier Invariants</span>
+<div class="py-1 text-primary">
+<span class="text-secondary font-semibold">Eq. 7:</span> <code class="text-primary">∀ e ∈ Epochs, LeaseValid(L, e) ⇔ (Clock.now() &lt; L.expire) ∧ (ReadCounter(e) = QuorumSync(e))</code>
+</div>
+<div class="py-1 text-primary">
+<span class="text-secondary font-semibold">Eq. 8:</span> <code class="text-primary">BarrierReject(m) ≜ m.term &lt; CurrentTerm ∨ (m.epoch &lt; LocalEpochBarrier ∧ ¬InQuorum(m.sender))</code>
+</div>
+<div class="py-1 text-primary">
+<span class="text-secondary font-semibold">Eq. 9:</span> <code class="text-primary">Safety(S) ≜ ¬(∃ n₁, n₂ ∈ Nodes : SplitBrain(n₁, n₂, S.term) ∧ CommitIndex(n₁) ≠ CommitIndex(n₂))</code>
+</div>
+<span class="text-[11px] text-on-surface-variant italic mt-1">
+                    Verified through TLC model checker with configuration: Nodes = 5, Failures ≤ 2, EpochDrift = 15ms.
+                  </span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ============================================================== -->
+<!-- PILLAR 2: TA Evaluation & Grading Breakdown -->
+<!-- ============================================================== -->
+<section class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden" id="pillar-ta-grade">
+<div class="p-space-lg bg-surface-container-low/40 flex flex-col sm:flex-row sm:items-center justify-between gap-space-md">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="px-space-xs py-0.5 rounded bg-surface-container-highest text-primary font-mono-data text-[10px] uppercase font-semibold">Pillar 2</span>
+<span class="font-mono-data text-mono-data text-on-surface-variant uppercase tracking-wider">Official Assessment of Record</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-primary font-semibold">
+                TA Evaluation &amp; Grading Breakdown
+              </h2>
+</div>
+<div class="flex items-center gap-space-sm">
+<div class="text-right">
+<span class="font-mono-data text-label-sm text-on-surface-variant uppercase">Original Grade</span>
+<div class="font-headline-md text-headline-md font-bold text-primary leading-none">94 <span class="text-on-surface-variant text-body-lg font-normal">/ 100</span></div>
+</div>
+<span class="px-space-md py-1.5 rounded-lg bg-primary-container text-on-primary font-headline-sm font-semibold">A</span>
+</div>
+</div>
+<div class="p-space-lg flex flex-col gap-space-lg">
+<!-- Rubric Breakdown Table -->
+<div class="flex flex-col">
+<span class="font-mono-data text-label-sm uppercase tracking-wider text-on-surface-variant mb-space-xs">Rubric Category Analysis</span>
+<div class="flex flex-col gap-space-xs">
+<!-- Rubric Item 1 -->
+<div class="p-space-md rounded-lg bg-surface-container-low flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+<div class="flex flex-col max-w-lg">
+<span class="font-label-md text-label-md text-primary font-semibold">Novelty &amp; System Architecture</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">eBPF user-space zero-copy design, kernel bypass pipelines, and hardware offload feasibility.</span>
+</div>
+<div class="flex items-center gap-space-md shrink-0">
+<span class="font-mono-data text-label-md text-primary font-semibold">30 / 30 pts</span>
+<span class="px-2 py-0.5 rounded bg-tertiary-fixed text-on-tertiary-fixed font-mono-data text-[11px] font-semibold">Full Credit</span>
+</div>
+</div>
+<!-- Rubric Item 2 (Deduction point) -->
+<div class="p-space-md rounded-lg bg-error-container/30 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+<div class="flex flex-col max-w-lg">
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md text-primary font-semibold">Protocol Soundness &amp; Invariant Proofs</span>
+<span class="px-1.5 py-0.5 rounded bg-error text-on-error font-mono-data text-[10px] font-bold tracking-wider">-4 PTS</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Linearizability verification under asynchronous network drops, TLA+ invariant safety proofs.</span>
+</div>
+<div class="flex items-center gap-space-md shrink-0">
+<span class="font-mono-data text-label-md text-error font-semibold">36 / 40 pts</span>
+<span class="px-2 py-0.5 rounded bg-error-container text-on-error-container font-mono-data text-[11px] font-semibold">Contested</span>
+</div>
+</div>
+<!-- Rubric Item 3 -->
+<div class="p-space-md rounded-lg bg-surface-container-low flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+<div class="flex flex-col max-w-lg">
+<span class="font-label-md text-label-md text-primary font-semibold">Experimental Evaluation &amp; Benchmarks</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">100GbE RDMA testbed throughput, tail-latency metrics (p99.9), memory footprint scaling.</span>
+</div>
+<div class="flex items-center gap-space-md shrink-0">
+<span class="font-mono-data text-label-md text-primary font-semibold">28 / 30 pts</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-highest text-primary font-mono-data text-[11px] font-semibold">Minor Cap</span>
+</div>
+</div>
+</div>
+</div>
+<!-- TA Feedback Callout -->
+<div class="p-space-md rounded-xl bg-surface-container-low/70 flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">rate_review</span>
+<span class="font-label-md text-label-md font-semibold text-primary">Official TA Feedback Commentary</span>
+</div>
+<span class="font-mono-data text-[11px] text-on-surface-variant">Evaluator: Sophia Lindqvist</span>
+</div>
+<blockquote class="font-body-editorial-lg text-body-editorial-lg text-on-surface pl-space-sm border-l-2 border-primary/20 italic my-space-xxs">
+                "Impressive eBPF implementation. Deducted 4 points on Protocol Soundness: Section 4 did not sufficiently prove consensus preservation during simultaneous leader lease expiration and asymmetric network partitions, which could potentially permit split-brain state."
+              </blockquote>
+<span class="font-mono-data text-[11px] text-on-surface-variant">Dated: Oct 24, 2025 at 16:42 EST • Gradebook Entry #GB-9921</span>
+</div>
+</div>
+</section>
+<!-- ============================================================== -->
+<!-- PILLAR 3: Student Objection & Formal Rebuttal -->
+<!-- ============================================================== -->
+<section class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden" id="pillar-student-objection">
+<div class="p-space-lg bg-surface-container-low/40 flex flex-col sm:flex-row sm:items-center justify-between gap-space-md">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="px-space-xs py-0.5 rounded bg-secondary-fixed text-on-secondary-fixed font-mono-data text-[10px] uppercase font-semibold">Pillar 3</span>
+<span class="font-mono-data text-mono-data text-on-surface-variant uppercase tracking-wider">Formal Petition for Rectification</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-primary font-semibold">
+                Student Objection &amp; Mathematical Counter-Proof
+              </h2>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="px-space-sm py-1 rounded bg-secondary-fixed text-on-secondary-fixed font-mono-data text-label-sm font-semibold">
+                Contested Delta: Contesting -4.0 pts
+              </span>
+<span class="px-space-sm py-1 rounded bg-primary-fixed text-on-primary-fixed font-mono-data text-label-sm font-semibold">
+                Claim: 98 / 100
+              </span>
+</div>
+</div>
+<div class="p-space-lg flex flex-col gap-space-lg">
+<!-- Author Petition Header -->
+<div class="flex items-center gap-space-md p-space-sm px-space-md bg-surface-container-low rounded-lg">
+<div class="w-8 h-8 rounded-full bg-secondary text-on-secondary flex items-center justify-center font-mono-data text-label-sm font-semibold">
+                LM
+              </div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-primary font-semibold">Lucas Meyer (on behalf of all authors)</span>
+<span class="font-mono-data text-[11px] text-on-surface-variant">Submitted via Academic Portal • Oct 26, 2025 at 09:14 EST</span>
+</div>
+</div>
+<!-- Student Objection Argument -->
+<div class="flex flex-col gap-space-xs">
+<span class="font-mono-data text-label-sm uppercase tracking-wider text-on-surface-variant">Reason for Objection</span>
+<div class="p-space-md rounded-xl bg-surface-container-lowest shadow-sm flex flex-col gap-space-sm">
+<p class="font-body-editorial-lg text-body-editorial-lg text-on-surface leading-relaxed">
+                  "We received a 4-point deduction under Protocol Soundness citing an unaddressed edge case when leader lease expiration coincides with network partitions. As proven in Section 4.2 (Equations 7–9), the epoch barrier guarantees quorum rejection without data loss. Furthermore, our TLA+ formal specification in Appendix D was model-checked across 2.4 million states without violation. We request restoration of the 4 points."
+                </p>
+</div>
+</div>
+<!-- Evidence Matrix & Citations Verification Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<!-- Item 1: TLA+ Model Checking Citation -->
+<div class="p-space-md rounded-lg bg-surface-container-low flex flex-col gap-space-xs">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[20px]">science</span>
+<span class="font-label-md text-label-md font-semibold text-primary">TLA+ Model Check Verification</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                  Model checked under TLC engine on AWS c6i.32xlarge instance. Appendix D contains exact configuration parameters.
+                </p>
+<div class="p-space-xs px-space-sm rounded bg-surface-container font-mono-data text-[11px] text-primary mt-1">
+                  States Explored: <span class="font-semibold">2,419,820</span> | Distinct: <span class="font-semibold">894,103</span><br/>
+                  Violations: <span class="text-on-tertiary-container font-bold">0 detected</span> (No deadlock / split-brain)
+                </div>
+</div>
+<!-- Item 2: Equation 7-9 References Citation -->
+<div class="p-space-md rounded-lg bg-surface-container-low flex flex-col gap-space-xs">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[20px]">functions</span>
+<span class="font-label-md text-label-md font-semibold text-primary">Equation 7–9 Cross Reference</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                  Equations 7-9 formally establish that stale lease holders cannot execute writes due to monotonic epoch increments.
+                </p>
+<div class="p-space-xs px-space-sm rounded bg-surface-container font-mono-data text-[11px] text-primary mt-1">
+                  Location: <span class="font-semibold">Manuscript Section 4.2 (Page 7, Col 2)</span><br/>
+                  Invariant Guard: <span class="text-primary font-semibold">EpochBarrier(e) &gt; L.leaseEpoch</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- RIGHT COLUMN: PILLAR 4 - Faculty Grade Override & Adjudication Controls (4 Columns) -->
+<div class="lg:col-span-4 flex flex-col gap-space-lg sticky top-32" id="pillar-faculty-adjudication">
+<section class="bg-surface-container-lowest rounded-xl shadow-md overflow-hidden">
+<!-- Pillar 4 Header Block -->
+<div class="p-space-md bg-primary-container text-on-primary">
+<div class="flex items-center justify-between mb-1">
+<span class="px-space-xs py-0.5 rounded bg-surface-container/20 text-on-primary font-mono-data text-[10px] uppercase font-semibold">Pillar 4</span>
+<span class="font-mono-data text-[11px] text-on-primary-container font-medium tracking-wide">CHAIR AUTHORITY</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-on-primary font-semibold">
+              Faculty Grade Override &amp; Adjudication
+            </h2>
+<p class="font-body-sm text-body-sm text-on-primary-container mt-1">
+              Binding academic resolution. Changes will be committed to the official registrar gradebook for Fall 2025.
+            </p>
+</div>
+<!-- Arbitration Panel Form -->
+<form class="p-space-md flex flex-col gap-space-md" id="override-form" onsubmit="event.preventDefault();">
+<!-- Current Grade Indicator -->
+<div class="p-space-sm px-space-md rounded bg-surface-container-low flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-mono-data text-[11px] text-on-surface-variant uppercase">Current Recorded TA Grade</span>
+<span class="font-mono-data text-mono-data text-primary font-bold">94 / 100 pts (Grade: A)</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">lock_clock</span>
+</div>
+<!-- Action Selector (Arbitration Options) -->
+<div class="flex flex-col gap-space-xs">
+<label class="font-mono-data text-label-sm uppercase tracking-wider text-on-surface-variant">
+                Adjudication Action Selector
+              </label>
+<div class="flex flex-col gap-space-xs">
+<!-- Option 1: Full Override (Default Selected) -->
+<label class="p-space-sm rounded-lg bg-surface-container-high/60 cursor-pointer flex items-start gap-space-sm hover:bg-surface-container-high transition-all">
+<input checked="" class="mt-1 accent-secondary text-secondary" id="action-full" name="arbitration_action" onchange="updateScore(98, 'A+')" type="radio" value="full"/>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md text-primary font-semibold">Grant Full Override (+4 pts → 98/100)</span>
+</div>
+<span class="font-body-sm text-[12px] text-on-surface-variant">Concur with student mathematical defense. Restore deducted protocol soundness points.</span>
+</div>
+</label>
+<!-- Option 2: Partial Adjustment -->
+<label class="p-space-sm rounded-lg bg-surface-container-low cursor-pointer flex items-start gap-space-sm hover:bg-surface-container-high transition-all">
+<input class="mt-1 accent-secondary text-secondary" id="action-partial" name="arbitration_action" onchange="updateScore(96, 'A')" type="radio" value="partial"/>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-primary font-semibold">Grant Partial Adjustment (+2 pts)</span>
+<span class="font-body-sm text-[12px] text-on-surface-variant">Recognize model checking evidence but maintain deduction for manuscript clarity.</span>
+</div>
+</label>
+<!-- Option 3: Uphold TA Evaluation -->
+<label class="p-space-sm rounded-lg bg-surface-container-low cursor-pointer flex items-start gap-space-sm hover:bg-surface-container-high transition-all">
+<input class="mt-1 accent-secondary text-secondary" id="action-uphold" name="arbitration_action" onchange="updateScore(94, 'A')" type="radio" value="uphold"/>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-primary font-semibold">Uphold TA Evaluation</span>
+<span class="font-body-sm text-[12px] text-on-surface-variant">Deny objection. Maintain TA rubric deduction of 4 points.</span>
+</div>
+</label>
+</div>
+</div>
+<!-- Score Override & Letter Grade Control -->
+<div class="p-space-md rounded-xl bg-surface-container flex flex-col gap-space-sm">
+<span class="font-mono-data text-label-sm uppercase tracking-wider text-primary font-semibold">Override Score Assignment</span>
+<div class="flex items-center gap-space-md">
+<div class="flex-1">
+<label class="font-body-sm text-[11px] text-on-surface-variant block mb-1" for="override-score">Target Score (pts)</label>
+<div class="flex items-center gap-2">
+<input class="w-full px-space-sm py-2 rounded bg-surface-container-lowest text-primary font-mono-data font-bold text-headline-sm shadow-inner text-center focus:outline-none focus:ring-1 focus:ring-secondary" id="override-score" max="100" min="0" oninput="handleManualScore(this.value)" type="number" value="98"/>
+<span class="font-mono-data text-mono-data text-on-surface-variant font-semibold">/ 100</span>
+</div>
+</div>
+<div class="shrink-0 flex flex-col items-center justify-center pl-space-sm">
+<span class="font-body-sm text-[11px] text-on-surface-variant mb-1">Letter Grade</span>
+<span class="px-space-md py-1.5 rounded bg-primary-container text-on-primary font-headline-sm font-bold text-headline-sm" id="letter-grade-display">
+                    A+
+                  </span>
+</div>
+</div>
+<div class="flex items-center gap-1.5 font-mono-data text-[11px] text-on-tertiary-container mt-1">
+<span class="material-symbols-outlined text-[16px]">trending_up</span>
+<span id="score-delta-label">Delta: +4.00 points from original assessment</span>
+</div>
+</div>
+<!-- Faculty Adjudication Justification Field -->
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<label class="font-mono-data text-label-sm uppercase tracking-wider text-on-surface-variant" for="faculty-justification">
+                  Faculty Adjudication Justification
+                </label>
+<span class="font-mono-data text-[10px] text-on-surface-variant">Archived in Faculty Records</span>
+</div>
+<textarea class="w-full p-space-sm rounded-lg bg-surface-container-low text-primary font-body-md text-body-md focus:outline-none focus:ring-1 focus:ring-secondary resize-none" id="faculty-justification" rows="5">Inspected Equations 7-9 and model-checking log in Appendix D. The epoch barrier indeed prevents stale lease writes during asymmetric partitions. The TLA+ spec confirms safety. Overriding grade to 98/100.</textarea>
+</div>
+<!-- Faculty Digital Signature Verification -->
+<div class="p-space-sm rounded bg-surface-container-low/70 flex items-center justify-between text-on-surface-variant font-mono-data text-[11px]">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-secondary">fingerprint</span>
+<span>Signatory: Vance, E. (Prof.)</span>
+</div>
+<span>CertID: #FAC-8803-VA</span>
+</div>
+<!-- Action Buttons Group -->
+<div class="flex flex-col gap-space-xs pt-space-xs">
+<button class="w-full py-space-sm px-space-md bg-secondary text-on-secondary rounded font-label-md text-label-md font-semibold hover:bg-secondary-container transition-colors shadow-sm flex items-center justify-center gap-2" onclick="confirmOverrideModal()" type="button">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+                Confirm &amp; Publish Faculty Override
+              </button>
+<button class="w-full py-space-sm px-space-md bg-surface-container text-on-surface rounded font-label-md text-label-md font-semibold hover:bg-surface-container-high transition-colors flex items-center justify-center gap-2" onclick="setUphold()" type="button">
+<span class="material-symbols-outlined text-[18px]">thumb_down</span>
+                Uphold TA Grade
+              </button>
+<a class="w-full py-2 px-space-md text-on-surface-variant hover:text-primary rounded font-label-sm text-label-sm font-semibold transition-colors flex items-center justify-center gap-1 mt-1" href="#">
+<span class="material-symbols-outlined text-[16px]">arrow_back</span>
+                Back to Faculty Objections
+              </a>
+</div>
+</form>
+</section>
+<!-- Academic Integrity & Policy Compliance Reference -->
+<div class="p-space-md rounded-xl bg-surface-container-low/60 flex flex-col gap-space-xs">
+<div class="flex items-center gap-1.5 text-primary">
+<span class="material-symbols-outlined text-[18px]">policy</span>
+<span class="font-label-md text-label-md font-semibold">Institutional Governance Notice</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Pursuant to GT-CS Academic Rule 7.4, faculty chair adjudication overrides TA rubrics with immediate effect. Both the lead author and teaching assistant will receive timestamped notifications.
+          </p>
+</div>
+</div>
+</div>
+</div>
+<!-- Interactive Confirmation Modal Dialog (Level 3 Elevation Overlay) -->
+<div class="fixed inset-0 z-50 bg-primary/40 backdrop-blur-sm hidden flex items-center justify-center p-4" id="confirmation-dialog">
+<div class="w-full max-w-md bg-surface-container-lowest rounded-xl shadow-xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+<div class="p-space-lg flex flex-col gap-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-full bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[24px]">gavel</span>
+</div>
+<div class="flex flex-col">
+<span class="font-mono-data text-[11px] text-on-surface-variant uppercase font-semibold">Official Record Authorization</span>
+<h3 class="font-headline-sm text-headline-sm text-primary font-semibold">Publish Faculty Override?</h3>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface leading-relaxed">
+          You are about to override TA Sophia Lindqvist's evaluation for <span class="font-semibold text-primary">TP-8803-04</span> from <strong class="font-mono-data">94/100 (A)</strong> to <strong class="font-mono-data text-secondary" id="modal-target-score">98/100 (A+)</strong>.
+        </p>
+<div class="p-space-sm rounded bg-surface-container-low font-mono-data text-xs flex flex-col gap-1 text-on-surface-variant">
+<div><strong class="text-primary">Author:</strong> Lucas Meyer (Lead)</div>
+<div><strong class="text-primary">Reason:</strong> Soundness proof validated in Eq. 7-9 &amp; TLA+ log</div>
+</div>
+</div>
+<div class="p-space-md bg-surface-container-low flex items-center justify-end gap-space-sm">
+<button class="px-space-md py-space-sm rounded bg-surface-container text-on-surface font-label-md text-label-md hover:bg-surface-container-high transition-colors" onclick="closeOverrideModal()" type="button">
+          Cancel &amp; Edit
+        </button>
+<button class="px-space-md py-space-sm rounded bg-secondary text-on-secondary font-label-md text-label-md font-semibold hover:bg-secondary-container transition-colors flex items-center gap-2" onclick="executeOverrideSuccess()" type="button">
+<span class="material-symbols-outlined text-[16px]">done_all</span>
+          Authorize &amp; Commit Grade
+        </button>
+</div>
+</div>
+</div>
+<!-- Notification Banner (Dynamic feedback) -->
+<div class="fixed bottom-6 right-6 z-50 transform translate-y-32 transition-transform duration-300 max-w-md bg-primary-container text-on-primary p-space-md rounded-xl shadow-xl flex items-center gap-space-sm" id="toast-banner">
+<div class="w-8 h-8 rounded-full bg-tertiary-fixed text-on-tertiary-fixed flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-semibold text-on-primary">Faculty Override Published</span>
+<span class="font-body-sm text-body-sm text-on-primary-container" id="toast-message">Record TP-8803-04 updated to 98/100 (A+). Student notified.</span>
+</div>
+</div>
+<script>
+    function updateScore(score, letter) {
+      const scoreInput = document.getElementById('override-score');
+      const letterDisplay = document.getElementById('letter-grade-display');
+      const deltaLabel = document.getElementById('score-delta-label');
+      const justification = document.getElementById('faculty-justification');
+
+      scoreInput.value = score;
+      letterDisplay.innerText = letter;
+
+      const delta = score - 94;
+      if (delta > 0) {
+        deltaLabel.innerText = 'Delta: +' + delta.toFixed(2) + ' points from original assessment';
+        deltaLabel.className = 'font-mono-data text-[11px] text-on-tertiary-container mt-1';
+      } else if (delta === 0) {
+        deltaLabel.innerText = 'Delta: 0.00 (Evaluation Maintained)';
+        deltaLabel.className = 'font-mono-data text-[11px] text-on-surface-variant mt-1';
+      } else {
+        deltaLabel.innerText = 'Delta: ' + delta.toFixed(2) + ' points';
+        deltaLabel.className = 'font-mono-data text-[11px] text-error mt-1';
+      }
+
+      if (score === 98) {
+        justification.value = "Inspected Equations 7-9 and model-checking log in Appendix D. The epoch barrier indeed prevents stale lease writes during asymmetric partitions. The TLA+ spec confirms safety. Overriding grade to 98/100.";
+      } else if (score === 96) {
+        justification.value = "TLA+ model checking confirms protocol soundness under network partitions. However, manuscript explanation in Section 4.1 was ambiguous. Granting partial +2.0 pts restoration.";
+      } else if (score === 94) {
+        justification.value = "Concur with TA Sophia Lindqvist. The exposition of the lease renewal protocol under asymmetric partitioning requires additional rigor. Objection denied.";
+      }
+    }
+
+    function handleManualScore(val) {
+      const num = parseInt(val) || 0;
+      const letterDisplay = document.getElementById('letter-grade-display');
+      const deltaLabel = document.getElementById('score-delta-label');
+      
+      let letter = 'B';
+      if (num >= 97) letter = 'A+';
+      else if (num >= 93) letter = 'A';
+      else if (num >= 90) letter = 'A-';
+      else if (num >= 85) letter = 'B+';
+
+      letterDisplay.innerText = letter;
+      const delta = num - 94;
+      deltaLabel.innerText = (delta >= 0 ? '+' : '') + delta.toFixed(2) + ' points from original assessment';
+    }
+
+    function setUphold() {
+      document.getElementById('action-uphold').checked = true;
+      updateScore(94, 'A');
+    }
+
+    function confirmOverrideModal() {
+      const currentScore = document.getElementById('override-score').value;
+      const currentLetter = document.getElementById('letter-grade-display').innerText;
+      document.getElementById('modal-target-score').innerText = currentScore + '/100 (' + currentLetter + ')';
+      document.getElementById('confirmation-dialog').classList.remove('hidden');
+    }
+
+    function closeOverrideModal() {
+      document.getElementById('confirmation-dialog').classList.add('hidden');
+    }
+
+    function executeOverrideSuccess() {
+      closeOverrideModal();
+      const currentScore = document.getElementById('override-score').value;
+      const currentLetter = document.getElementById('letter-grade-display').innerText;
+      const toast = document.getElementById('toast-banner');
+      const msg = document.getElementById('toast-message');
+
+      msg.innerText = 'Record TP-8803-04 successfully committed at ' + currentScore + '/100 (' + currentLetter + '). Registrar notified.';
+      toast.classList.remove('translate-y-32');
+      
+      setTimeout(() => {
+        toast.classList.add('translate-y-32');
+      }, 5000);
+    }
+  </script>
+</div></main><footer class="w-full bg-surface-container-lowest mt-space-2xl shadow-[0_-1px_6px_rgba(0,0,0,0.02)]"><div class="max-w-7xl mx-auto px-margin py-space-xl flex flex-col md:flex-row items-center justify-between gap-space-lg"><div class="flex flex-col text-center md:text-left"><span class="font-headline-sm text-headline-sm text-primary font-semibold">ScholarPulse</span><span class="font-body-sm text-body-sm text-on-surface-variant mt-space-xxs">Division of Computer Science &amp; Artificial Intelligence Systems</span></div><div class="flex flex-wrap items-center justify-center gap-space-lg font-body-sm text-body-sm text-on-surface-variant"><a class="hover:text-primary transition-colors" href="#">Academic Integrity Policy</a><a class="hover:text-primary transition-colors" href="#">IRB Ethics Protocol</a><a class="hover:text-primary transition-colors" href="#">Lab Repositories</a><span class="font-mono-data text-mono-data px-space-xs py-space-xxs bg-surface-container rounded text-on-surface-variant">v2.4.0-academics</span></div></div></footer></body></html>

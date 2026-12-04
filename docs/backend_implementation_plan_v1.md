@@ -186,7 +186,7 @@ Design authentication so that the temporary login mechanism can later be replace
 
 Once this module is completed, you will have actual professor, TA and student accounts that can be used to develop and test every subsequent module.
 
-**Decided surface (minimal):** 5 routes (`GET /users`, `POST /users/tas`, `POST /users/{id}/active`, `GET /profile`, `POST /profile`) and 2 scripts (`scripts/bootstrap_professor.py`, `scripts/provision_users.py`). Only the professor manages the team (add TA, deactivate/reactivate TA or student); every user edits only their own GitHub username. No role-change endpoint, no password change/reset yet.
+**Decided surface (minimal):** 5 routes (`GET /users`, `POST /users/tas`, `POST /users/{id}/active`, `GET /profile`, `POST /profile`) and 2 scripts (`scripts/bootstrap_professor.py`, `scripts/provision_users.py`). Only the professor manages the team (add TA, deactivate/reactivate TA). The team list shows the professor and TAs only; deactivating students or the professor is not offered (owner decision during FE-1). A deactivated account of any role is still locked out at once (B4); every user edits only their own GitHub username. No role-change endpoint, no password change/reset yet.
 
 For V1, I suggest provisioning student accounts through a development or administrative script rather than implementing a separate public registration system that might become unnecessary after CAS integration.
 
@@ -204,7 +204,7 @@ For V1, I suggest provisioning student accounts through a development or adminis
 
 **Database table:** `course_modules`
 
-**Backend rules:** B6, B7, B8.
+**Backend rules:** B6, B8. **B7 is superseded** after manual testing: the lock flag is no longer read or written (column kept); order is saved in one go by `save_order` (`POST /modules/order`) from an Edit/Save page, and the per-item move routes were removed.
 
 **Decided surface (minimal):** 5 routes (`GET /modules`, `POST /modules`, `POST /modules/{id}` for name/description/lock, `POST /modules/{id}/move` with up/down, `DELETE /modules/{id}`). Any logged-in user can view; only TA/professor write (B6). **B7 in this phase:** `ordering_locked` is enforced by the backend (the database has no lock support): a locked module cannot be moved, cannot be swapped past by a neighbour, and cannot be deleted. Phase 4 applies the same flag to papers (add, move, reorder, delete on source and destination module). B8: new module at max+1, swap on move, renumber on delete, serialised per semester with an advisory lock.
 

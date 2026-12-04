@@ -1,21 +1,44 @@
+{% from "components/_macros.html" import field %}
 {% set t = d.term_paper %}
 {% set mine = t.owner_user_id == current_user.user_id %}
-<h1 class="h4">{{ t.title }}</h1>
-<p class="small text-muted">Owner: {{ d.owner }} · {{ t.created_at | local_time }} · From proposal <a href="/proposals/{{ t.proposal_id }}">{{ d.proposal_title }}</a></p>
-<p><a href="{{ t.github_repo_url }}" rel="noopener noreferrer">{{ t.github_repo_url }}</a></p>
-{% if t.description %}<div>{{ t.description | markdown | safe }}</div>{% endif %}
-{% if mine %}
-  {% if d.edit_block %}<div class="alert alert-secondary mt-3">{{ d.edit_block }}</div>
-  {% else %}
-  <form class="mt-3" hx-post="/term-papers/{{ t.term_paper_id }}" hx-target="#term-paper-detail" hx-swap="innerHTML">
-    <input class="form-control mb-1" name="title" value="{{ t.title }}" required>
-    <input class="form-control mb-1" name="github_repo_url" value="{{ t.github_repo_url }}" required>
-    <textarea class="form-control mb-1" name="description" rows="4" placeholder="Description (Markdown)">{{ t.description or '' }}</textarea>
-    <button class="btn btn-sm btn-primary" type="submit">Save</button>
-  </form>
+{% set can_edit = mine and not d.edit_block %}
+<div class="card"><div class="card-body">
+  <div class="collapse show edit-toggle">
+    <div class="d-flex justify-content-between align-items-start gap-3">
+      <h1 class="h3 mb-1">{{ t.title }}</h1>
+      {% if can_edit or mine or current_user.role == "professor" %}
+      <div class="d-flex gap-2 flex-shrink-0">
+        {% if can_edit %}<button class="btn btn-link icon-btn" type="button" aria-label="Edit term paper" title="Edit"
+                data-bs-toggle="collapse" data-bs-target=".edit-toggle"><i class="bi bi-pencil"></i></button>{% endif %}
+        <button class="btn btn-link icon-btn danger" type="button" aria-label="Delete term paper" title="Delete" hx-delete="/term-papers/{{ t.term_paper_id }}"
+                hx-confirm="Delete this term paper? The proposal becomes available again."><i class="bi bi-trash"></i></button>
+      </div>
+      {% endif %}
+    </div>
+    <p class="small text-muted">by {{ d.owner }} · {{ t.created_at | local_time }}</p>
+    {% if mine and d.edit_block %}<div class="alert alert-secondary small">{{ d.edit_block }}</div>{% endif %}
+    <div class="border rounded p-3 mb-3">
+      <div class="small text-muted">Based on proposal</div>
+      <a href="/proposals/{{ t.proposal_id }}">{{ d.proposal_title }}</a>
+    </div>
+    {% if t.description %}<div class="prose">{{ t.description | markdown | safe }}</div>{% endif %}
+    <h2 class="h6 mt-4">Repository</h2>
+    <div class="d-flex flex-wrap align-items-center gap-2">
+      <a class="btn btn-sm btn-dark" href="{{ t.github_repo_url }}" rel="noopener noreferrer"><i class="bi bi-github me-1"></i>Open repository</a>
+      <span class="small text-muted text-break">{{ t.github_repo_url }}</span>
+    </div>
+  </div>
+  {% if can_edit %}
+  <div class="collapse edit-toggle">
+    <form hx-post="/term-papers/{{ t.term_paper_id }}" hx-target="#term-paper-detail" hx-swap="innerHTML">
+      {{ field("Title", "title", value=t.title, maxlength=limits.PROPOSAL_TITLE, required=True) }}
+      {{ field("Repository link", "github_repo_url", value=t.github_repo_url, type="url", required=True) }}
+      {{ field("Description (Markdown)", "description", value=t.description or "", maxlength=limits.TERM_PAPER_DESCRIPTION, rows=5) }}
+      <div class="d-flex gap-2">
+        <button class="btn btn-primary" type="submit">Save</button>
+        <button class="btn btn-outline-secondary" type="button" data-bs-toggle="collapse" data-bs-target=".edit-toggle">Cancel</button>
+      </div>
+    </form>
+  </div>
   {% endif %}
-{% endif %}
-{% if mine or current_user.role == "professor" %}
-<button class="btn btn-sm btn-outline-danger mt-2" hx-delete="/term-papers/{{ t.term_paper_id }}"
-        hx-confirm="Delete this term paper? The proposal becomes available again.">Delete</button>
-{% endif %}
+</div></div>

@@ -5,7 +5,7 @@ from sqlalchemy.orm import Session
 from app.models import (Feedback, FeedbackReview, GradedItemIssue, Proposal, ProposalReview, TermPaper, User)
 
 
-def _like(text: str) -> str:
+def like_pattern(text: str) -> str:
     """Contains-pattern with the user's %, _ and \\ taken literally."""
     escaped = text.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
     return f"%{escaped}%"
@@ -14,7 +14,7 @@ def _like(text: str) -> str:
 def list_in_semester(db: Session, semester: str, q: str = "", status: str = "", creator_id: int | None = None) -> list[Proposal]:
     stmt = select(Proposal).join(User, User.user_id == Proposal.created_by_user_id).where(User.semester == semester)
     if q:
-        stmt = stmt.where(or_(Proposal.title.ilike(_like(q), escape="\\"), Proposal.description.ilike(_like(q), escape="\\")))
+        stmt = stmt.where(or_(Proposal.title.ilike(like_pattern(q), escape="\\"), Proposal.description.ilike(like_pattern(q), escape="\\")))
     if status:
         stmt = stmt.where(Proposal.proposal_status == status)
     if creator_id is not None:

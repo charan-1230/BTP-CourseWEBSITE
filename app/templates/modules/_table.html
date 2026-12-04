@@ -1,57 +1,76 @@
+{% from "components/_macros.html" import empty_state, field %}
 {% set staff = current_user.role in ("professor", "TA") %}
 <div id="modules-table">
   {% for m in modules %}
-  <div class="card mb-2"><div class="card-body">
-    <div class="d-flex justify-content-between">
-      <h2 class="h6 mb-1">{{ m.module_order }}. {{ m.module_name }}{% if m.ordering_locked %} <span class="badge text-bg-secondary">locked</span>{% endif %}</h2>
+  {% set rows = papers.get(m.module_id, []) %}
+  <section class="module-card" id="module-{{ m.module_id }}" data-module="{{ m.module_id }}">
+    <div class="module-head">
+      <span class="module-number">{{ m.module_order }}</span>
+      <h2>{{ m.module_name }}</h2>
+      <span class="chip paper-count">{{ rows | length }} paper{{ "" if rows | length == 1 else "s" }}</span>
       {% if staff %}
-      <div class="btn-group btn-group-sm">
-        {% for d, label in (("up", "↑"), ("down", "↓")) %}
-        <button class="btn btn-outline-secondary" hx-post="/modules/{{ m.module_id }}/move" hx-vals='{"direction": "{{ d }}"}'
-                hx-target="#modules-table" hx-swap="outerHTML">{{ label }}</button>
+      <span class="btn-group btn-group-sm mode-reorder">
+        {% for d, icon in (("up", "bi-arrow-up"), ("down", "bi-arrow-down")) %}
+        <button class="btn btn-outline-secondary" type="button" aria-label="Move module {{ d }}" data-move="{{ d }}"><i class="bi {{ icon }}"></i></button>
         {% endfor %}
-        <button class="btn btn-outline-danger" hx-delete="/modules/{{ m.module_id }}" hx-confirm="Delete this module?"
-                hx-target="#modules-table" hx-swap="outerHTML">Delete</button>
-      </div>
-      {% endif %}
-    </div>
-    {% if m.module_description %}<div>{{ m.module_description | markdown | safe }}</div>{% endif %}
-    {% for p in papers.get(m.module_id, []) %}
-    <div class="d-flex justify-content-between align-items-center border-top py-1 small">
-      <span>{{ p.position }}. <a href="/papers/{{ p.paper_id }}">{{ p.title }}</a></span>
-      {% if staff %}
-      <span class="d-flex gap-1">
-        {% for d, label in (("up", "↑"), ("down", "↓")) %}
-        <button class="btn btn-sm btn-outline-secondary" hx-post="/papers/{{ p.paper_id }}/move" hx-vals='{"direction": "{{ d }}"}'
-                hx-target="#modules-table" hx-swap="outerHTML">{{ label }}</button>
-        {% endfor %}
-        <select class="form-select form-select-sm w-auto" name="module_id" hx-post="/papers/{{ p.paper_id }}/move"
-                hx-target="#modules-table" hx-swap="outerHTML">
-          <option value="">Move to…</option>
-          {% for t in modules if t.module_id != m.module_id %}<option value="{{ t.module_id }}">{{ t.module_name }}</option>{% endfor %}
-        </select>
       </span>
+      <button class="btn btn-link icon-btn danger mode-delete" type="button" aria-label="Delete module" title="Delete module" hx-delete="/modules/{{ m.module_id }}" hx-target="#modules-table" hx-swap="outerHTML"
+              hx-confirm="Delete the module '{{ m.module_name }}'? Only an empty module can be deleted."><i class="bi bi-trash"></i></button>
       {% endif %}
     </div>
-    {% endfor %}
+    {% if m.module_description %}<div class="prose text-muted small">{{ m.module_description | markdown | safe }}</div>{% endif %}
+
     {% if staff %}
-    <form class="row g-2 mt-1" hx-post="/modules/{{ m.module_id }}/papers" hx-target="#modules-table" hx-swap="outerHTML">
-      <div class="col-md-4"><input class="form-control form-control-sm" name="title" placeholder="Paper title" required></div>
-      <div class="col-md-4"><input class="form-control form-control-sm" name="paper_url" placeholder="Paper URL (https://…)" required></div>
-      <div class="col-md-2"><input class="form-control form-control-sm" name="doi" placeholder="DOI (optional)"></div>
-      <div class="col-auto"><button class="btn btn-sm btn-outline-success" type="submit">Add paper</button></div>
-    </form>
+    <div class="mt-3 mode-details" id="edit-{{ m.module_id }}"><div class="card"><div class="card-body">
+      <form hx-post="/modules/{{ m.module_id }}" hx-target="#modules-table" hx-swap="outerHTML">
+        {{ field("Module name", "module_name", value=m.module_name, maxlength=limits.MODULE_NAME, required=True, uid=m.module_id) }}
+        {{ field("Description (Markdown)", "module_description", value=m.module_description or "", maxlength=limits.MODULE_DESCRIPTION, rows=3, uid=m.module_id) }}
+        <button class="btn btn-primary btn-sm" type="submit">Save module</button>
+      </form>
+    </div></div></div>
     {% endif %}
+
+    <div class="paper-list">
+      {% for p in rows %}
+      <div class="paper-row" id="paper-{{ p.paper_id }}" data-paper="{{ p.paper_id }}">
+        <span class="paper-index">{{ m.module_order }}.{{ p.position }}</span>
+        <div class="paper-title">
+          <a href="/papers/{{ p.paper_id }}">{{ p.title }}</a>
+          {% if p.publication_year %}<div class="text-muted small">{{ p.publication_year }}</div>{% endif %}
+        </div>
+        {% if staff %}
+        <span class="d-flex flex-wrap gap-1 paper-controls mode-reorder">
+          {% for d, icon in (("up", "bi-arrow-up"), ("down", "bi-arrow-down")) %}
+          <button class="btn btn-sm btn-outline-secondary" type="button" aria-label="Move paper {{ d }}" data-move="{{ d }}"><i class="bi {{ icon }}"></i></button>
+          {% endfor %}
+          <select class="form-select form-select-sm w-auto" aria-label="Move paper to another module" data-move-to>
+            <option value="">Move to…</option>
+            {% for t in modules if t.module_id != m.module_id %}<option value="{{ t.module_id }}">{{ t.module_name }}</option>{% endfor %}
+          </select>
+        </span>
+        <button class="btn btn-link icon-btn danger mode-delete" type="button" aria-label="Delete paper" title="Delete paper" hx-delete="/papers/{{ p.paper_id }}?from=modules" hx-target="#modules-table" hx-swap="outerHTML"
+                hx-confirm="Delete the paper '{{ p.title }}'? Its discussions and ungraded summaries are deleted too."><i class="bi bi-trash"></i></button>
+        {% endif %}
+        <a class="small text-nowrap view-only" href="/papers/{{ p.paper_id }}">Details &amp; discussion <i class="bi bi-arrow-right"></i></a>
+      </div>
+      {% endfor %}
+      <div class="paper-empty" {% if rows %}hidden{% endif %}>No papers in this module yet.</div>
+    </div>
+
     {% if staff %}
-    <form class="row g-2 mt-1" hx-post="/modules/{{ m.module_id }}" hx-target="#modules-table" hx-swap="outerHTML">
-      <div class="col-md-3"><input class="form-control form-control-sm" name="module_name" value="{{ m.module_name }}" required></div>
-      <div class="col-md-5"><input class="form-control form-control-sm" name="module_description" value="{{ m.module_description or '' }}"></div>
-      <div class="col-md-2 form-check ms-2"><input class="form-check-input" type="checkbox" name="ordering_locked" value="true" id="lk{{ m.module_id }}" {% if m.ordering_locked %}checked{% endif %}>
-        <label class="form-check-label" for="lk{{ m.module_id }}">Locked</label></div>
-      <div class="col-auto"><button class="btn btn-sm btn-outline-primary" type="submit">Save</button></div>
-    </form>
+    <div class="mt-2 mode-add">
+      <button class="btn btn-sm btn-outline-primary" type="button" data-bs-toggle="collapse" data-bs-target="#add-paper-{{ m.module_id }}">
+        <i class="bi bi-plus-lg me-1"></i>Add paper</button>
+      <div class="collapse mt-3" id="add-paper-{{ m.module_id }}"><div class="card"><div class="card-body">
+        <form hx-post="/modules/{{ m.module_id }}/papers" hx-target="#modules-table" hx-swap="outerHTML">
+          {{ field("Title", "title", maxlength=limits.PAPER_TITLE, required=True, uid=m.module_id) }}
+          {{ field("Paper URL", "paper_url", type="url", required=True, help="https://…", uid=m.module_id) }}
+          <button class="btn btn-primary btn-sm" type="submit">Add paper</button>
+        </form>
+      </div></div></div>
+    </div>
     {% endif %}
-  </div></div>
-  {% else %}<p class="text-muted">No modules yet.</p>
+  </section>
+  {% else %}{{ empty_state("No modules yet.", "bi-journal-text") }}
   {% endfor %}
 </div>

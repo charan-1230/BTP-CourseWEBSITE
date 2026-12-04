@@ -28,6 +28,8 @@ class Panel:
     term_paper: TermPaper
     is_owner: bool
     members: list[TermPaperCollaborator]  # active only
+    former: list[TermPaperCollaborator]  # left or removed; the owner only
+    my_exit: TermPaperCollaborator | None  # the viewer's own membership if they left or were removed
     requests: list[CollaborationRequest]  # owner: all; others: their own
     can_request: bool
     closed_reason: str | None
@@ -69,8 +71,10 @@ def get_panel(db: Session, actor: User, term_paper_id: int) -> Panel:
     closed = GRADED if term_papers_repo.is_graded(db, term_paper_id) else None
     is_member = any(m.user_id == actor.user_id for m in members)
     pending = any(r.requester_user_id == actor.user_id and r.request_status == "pending" for r in requests)
-    names = users_repo.names_by_id(db, {m.user_id for m in members} | {r.requester_user_id for r in requests})
-    return Panel(term_paper, is_owner, members, requests, not (is_owner or is_member or pending or closed), closed, names)
+    former = repo.list_former_members(db, term_paper_id) if is_owner else []
+    names = users_repo.names_by_id(db, {m.user_id for m in members + former} | {r.requester_user_id for r in requests})
+    my_exit = None if is_owner or is_member else repo.get_member(db, term_paper_id, actor.user_id)
+    return Panel(term_paper, is_owner, members, former, my_exit, requests, not (is_owner or is_member or pending or closed), closed, names)
 
 
 def request_collaboration(db: Session, actor: User, term_paper_id: int, message: str | None) -> CollaborationRequest:

@@ -69,8 +69,8 @@ def _delete_block(db: Session, term_paper: TermPaper) -> str | None:  # B20
     return None
 
 
-def list_term_papers(db: Session) -> list[Row]:
-    term_papers = repo.list_in_semester(db, _semester())
+def list_term_papers(db: Session, q: str = "") -> list[Row]:
+    term_papers = repo.list_in_semester(db, _semester(), q.strip())
     titles = {t.proposal_id: proposals_repo.get_in_semester(db, t.proposal_id, _semester()).title for t in term_papers}
     names = users_repo.names_by_id(db, {t.owner_user_id for t in term_papers})
     return [Row(t, titles[t.proposal_id], names[t.owner_user_id]) for t in term_papers]

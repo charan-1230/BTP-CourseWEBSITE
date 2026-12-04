@@ -20,6 +20,16 @@ def list_active_members(db: Session, term_paper_id: int) -> list[TermPaperCollab
     return list(db.scalars(stmt))
 
 
+def list_former_members(db: Session, term_paper_id: int) -> list[TermPaperCollaborator]:
+    """Members who left (withdrawn) or were removed; the row is kept (B22)."""
+    stmt = (
+        select(TermPaperCollaborator)
+        .where(TermPaperCollaborator.term_paper_id == term_paper_id, TermPaperCollaborator.collaborator_status != "active")
+        .order_by(TermPaperCollaborator.term_paper_collaborator_id.desc())
+    )
+    return list(db.scalars(stmt))
+
+
 def get_request(db: Session, request_id: int, refresh: bool = False) -> CollaborationRequest | None:
     """`refresh=True` re-reads the row (use after locking the term paper, since it may have changed meanwhile)."""
     return db.get(CollaborationRequest, request_id, populate_existing=refresh)

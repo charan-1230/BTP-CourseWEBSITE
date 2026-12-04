@@ -50,6 +50,7 @@ ROUTES = [
     ("POST", "/papers/{paper}/move", "ta", {"direction": "up"}),
     ("DELETE", "/papers/{paper}", "ta", None),
     ("POST", "/papers/{paper}/discussions", "student", {"title": "t", "body": "b"}),
+    ("GET", "/papers/{paper}/submission", "student", None),
     ("POST", "/papers/{paper}/submission", "student", {"content": "x"}),
     ("POST", "/papers/{paper}/submission-settings", "ta", {"submission_enabled": "true"}),
     ("GET", "/papers/{paper}/submissions", "ta", None),

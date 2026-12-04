@@ -1,21 +1,30 @@
+{% from "components/_macros.html" import role_badge, status_badge, avatar %}
 <div id="users-table">
   {% if new_password %}
-  <div class="alert alert-success">TA {{ new_email }} created. Temporary password (shown once): <code>{{ new_password }}</code></div>
+  <div class="alert alert-success">
+    TA {{ new_email }} created. Temporary password (shown once): <code>{{ new_password }}</code>
+    <button type="button" class="btn btn-sm btn-outline-success ms-2" data-copy="{{ new_password }}"><i class="bi bi-clipboard me-1"></i>Copy</button>
+    <div class="small mt-1">Share it securely. It will not be shown again.</div>
+  </div>
   {% endif %}
-  <table class="table table-sm align-middle">
-    <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th></th></tr></thead>
-    <tbody>
-    {% for u in users %}
-      <tr>
-        <td>{{ u.full_name }}</td><td>{{ u.email }}</td><td>{{ u.role }}</td>
-        <td>{{ "Active" if u.is_active else "Deactivated" }}</td>
-        <td>{% if u.user_id != current_user.user_id %}
-          <button class="btn btn-sm btn-outline-secondary" hx-post="/users/{{ u.user_id }}/active"
-                  hx-vals='{"active": "{{ "false" if u.is_active else "true" }}"}'
-                  hx-target="#users-table" hx-swap="outerHTML">{{ "Deactivate" if u.is_active else "Reactivate" }}</button>
-        {% endif %}</td>
-      </tr>
-    {% endfor %}
-    </tbody>
-  </table>
+  <div class="card"><div class="table-responsive">
+    <table class="table align-middle mb-0">
+      <thead><tr><th>Name</th><th>Role</th><th>Status</th><th></th></tr></thead>
+      <tbody>
+      {% for u in users %}
+        <tr class="{{ 'text-muted' if not u.is_active }}">
+          <td><div class="d-flex align-items-center gap-2">{{ avatar(u.full_name) }}<div>{{ u.full_name }}<div class="mono">{{ u.email }}</div></div></div></td>
+          <td>{{ role_badge(u.role) }}</td>
+          <td>{{ status_badge("ok", "Active") if u.is_active else status_badge("muted", "Deactivated") }}</td>
+          <td class="text-end">{% if u.role == "TA" %}
+            <button class="btn btn-sm btn-outline-secondary" hx-post="/users/{{ u.user_id }}/active"
+                    hx-vals='{"active": "{{ "false" if u.is_active else "true" }}"}'
+                    {% if u.is_active %}hx-confirm="Deactivate {{ u.full_name }}? They will no longer be able to log in."{% endif %}
+                    hx-target="#users-table" hx-swap="outerHTML">{{ "Deactivate" if u.is_active else "Activate" }}</button>
+          {% endif %}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div></div>
 </div>

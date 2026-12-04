@@ -1,0 +1,82 @@
+{# Shared UI pieces. Import what you need: {% from "components/_macros.html" import page_header, breadcrumb %} #}
+
+{# Page title row. Put action buttons in a {% call page_header(...) %} body. #}
+{% macro page_header(title, subtitle=None, eyebrow=None) %}
+<div class="page-header">
+  <div>
+    {% if eyebrow %}<span class="eyebrow">{{ eyebrow }}</span>{% endif %}
+    <h1 class="page-title">{{ title }}</h1>
+    {% if subtitle %}<p class="text-muted mb-0">{{ subtitle }}</p>{% endif %}
+  </div>
+  {% if caller %}<div class="d-flex flex-wrap gap-2">{{ caller() }}</div>{% endif %}
+</div>
+{% endmacro %}
+
+{# items: list of (label, href); the last item is the current page (href may be None). #}
+{% macro breadcrumb(items) %}
+<nav aria-label="breadcrumb"><ol class="breadcrumb">
+  {% for label, href in items %}
+  {% if loop.last or not href %}<li class="breadcrumb-item active" aria-current="page">{{ label }}</li>
+  {% else %}<li class="breadcrumb-item"><a href="{{ href }}">{{ label }}</a></li>{% endif %}
+  {% endfor %}
+</ol></nav>
+{% endmacro %}
+
+{# One colour per meaning. kind: ok | warn | bad | info | muted. #}
+{% macro status_badge(kind, text) %}
+{% set colours = {"ok": "success", "warn": "warning", "bad": "danger", "info": "primary", "purple": "purple", "muted": "secondary"} %}
+<span class="badge text-bg-{{ colours.get(kind, 'secondary') }}">{{ text }}</span>
+{% endmacro %}
+
+{% macro role_badge(role) %}
+{% set colours = {"professor": "purple", "TA": "warn", "student": "muted"} %}
+{{ status_badge(colours.get(role, "muted"), role) }}
+{% endmacro %}
+
+{% macro empty_state(text, icon="bi-inbox") %}
+<div class="empty-state"><i class="bi {{ icon }}"></i><div>{{ text }}</div></div>
+{% endmacro %}
+
+{# Initials in a circle. size: "" or "sm". #}
+{% macro avatar(name, size="") %}
+<span class="avatar {{ 'avatar-sm' if size == 'sm' }}" aria-hidden="true">{{ (name or "?").split()[:2] | map("first") | join | upper }}</span>
+{% endmacro %}
+
+{# Checkbox list of the course's papers, grouped by module; `selected` is a list of paper ids. Submits `paper_ids`. #}
+{% macro paper_picker(modules, papers, selected=[], uid="") %}
+<div class="mb-3">
+  <div class="form-label">Link papers from this course (optional)</div>
+  <div class="paper-picker">
+    {% for m in modules if papers.get(m.module_id) %}
+    <div class="picker-title">{{ m.module_order }}. {{ m.module_name }}</div>
+    {% for p in papers[m.module_id] %}
+    <div class="form-check">
+      <input class="form-check-input" type="checkbox" name="paper_ids" value="{{ p.paper_id }}" id="pp-{{ uid }}-{{ p.paper_id }}"{% if p.paper_id in selected %} checked{% endif %}>
+      <label class="form-check-label" for="pp-{{ uid }}-{{ p.paper_id }}"><span class="mono">{{ m.module_order }}.{{ p.position }}</span> {{ p.title }}</label>
+    </div>
+    {% endfor %}
+    {% else %}<div class="text-muted small">No papers in the course yet.</div>
+    {% endfor %}
+  </div>
+</div>
+{% endmacro %}
+
+{# Label + input/textarea + optional help. Pass maxlength from `limits`, e.g. maxlength=limits.MODULE_NAME.
+   Repeated forms on one page need unique ids: pass uid (e.g. the row id) and it is appended to the element id. #}
+{% macro field(label, name, value="", type="text", maxlength=None, required=False, help=None, rows=None, uid="") %}
+{% set fid = name ~ ("-" ~ uid if uid else "") %}
+<div class="mb-3">
+  <label class="form-label" for="{{ fid }}">{{ label }}</label>
+  {% if rows %}
+  <textarea class="form-control" id="{{ fid }}" name="{{ name }}" rows="{{ rows }}"{% if maxlength %} maxlength="{{ maxlength }}"{% endif %}{% if required %} required{% endif %}>{{ value }}</textarea>
+  {% else %}
+  <input class="form-control" id="{{ fid }}" name="{{ name }}" type="{{ type }}" value="{{ value }}"{% if maxlength %} maxlength="{{ maxlength }}"{% endif %}{% if required %} required{% endif %}>
+  {% endif %}
+  {% if help %}<div class="form-text">{{ help }}</div>{% endif %}
+</div>
+{% endmacro %}
+
+{# The single "arrives later" card for deferred features (grades, feedback, objections). Remove its uses to retire it. #}
+{% macro placeholder_card(text) %}
+<div class="placeholder-card"><i class="bi bi-hourglass-split me-1"></i>{{ text }}</div>
+{% endmacro %}

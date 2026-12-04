@@ -53,14 +53,19 @@ def check_length(value: str, limit: int, field: str) -> str:
     return value
 
 
+_PAPER_LINK_RE = re.compile(r"^/papers/\d+$")  # a paper in this app, chosen from the list
+
+
 def parse_reference_links(text: str | None, max_links: int) -> str | None:
-    """One URL per line; each validated (https only). Returns normalised text or None."""
+    """One URL per line; each validated (https only) or an in-app paper link (/papers/<id>). Returns normalised text or None."""
     if text is None or not text.strip():
         return None
     lines = [ln.strip() for ln in text.splitlines() if ln.strip()]
+    if any(len(ln.split()) > 1 for ln in lines):
+        raise ValidationFailed("Put one https link on each line.")
     if len(lines) > max_links:
         raise ValidationFailed(f"At most {max_links} reference links are allowed.")
-    return "\n".join(validate_url(ln, "Reference link", https_only=True) for ln in lines)
+    return "\n".join(ln if _PAPER_LINK_RE.match(ln) else validate_url(ln, "Reference link", https_only=True) for ln in lines)
 
 
 def required_text(value: str | None, limit: int, field: str) -> str:

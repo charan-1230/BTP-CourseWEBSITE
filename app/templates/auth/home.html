@@ -1,5 +1,21 @@
 {% extends "base.html" %}
+{% from "components/_macros.html" import role_badge %}
 {% block content %}
-<h1 class="h4">Welcome, {{ current_user.full_name }}</h1>
-<p class="text-muted">Role: {{ current_user.role }}</p>
+{% set staff = current_user.role in ("professor", "TA") %}
+<div class="hero">
+  <div class="mb-2">{{ role_badge(current_user.role) }}</div>
+  <h1>Welcome, {{ current_user.full_name }}</h1>
+  <p>Read the course papers, discuss them, and turn good ideas into term papers.</p>
+</div>
+{% set links = [
+  ("/modules", "bi-journal-text", "Modules", "Manage modules and papers." if staff else "Read papers, join discussions and submit summaries."),
+  ("/proposals", "bi-lightbulb", "Proposals", "Browse research ideas or share your own."),
+  ("/term-papers", "bi-people", "Term papers", "Find term papers and collaborate with others."),
+] %}
+{% if current_user.role == "professor" %}{% set links = links + [("/users", "bi-person-gear", "Team", "Add TAs and manage their access.")] %}{% endif %}
+<div class="row g-3">
+  {% for href, icon, title, text in links %}
+  <div class="col-sm-6 col-lg-4"><a class="tile" href="{{ href }}"><i class="bi {{ icon }}"></i><h2>{{ title }}</h2><p>{{ text }}</p></a></div>
+  {% endfor %}
+</div>
 {% endblock %}

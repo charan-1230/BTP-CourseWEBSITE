@@ -120,7 +120,7 @@ def test_search_and_filters(db, ann, bob):
     b = _new(db, bob, "100% coverage", "plain")
     b.proposal_status = "taken"
     db.flush()
-    titles = lambda **kw: [p.title for p in svc.list_proposals(db, ann, **kw)]
+    titles = lambda **kw: [r.proposal.title for r in svc.list_proposals(db, ann, **kw)]
     assert titles(q="graph") == ["Graph Neural Nets"]
     assert titles(q="GNNS") == ["Graph Neural Nets"]
     assert titles(q="%") == ["100% coverage"]  # wildcard is literal

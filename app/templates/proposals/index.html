@@ -1,23 +1,26 @@
 {% extends "base.html" %}
+{% from "components/_macros.html" import page_header %}
 {% block title %}Proposals{% endblock %}
 {% block content %}
-<h1 class="h4 mb-3">Research proposals</h1>
-<form class="row g-2 mb-3" hx-get="/proposals" hx-target="#proposals-table" hx-select="#proposals-table" hx-swap="outerHTML" hx-trigger="submit, change">
-  <div class="col-md-5"><input class="form-control" name="q" value="{{ q }}" placeholder="Search title or description"></div>
-  <div class="col-md-3"><select class="form-select" name="status">
-    <option value="">Any status</option>
-    {% for s in ("available", "taken") %}<option value="{{ s }}" {% if status == s %}selected{% endif %}>{{ s | capitalize }}</option>{% endfor %}
-  </select></div>
-  <div class="col-auto form-check ms-2"><input class="form-check-input" type="checkbox" name="mine" value="true" id="mine" {% if mine %}checked{% endif %}>
-    <label class="form-check-label" for="mine">Mine</label></div>
-  <div class="col-auto"><button class="btn btn-outline-secondary" type="submit">Search</button></div>
-</form>
+{% call page_header("Research proposals", "Browse ideas, or share your own. Start a term paper from an available one.", "Ideas") %}
+  <a class="btn btn-primary" href="/proposals/new"><i class="bi bi-plus-lg me-1"></i>New proposal</a>
+{% endcall %}
+<div class="card mb-3"><div class="card-body">
+  <form class="row g-2" hx-get="/proposals" hx-target="#proposals-table" hx-select="#proposals-table" hx-swap="outerHTML" hx-trigger="submit, change">
+    <div class="col-12 col-md-9">
+      <label class="visually-hidden" for="q">Search</label>
+      <div class="input-group">
+        <input class="form-control" id="q" name="q" value="{{ q }}" placeholder="Search title or description">
+        <button class="btn btn-outline-secondary" type="submit" aria-label="Search"><i class="bi bi-search"></i></button>
+      </div>
+    </div>
+    <div class="col-12 col-md-3">
+      <label class="visually-hidden" for="view">Show</label>
+      <select class="form-select" id="view" name="view">
+        {% for key, (label, _s, _m) in views.items() %}<option value="{{ key }}" {% if view == key %}selected{% endif %}>{{ label }}</option>{% endfor %}
+      </select>
+    </div>
+  </form>
+</div></div>
 {% include "proposals/_table.html" %}
-<h2 class="h5 mt-4">New proposal</h2>
-<form hx-post="/proposals" hx-target="#proposals-table" hx-swap="outerHTML">
-  <input class="form-control mb-1" name="title" placeholder="Title" required>
-  <textarea class="form-control mb-1" name="description" rows="5" placeholder="Description (Markdown)" required></textarea>
-  <textarea class="form-control mb-1" name="reference_links" rows="3" placeholder="Reference links, one https URL per line (optional)"></textarea>
-  <button class="btn btn-primary" type="submit">Create proposal</button>
-</form>
 {% endblock %}

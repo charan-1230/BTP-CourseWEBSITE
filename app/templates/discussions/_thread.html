@@ -1,53 +1,90 @@
+{% from "components/_macros.html" import role_badge, empty_state, field %}
 {% set d = thread.discussion %}
 {% set staff = current_user.role in ("professor", "TA") %}
-{% macro meta(post) %}{{ thread.names.get(post.author_user_id, "") }} · {{ post.created_at | local_time }}{% if post.updated_at %} · edited{% endif %}{% endmacro %}
+{% set total = thread.replies.values() | sum + (thread.children.get(None, []) | length) %}
 
-{% macro comment_tree(parent_id) %}
+{% macro byline(post, author_badge=False) %}
+  {% set person = thread.people[post.author_user_id] %}
+  <div class="small text-muted mb-2">
+    <strong class="text-body">{{ person.full_name }}</strong> {{ role_badge(person.role) }}
+    {% if author_badge %}<span class="badge text-bg-primary">Author</span>{% endif %}
+    · {{ post.created_at | local_time }}{% if post.updated_at %} · edited{% endif %}
+  </div>
+{% endmacro %}
+
+{% macro comment_tree(parent_id, depth=0) %}
   {% for c in thread.children.get(parent_id, []) %}
   {% set mine = c.author_user_id == current_user.user_id %}
-  <div class="border-start ps-3 mt-2">
-    <div class="small text-muted">{{ meta(c) }}</div>
-    <div>{{ c.body | markdown | safe }}</div>
-    <div class="d-flex gap-2 small">
-      {% if mine %}<a href="#" onclick="this.closest('div.border-start').querySelector('.edit').classList.toggle('d-none');return false">Edit</a>{% endif %}
-      {% if mine or staff %}
-      <a href="#" class="text-danger" hx-delete="/comments/{{ c.comment_id }}" hx-target="#thread" hx-swap="innerHTML"
-         hx-confirm="{% if thread.replies[c.comment_id] %}This also deletes {{ thread.replies[c.comment_id] }} repl{{ 'y' if thread.replies[c.comment_id] == 1 else 'ies' }}. {% endif %}Delete this comment?">Delete</a>
+  <div class="{{ 'comment-reply' if 0 < depth < 5 }} mt-3">
+    <div class="card"><div class="card-body py-3">
+      {{ byline(c, c.author_user_id == d.author_user_id) }}
+      <div class="prose">{{ c.body | markdown | safe }}</div>
+      <div class="d-flex gap-1 mt-2">
+        <button class="btn btn-sm btn-link p-0 me-2" type="button" data-bs-toggle="collapse" data-bs-target="#reply-{{ c.comment_id }}">Reply</button>
+        {% if mine %}<button class="btn btn-sm btn-link p-0 me-2" type="button" data-bs-toggle="collapse" data-bs-target="#edit-{{ c.comment_id }}">Edit</button>{% endif %}
+        {% if mine or staff %}
+        <button class="btn btn-sm btn-link text-danger p-0" hx-delete="/comments/{{ c.comment_id }}" hx-target="#thread" hx-swap="innerHTML"
+           hx-confirm="{% if thread.replies[c.comment_id] %}This also deletes {{ thread.replies[c.comment_id] }} repl{{ 'y' if thread.replies[c.comment_id] == 1 else 'ies' }}. {% endif %}Delete this comment?">Delete</button>
+        {% endif %}
+      </div>
+      {% if mine %}
+      <div class="collapse mt-2" id="edit-{{ c.comment_id }}">
+        <form hx-post="/comments/{{ c.comment_id }}" hx-target="#thread" hx-swap="innerHTML">
+          {{ field("Edit comment", "body", value=c.body, maxlength=limits.COMMENT_BODY, rows=3, required=True, uid=c.comment_id) }}
+          <button class="btn btn-sm btn-primary" type="submit">Save</button>
+        </form>
+      </div>
       {% endif %}
-    </div>
-    {% if mine %}
-    <form class="edit d-none mt-1" hx-post="/comments/{{ c.comment_id }}" hx-target="#thread" hx-swap="innerHTML">
-      <textarea class="form-control mb-1" name="body" rows="2" required>{{ c.body }}</textarea>
-      <button class="btn btn-sm btn-outline-primary" type="submit">Save</button>
-    </form>
-    {% endif %}
-    <form class="mt-1" hx-post="/discussions/{{ d.discussion_id }}/comments" hx-target="#thread" hx-swap="innerHTML">
-      <input type="hidden" name="parent_comment_id" value="{{ c.comment_id }}">
-      <input class="form-control form-control-sm" name="body" placeholder="Reply…" required>
-    </form>
-    {{ comment_tree(c.comment_id) }}
+      <div class="collapse mt-2" id="reply-{{ c.comment_id }}">
+        <form hx-post="/discussions/{{ d.discussion_id }}/comments" hx-target="#thread" hx-swap="innerHTML">
+          <input type="hidden" name="parent_comment_id" value="{{ c.comment_id }}">
+          {{ field("Your reply", "body", maxlength=limits.COMMENT_BODY, rows=2, required=True, uid="r" ~ c.comment_id) }}
+          <button class="btn btn-sm btn-primary" type="submit">Reply</button>
+        </form>
+      </div>
+    </div></div>
+    {{ comment_tree(c.comment_id, depth + 1) }}
   </div>
   {% endfor %}
 {% endmacro %}
 
-<h1 class="h4">{{ d.title }}</h1>
-<div class="small text-muted">{{ meta(d) }}</div>
-<div>{{ d.body | markdown | safe }}</div>
-{% if d.author_user_id == current_user.user_id %}
-<form class="mt-2" hx-post="/discussions/{{ d.discussion_id }}" hx-target="#thread" hx-swap="innerHTML">
-  <input class="form-control mb-1" name="title" value="{{ d.title }}" required>
-  <textarea class="form-control mb-1" name="body" rows="3" required>{{ d.body }}</textarea>
-  <button class="btn btn-sm btn-outline-primary" type="submit">Save</button>
-</form>
-{% endif %}
-{% if d.author_user_id == current_user.user_id or staff %}
-<button class="btn btn-sm btn-outline-danger mt-2" hx-delete="/discussions/{{ d.discussion_id }}"
-        hx-confirm="Delete this discussion{% if thread.children %} and all its comments{% endif %}?">Delete discussion</button>
-{% endif %}
+{% set own = d.author_user_id == current_user.user_id %}
+<div class="card"><div class="card-body">
+  <div class="collapse show edit-toggle">
+    <div class="d-flex justify-content-between align-items-start gap-3">
+      <h1 class="h3">{{ d.title }}</h1>
+      {% if own or staff %}
+      <div class="d-flex gap-2 flex-shrink-0">
+        {% if own %}<button class="btn btn-link icon-btn" type="button" aria-label="Edit discussion" title="Edit"
+                data-bs-toggle="collapse" data-bs-target=".edit-toggle"><i class="bi bi-pencil"></i></button>{% endif %}
+        <button class="btn btn-link icon-btn danger" type="button" aria-label="Delete discussion" title="Delete" hx-delete="/discussions/{{ d.discussion_id }}"
+                hx-confirm="Delete this discussion{% if thread.children %} and all its comments{% endif %}?"><i class="bi bi-trash"></i></button>
+      </div>
+      {% endif %}
+    </div>
+    {{ byline(d) }}
+    <div class="prose">{{ d.body | markdown | safe }}</div>
+  </div>
+  {% if own %}
+  <div class="collapse edit-toggle">
+    <form hx-post="/discussions/{{ d.discussion_id }}" hx-target="#thread" hx-swap="innerHTML">
+      {{ field("Title", "title", value=d.title, maxlength=limits.DISCUSSION_TITLE, required=True) }}
+      {{ field("Body (Markdown)", "body", value=d.body, maxlength=limits.DISCUSSION_BODY, rows=4, required=True) }}
+      <div class="d-flex gap-2">
+        <button class="btn btn-primary" type="submit">Save</button>
+        <button class="btn btn-outline-secondary" type="button" data-bs-toggle="collapse" data-bs-target=".edit-toggle">Cancel</button>
+      </div>
+    </form>
+  </div>
+  {% endif %}
+</div></div>
 
-<h2 class="h6 mt-4">Comments</h2>
-{{ comment_tree(None) }}
-<form class="mt-3" hx-post="/discussions/{{ d.discussion_id }}/comments" hx-target="#thread" hx-swap="innerHTML">
-  <textarea class="form-control mb-1" name="body" rows="2" placeholder="Add a comment (Markdown)" required></textarea>
-  <button class="btn btn-sm btn-primary" type="submit">Comment</button>
-</form>
+<h2 class="h5 mt-4 mb-0">Comments <span class="badge text-bg-secondary">{{ total }}</span></h2>
+{% if thread.children %}{{ comment_tree(None) }}{% else %}<div class="mt-3">{{ empty_state("No comments yet. Start the conversation.") }}</div>{% endif %}
+
+<div class="card mt-4"><div class="card-body">
+  <form hx-post="/discussions/{{ d.discussion_id }}/comments" hx-target="#thread" hx-swap="innerHTML">
+    {{ field("Add a comment", "body", maxlength=limits.COMMENT_BODY, rows=3, required=True, help="Markdown supported.", uid="new") }}
+    <button class="btn btn-primary" type="submit">Comment</button>
+  </form>
+</div></div>

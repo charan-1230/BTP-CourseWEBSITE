@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% from "components/_macros.html" import breadcrumb, field, paper_picker %}
+{% block title %}New proposal{% endblock %}
+{% block breadcrumb %}{{ breadcrumb([("Proposals", "/proposals"), ("New proposal", None)]) }}{% endblock %}
+{% block content %}
+<div class="narrow-page">
+  <h1 class="h3">Share a research proposal</h1>
+  <p class="text-muted">Describe the problem and your idea. Other students can start a term paper from it.</p>
+  <div class="card"><div class="card-body">
+    <form hx-post="/proposals">
+      {{ field("Title", "title", maxlength=limits.PROPOSAL_TITLE, required=True) }}
+      {{ field("Description", "description", maxlength=limits.PROPOSAL_DESCRIPTION, rows=10, required=True, help="Markdown supported.") }}
+      {{ paper_picker(modules, papers, uid="new") }}
+      {{ field("Other reference links (optional)", "reference_links", maxlength=None, rows=3,
+               help="For papers that are not in this course: one https link per line. At most " ~ limits.MAX_REFERENCE_LINKS ~ " links in total.") }}
+      <div class="d-flex flex-wrap justify-content-between gap-2">
+        <a class="btn btn-outline-secondary" href="/proposals"><i class="bi bi-arrow-left me-1"></i>Cancel and return to proposals</a>
+        <button class="btn btn-primary" type="submit">Submit proposal</button>
+      </div>
+    </form>
+  </div></div>
+</div>
+{% endblock %}

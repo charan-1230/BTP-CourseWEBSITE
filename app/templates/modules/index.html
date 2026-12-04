@@ -1,13 +1,57 @@
 {% extends "base.html" %}
+{% from "components/_macros.html" import page_header, field %}
 {% block title %}Modules{% endblock %}
 {% block content %}
-<h1 class="h4 mb-3">Course modules</h1>
-{% if current_user.role in ("professor", "TA") %}
-<form class="row g-2 mb-4" hx-post="/modules" hx-target="#modules-table" hx-swap="outerHTML">
-  <div class="col-md-4"><input class="form-control" name="module_name" placeholder="Module name" required></div>
-  <div class="col-md-5"><input class="form-control" name="module_description" placeholder="Description (Markdown, optional)"></div>
-  <div class="col-md-2"><button class="btn btn-primary" type="submit">Add module</button></div>
+{% set staff = current_user.role in ("professor", "TA") %}
+<div id="modules-wrap" data-mode="">
+{% call page_header("Course modules", "Foundational and contemporary papers, in reading order. Open a paper for its discussion and summaries.", "Curriculum") %}
+  {% if staff %}<button class="btn btn-dark view-only" type="button" data-mode-start="menu"><i class="bi bi-pencil-square me-1"></i>Edit</button>{% endif %}
+{% endcall %}
+{% if staff %}
+<div class="edit-banner mode-menu">
+  <div><span class="chip">Edit</span> <span class="small text-muted ms-1">What do you want to do?</span></div>
+  <div class="d-flex flex-wrap gap-2">
+    <button class="btn btn-sm btn-outline-primary" type="button" data-mode-start="add"><i class="bi bi-plus-lg me-1"></i>Add</button>
+    <button class="btn btn-sm btn-outline-primary" type="button" data-mode-start="reorder"><i class="bi bi-arrow-down-up me-1"></i>Reorder</button>
+    <button class="btn btn-sm btn-outline-primary" type="button" data-mode-start="delete"><i class="bi bi-trash me-1"></i>Delete</button>
+    <button class="btn btn-sm btn-outline-primary" type="button" data-mode-start="details"><i class="bi bi-pencil me-1"></i>Edit details</button>
+    <button class="btn btn-sm btn-outline-secondary" type="button" data-mode-start="">Close</button>
+  </div>
+</div>
+
+<div class="edit-banner mode-add">
+  <div><span class="chip">Add</span> <span class="small text-muted ms-1">Add a module here, or a paper inside any module. Each is saved at once.</span></div>
+  <div class="d-flex gap-2">
+    <button class="btn btn-sm btn-outline-primary" type="button" data-bs-toggle="collapse" data-bs-target="#add-module"><i class="bi bi-plus-lg me-1"></i>Add module</button>
+    <button class="btn btn-sm btn-outline-secondary" type="button" data-mode-start="menu">Done</button>
+  </div>
+</div>
+<div class="collapse mb-4 mode-add" id="add-module"><div class="card"><div class="card-body">
+  <form hx-post="/modules" hx-target="#modules-table" hx-swap="outerHTML" data-reset>
+    {{ field("Module name", "module_name", maxlength=limits.MODULE_NAME, required=True) }}
+    {{ field("Description (Markdown, optional)", "module_description", maxlength=limits.MODULE_DESCRIPTION, rows=3) }}
+    <button class="btn btn-primary" type="submit">Create module</button>
+  </form>
+</div></div></div>
+
+<form id="order-form" class="edit-banner mode-reorder" hx-post="/modules/order" hx-target="#modules-table" hx-swap="outerHTML">
+  <div><span class="chip">Reorder</span> <span class="small text-muted ms-1">Move modules and papers, then press Save. Cancel throws the changes away.</span></div>
+  <div class="d-flex gap-2">
+    <button class="btn btn-sm btn-outline-secondary" type="button" data-mode-start="menu" data-reload>Cancel</button>
+    <button class="btn btn-sm btn-primary" type="submit"><i class="bi bi-check-lg me-1"></i>Save</button>
+  </div>
 </form>
+
+<div class="edit-banner mode-delete">
+  <div><span class="chip">Delete</span> <span class="small text-muted ms-1">Use the delete buttons. Each delete asks you to confirm and happens at once.</span></div>
+  <button class="btn btn-sm btn-outline-secondary" type="button" data-mode-start="menu">Done</button>
+</div>
+
+<div class="edit-banner mode-details">
+  <div><span class="chip">Edit details</span> <span class="small text-muted ms-1">Change a module's name or description. Each form saves at once.</span></div>
+  <button class="btn btn-sm btn-outline-secondary" type="button" data-mode-start="menu">Done</button>
+</div>
 {% endif %}
 {% include "modules/_table.html" %}
+</div>
 {% endblock %}

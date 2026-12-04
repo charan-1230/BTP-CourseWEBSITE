@@ -1,16 +1,18 @@
 {% extends "base.html" %}
+{% from "components/_macros.html" import field %}
 {% block title %}Log in{% endblock %}
 {% block content %}
-<div class="row justify-content-center"><div class="col-md-5">
-  <h1 class="h4 mb-3">Log in</h1>
-  {% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
-  <form method="post" action="/login">
-    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
-    <div class="mb-3"><label class="form-label" for="email">Email</label>
-      <input class="form-control" id="email" name="email" type="email" required autofocus></div>
-    <div class="mb-3"><label class="form-label" for="password">Password</label>
-      <input class="form-control" id="password" name="password" type="password" required></div>
-    <button class="btn btn-primary" type="submit">Log in</button>
-  </form>
-</div></div>
+<div class="card auth-card mx-auto mt-4">
+  <div class="card-body p-4">
+    <h1 class="h4">Log in</h1>
+    <p class="text-muted">Use the email and password for your course account.</p>
+    {% if error %}<div class="alert alert-danger" role="alert"><i class="bi bi-exclamation-circle me-1"></i>{{ error }}</div>{% endif %}
+    <form method="post" action="/login">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      {{ field("Email", "email", value=email or "", type="email", required=True) }}
+      {{ field("Password", "password", type="password", required=True) }}
+      <button class="btn btn-primary w-100" type="submit">Log in</button>
+    </form>
+  </div>
+</div>
 {% endblock %}

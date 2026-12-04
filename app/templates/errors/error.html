@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+{% set icons = {403: "bi-shield-lock", 404: "bi-compass", 405: "bi-slash-circle", 409: "bi-exclamation-diamond", 500: "bi-bug"} %}
+<div class="error-page">
+  <div class="error-icon"><i class="bi {{ icons.get(status_code, 'bi-exclamation-circle') }}"></i></div>
+  <div class="error-code">{{ status_code }}</div>
+  <h1 class="h3 mt-2">{{ title }}</h1>
+  <p class="text-muted mb-4">{{ message }}</p>
+  <div class="d-flex flex-wrap justify-content-center gap-2">
+    <a class="btn btn-primary" href="/"><i class="bi bi-house me-1"></i>Go to home</a>
+    {% if current_user %}<a class="btn btn-outline-secondary" href="/modules"><i class="bi bi-journal-text me-1"></i>Browse modules</a>{% endif %}
+  </div>
+</div>
+{% endblock %}
