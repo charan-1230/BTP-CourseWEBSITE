@@ -96,3 +96,13 @@ def client(db):
             yield c
     finally:
         app.dependency_overrides.clear()
+
+
+@pytest.fixture()
+def committed(test_engine):
+    """For concurrency tests only: sessions that really commit. Every table is emptied afterwards (test DB only)."""
+    yield test_engine
+    with test_engine.begin() as conn:
+        conn.execute(text("""DO $$ DECLARE t text; BEGIN
+            FOR t IN SELECT tablename FROM pg_tables WHERE schemaname = 'public' LOOP
+              EXECUTE format('TRUNCATE TABLE public.%I RESTART IDENTITY CASCADE', t); END LOOP; END $$;"""))

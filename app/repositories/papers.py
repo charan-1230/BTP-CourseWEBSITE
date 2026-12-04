@@ -56,3 +56,9 @@ def add(db: Session, paper: ResearchPaper) -> ResearchPaper:
 def delete(db: Session, paper: ResearchPaper) -> None:
     db.delete(paper)
     db.flush()
+
+
+def lock(db: Session, paper_id: int) -> ResearchPaper:
+    """Lock the paper row and re-read it, so work that hangs off the paper (a first summary) runs one at a time."""
+    stmt = select(ResearchPaper).where(ResearchPaper.paper_id == paper_id).with_for_update().execution_options(populate_existing=True)
+    return db.scalar(stmt)

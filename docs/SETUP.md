@@ -54,6 +54,8 @@ URLs may start with `postgresql://`; the code selects the `psycopg2` driver itse
 ```bash
 uvicorn app.main:app --reload          # http://127.0.0.1:8000/health  and  /docs
 pytest                                 # unit + API tests; DB tests need TEST_DATABASE_URL
+pytest tests/integration/test_concurrency.py   # only the real-race tests (they commit, then empty the test DB)
+pytest tests/workflows tests/api       # journeys and the route sweeps
 ```
 
 ## 4a. Create users (run from the repo root, venv active)

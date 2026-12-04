@@ -320,6 +320,8 @@ Submit summaries/opinions
 
 **Backend rules:** B19, B20, B26.
 
+**Decided surface (minimal):** 5 routes (`GET /proposals` with `q`, `status`, `mine` filters (the filter form re-uses it via `hx-select`), `POST /proposals`, `GET /proposals/{id}`, `POST /proposals/{id}`, `DELETE /proposals/{id}`). Any role creates and reads; only the author edits; the author or the professor deletes (design 17.4.7). B19: `proposal_status` is never set from a request; Phase 8 flips it with the term paper in one transaction (locking the proposal row first), and Phase 7 refuses to delete a taken proposal and shows the term paper. B20: a graded proposal cannot be edited or deleted; delete is also refused for graded feedback or an existing objection. B26: title/description limits, Markdown through the filter, reference links https-only (max 20), `ILIKE` search with wildcards escaped.
+
 **Why before term papers?**
 
 Every term paper must originate from an existing proposal, according to the finalized database design.
@@ -345,6 +347,8 @@ Therefore, this module can be developed independently of Phases 3–6.
 **Database tables:** `term_papers`, `proposals`
 
 **Backend rules:** B19, B20.
+
+**Decided surface (minimal):** 5 routes (`POST /proposals/{id}/term-paper` create from an available proposal, `GET /term-papers`, `GET /term-papers/{id}`, `POST /term-papers/{id}`, `DELETE /term-papers/{id}`). The create form sits on the proposal detail page, so there is no "available proposals" route. Any role may start one and becomes the owner; only the owner edits; the owner or the professor deletes. B19: create and delete each run in one transaction that loads the proposal `FOR UPDATE` first (lock order: proposal, then term paper) and sets `proposal_status` (`taken` / `available`); this service is the only writer of that status. B20: a graded term paper cannot be edited (link included) or deleted; delete is also refused for graded feedback or an existing objection. The link must be https.
 
 **Important transaction:**
 
@@ -382,6 +386,8 @@ There is no need to implement GitHub API integration, file uploads or version ma
 
 **Backend rules:** B21, B22, B23.
 
+**Decided surface (minimal, overrides the scope bullets above where they differ):** 4 routes (`POST /term-papers/{id}/requests`, `POST /collaboration-requests/{id}` with `decision=accept|reject`, `DELETE /collaboration-requests/{id}`, `DELETE /term-papers/{id}/collaborators/{user_id}`); viewing is a panel on the term paper page. **Every membership starts with the user's own request**: there is no owner "add directly" and no owner re-adding; a removed or withdrawn user rejoins only by a new request the owner accepts, which reactivates the existing row. B21: the owner never becomes a member (single writer `_activate`), cannot request, and an active member cannot request. B22: only the owner resolves; accept + membership in one transaction; removal sets `removed`, leaving sets `withdrawn`, rows are kept. B23: only the requester cancels, only while pending, the row is deleted. B20: once the term paper is graded, requesting, resolving, removing and withdrawing are refused (cancelling a pending request is not a membership change and stays allowed). Every write locks the term paper row first. Active collaborators get no extra edit rights on the term paper.
+
 **Why last among functional modules?**
 
 This module depends on users, term papers, ownership and proposal adoption.
@@ -399,6 +405,8 @@ Testing should happen throughout development, but this final phase focuses on in
 Verify complete workflows, including authentication, role permissions, semester isolation, transactional consistency, concurrent requests, deletion policies, deadline enforcement and database integrity.
 
 The final integration tests should cover both complete research study and research creation workflows.
+
+**Done (Phase 10):** no new routes or rules. Added route sweeps over every route (login, CSRF, roles B1/B2/B6, semester isolation, friendly delete refusals), two end-to-end workflows (research study, research creation), six real-concurrency tests (B8, B9, B12, B13, B19, B22/B23) and a column-level schema check. The concurrency tests found one real defect, fixed: two simultaneous first summaries hit the unique constraint (the paper row is now locked in `save_submission`). `docs/CONVENTIONS.md` has the testing layers and the rule-to-test coverage table. Rules B3, B14-B18, B24 belong to deferred tables; B25 (audit) is deferred by decision.
 
 # **5. How to divide work between team members**
 

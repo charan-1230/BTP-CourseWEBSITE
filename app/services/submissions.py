@@ -11,6 +11,7 @@ from app.core.config import get_settings
 from app.core.exceptions import Forbidden, NotFound, RuleViolation
 from app.core.unit_of_work import transaction
 from app.models import PaperSubmission, ResearchPaper, User
+from app.repositories import papers as papers_repo
 from app.repositories import submissions as repo
 from app.repositories import users as users_repo
 from app.services import papers as papers_service
@@ -47,9 +48,10 @@ def get_panel(db: Session, actor: User, paper_id: int) -> Panel:
 
 def save_submission(db: Session, actor: User, paper_id: int, content: str) -> PaperSubmission:
     ensure_role(actor, "student")  # B2
-    paper = papers_service.get_paper(db, paper_id)
+    papers_service.get_paper(db, paper_id)  # 404 for other semesters
     content = required_text(content, limits.SUBMISSION_CONTENT, "Summary")
     with transaction(db):
+        paper = papers_repo.lock(db, paper_id)  # a first summary has no row to lock, so lock the paper (B13 + unique)
         submission = repo.get_for_student(db, paper_id, actor.user_id, for_update=True)
         reason = _closed_reason(db, paper, submission)
         if reason:

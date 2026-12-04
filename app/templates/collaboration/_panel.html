@@ -1,0 +1,44 @@
+{% set tid = panel.term_paper.term_paper_id %}
+<h2 class="h5 mt-4">Collaborators</h2>
+{% if panel.closed_reason %}<div class="alert alert-secondary">{{ panel.closed_reason }}</div>{% endif %}
+<ul class="list-unstyled">
+  {% for m in panel.members %}
+  <li>{{ panel.names.get(m.user_id, "") }} <span class="small text-muted">since {{ m.joined_at | local_time }}</span>
+    {% if not panel.closed_reason and (panel.is_owner or m.user_id == current_user.user_id) %}
+    <button class="btn btn-sm btn-link text-danger" hx-delete="/term-papers/{{ tid }}/collaborators/{{ m.user_id }}"
+            hx-target="#collaboration-panel" hx-swap="innerHTML"
+            hx-confirm="{{ 'Remove this collaborator?' if panel.is_owner else 'Leave this term paper?' }}">{{ "Remove" if panel.is_owner else "Leave" }}</button>
+    {% endif %}
+  </li>
+  {% else %}<li class="text-muted">No collaborators yet.</li>
+  {% endfor %}
+</ul>
+
+{% if panel.can_request %}
+<form class="mb-3" hx-post="/term-papers/{{ tid }}/requests" hx-target="#collaboration-panel" hx-swap="innerHTML">
+  <input class="form-control mb-1" name="message" placeholder="Message to the owner (optional)" maxlength="1000">
+  <button class="btn btn-sm btn-outline-primary" type="submit">Request to collaborate</button>
+</form>
+{% endif %}
+
+{% if panel.requests %}
+<h3 class="h6">{{ "Requests" if panel.is_owner else "Your requests" }}</h3>
+{% for r in panel.requests %}
+<div class="border-top py-1 small">
+  {{ panel.names.get(r.requester_user_id, "") }} · {{ r.requested_at | local_time }} · <strong>{{ r.request_status }}</strong>
+  {% if r.request_message %}<div class="text-muted">{{ r.request_message }}</div>{% endif %}
+  {% if r.request_status == "pending" %}
+    {% if panel.is_owner and not panel.closed_reason %}
+    {% for d in ("accept", "reject") %}
+    <button class="btn btn-sm btn-outline-{{ 'success' if d == 'accept' else 'secondary' }}" hx-post="/collaboration-requests/{{ r.collaboration_request_id }}"
+            hx-vals='{"decision": "{{ d }}"}' hx-target="#collaboration-panel" hx-swap="innerHTML">{{ d | capitalize }}</button>
+    {% endfor %}
+    {% endif %}
+    {% if r.requester_user_id == current_user.user_id %}
+    <button class="btn btn-sm btn-outline-danger" hx-delete="/collaboration-requests/{{ r.collaboration_request_id }}"
+            hx-target="#collaboration-panel" hx-swap="innerHTML" hx-confirm="Cancel this request?">Cancel</button>
+    {% endif %}
+  {% endif %}
+</div>
+{% endfor %}
+{% endif %}

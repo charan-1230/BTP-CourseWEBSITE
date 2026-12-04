@@ -61,8 +61,48 @@ Reference: `services/discussions.py`. Any role may create unless a rule says oth
 ## Time windows and locked items (submissions now; proposals, term papers, feedback later)
 Reference: `services/submissions.py`. Compare deadlines only in the service, with `utcnow()` (never in templates or routers). Deadlines are entered in the display timezone and converted by `utils/time.parse_local_datetime`. Put the whole "can this still be changed?" rule in one `_closed_reason(...)` that returns the friendly message or `None`; the service raises it and the template shows it, so the rule and its text never drift. A graded item is locked through its review row (`grade IS NOT NULL`); load the item `FOR UPDATE` before checking so a concurrent grade cannot slip in. Shared text validation: `utils/validators.required_text`.
 
+## Search, filters and status flips (proposals now; feedback and term papers later)
+Reference: `services/proposals.py`. A list route doubles as its own filter: the form uses `hx-get` with `hx-select="#table-id"`, so no second route is needed. Text search is a plain `ILIKE` with `%`, `_` and `\` escaped in the repository (`_like`). A status that mirrors another row (B19: `proposal_status` follows the term paper) is never taken from a request; the code that creates or deletes the other row sets it in the same transaction, after loading the parent `FOR UPDATE`.
+Reference: `services/term_papers.py`. **Lock order is always parent first, then child** (proposal, then term paper) in every service that touches both, so concurrent requests cannot deadlock. Validate input before opening the transaction so a bad request changes nothing.
+
+## Membership and request rows (collaboration now)
+Reference: `services/collaboration.py`. Move rows through states with a status column and never delete history; the only delete is a requester cancelling their own pending request. Exactly one private function (`_activate`) creates or reactivates a membership, so a rule like "the owner is never a member" is written once. Memberships start only from the user's own request. Lock the parent row (`FOR UPDATE`, parent before child) before any transition, then re-read the child row with `populate_existing` so you act on its current state. If the parent is graded, refuse every change to what hangs off it.
+
 ## Auth, session and CSRF
 - Routes get the user only through `Depends(get_current_user)` or `Depends(require_role("professor", "TA"))` from `app/routers/deps.py`. Never read the session or passwords elsewhere; only `services/auth.py` knows about passwords (so IIIT CAS can replace it later).
 - The user is re-loaded each request: deactivation (B4) or a `CURRENT_SEMESTER` change ends sessions immediately.
 - CSRF is global: every POST/PUT/PATCH/DELETE needs the session token, sent by HTMX automatically (`hx-headers` on `<body>`) or as a hidden `csrf_token` field in plain forms.
 - Deferred: login rate limiting, password reset/change, IIIT CAS.
+
+## Testing layers
+| Folder | Proves | Session |
+|---|---|---|
+| `tests/unit` | pure helpers (validators, CSRF, import layering) | none |
+| `tests/integration` | one service against the real schema, one rule per test | one rolled-back session (`db`) |
+| `tests/api` | routes: status codes, partials, headers; plus the **sweeps** below | rolled-back session via `client` |
+| `tests/workflows` | a whole user journey over HTTP, several roles in turn | rolled-back session |
+| `tests/integration/test_concurrency.py` | real races between threads | real commits; every table emptied afterwards (`committed` fixture) |
+
+The sweeps (`test_route_security.py`, `test_semester_isolation.py`, `test_delete_messages.py`) walk the app's routes, so **a new route is checked automatically** for login, CSRF, role and semester handling; add one line to a table there when the new route has a by-id path or a refusal message. Setup that a refused call must not undo has to be `db.commit()`ed first (a refused call rolls back the session). Concurrency tests use `_race(...)` and must assert an outcome that is valid for either winner.
+
+## V1 rules coverage (rule -> where enforced -> main tests)
+| Rule | Enforced in | Proven by |
+|---|---|---|
+| B1 only the professor manages TAs | `services/users.py` | `test_users_service`, route security |
+| B2 only students submit | `services/submissions.py` | `test_submissions_service`, route security |
+| B4 deactivated users are out at once | `services/auth.py` | `test_auth_service`, study workflow |
+| B5 lowercase emails, one per semester | `services/users.py`, `auth.py` | `test_users_service`, `test_auth_service` |
+| B6 only staff change modules and papers | `services/modules.py`, `papers.py` | module/paper service tests, route security |
+| B7 ordering lock | `services/modules.py`, `papers.py` | module/paper service tests, study workflow |
+| B8 gap-free order numbers | `services/modules.py`, `papers.py` | service tests, `test_concurrency` |
+| B9 unique bare DOI | `services/papers.py` | `test_papers_service`, `test_concurrency` |
+| B10 no delete of a paper with graded summaries | `services/papers.py` | `test_papers_service`, delete messages, study workflow |
+| B11 replies stay in their discussion | `services/discussions.py` | `test_discussions_service` |
+| B12 author delete limits | `services/discussions.py` | service tests, delete messages, `test_concurrency` |
+| B13 summary window and grading lock | `services/submissions.py` | service tests, `test_concurrency`, study workflow |
+| B19 proposal status follows the term paper | `services/term_papers.py` | service tests, `test_concurrency`, creation workflow |
+| B20 graded items are frozen | proposals, term papers, submissions, collaboration services | their service tests, delete messages |
+| B21 to B23 collaboration | `services/collaboration.py` | service tests, `test_concurrency`, creation workflow |
+| B26 limits, safe Markdown/URLs, friendly refusals | validators, `limits.py`, error handlers | `test_validators`, `test_error_translation`, delete messages |
+
+Not in V1 (their tables are deferred): B3, B14 to B18, B24. Deferred by decision: B25 audit and the audit parts of B1 and B15. When a deferred phase is built, add its rows here.

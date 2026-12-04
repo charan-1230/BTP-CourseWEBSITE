@@ -19,3 +19,12 @@ def test_user_and_audit_tables_are_usable(db):
     db.add(User(full_name="Prof", email="p@x.org", role="professor", semester="TestSem2026"))
     db.flush()
     assert db.execute(text("select count(*) from users")).scalar() == 1
+
+
+def test_every_model_column_exists_in_the_database_with_the_same_nullability(test_engine):
+    inspector = inspect(test_engine)
+    for name, table in Base.metadata.tables.items():
+        db_cols = {c["name"]: c["nullable"] for c in inspector.get_columns(name)}
+        assert set(table.columns.keys()) == set(db_cols), name
+        for column in table.columns:
+            assert column.nullable == db_cols[column.name] or column.primary_key, f"{name}.{column.name}"

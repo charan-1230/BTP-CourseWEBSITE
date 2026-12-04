@@ -1,0 +1,21 @@
+{% set t = d.term_paper %}
+{% set mine = t.owner_user_id == current_user.user_id %}
+<h1 class="h4">{{ t.title }}</h1>
+<p class="small text-muted">Owner: {{ d.owner }} · {{ t.created_at | local_time }} · From proposal <a href="/proposals/{{ t.proposal_id }}">{{ d.proposal_title }}</a></p>
+<p><a href="{{ t.github_repo_url }}" rel="noopener noreferrer">{{ t.github_repo_url }}</a></p>
+{% if t.description %}<div>{{ t.description | markdown | safe }}</div>{% endif %}
+{% if mine %}
+  {% if d.edit_block %}<div class="alert alert-secondary mt-3">{{ d.edit_block }}</div>
+  {% else %}
+  <form class="mt-3" hx-post="/term-papers/{{ t.term_paper_id }}" hx-target="#term-paper-detail" hx-swap="innerHTML">
+    <input class="form-control mb-1" name="title" value="{{ t.title }}" required>
+    <input class="form-control mb-1" name="github_repo_url" value="{{ t.github_repo_url }}" required>
+    <textarea class="form-control mb-1" name="description" rows="4" placeholder="Description (Markdown)">{{ t.description or '' }}</textarea>
+    <button class="btn btn-sm btn-primary" type="submit">Save</button>
+  </form>
+  {% endif %}
+{% endif %}
+{% if mine or current_user.role == "professor" %}
+<button class="btn btn-sm btn-outline-danger mt-2" hx-delete="/term-papers/{{ t.term_paper_id }}"
+        hx-confirm="Delete this term paper? The proposal becomes available again.">Delete</button>
+{% endif %}

@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}{{ d.term_paper.title }}{% endblock %}
+{% block content %}
+<p><a href="/term-papers">&larr; Term papers</a></p>
+<div id="term-paper-detail">{% include "term_papers/_detail.html" %}</div>
+<div id="collaboration-panel">{% include "collaboration/_panel.html" %}</div>
+{% endblock %}

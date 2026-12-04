@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Term papers{% endblock %}
+{% block content %}
+<h1 class="h4 mb-3">Term papers</h1>
+{% for r in rows %}
+<div class="border-top py-2">
+  <a href="/term-papers/{{ r.term_paper.term_paper_id }}">{{ r.term_paper.title }}</a>
+  <span class="small text-muted">· {{ r.owner }} · from "{{ r.proposal_title }}" · {{ r.term_paper.created_at | local_time }}</span>
+</div>
+{% else %}<p class="text-muted">No term papers yet. Start one from an available proposal.</p>
+{% endfor %}
+{% endblock %}

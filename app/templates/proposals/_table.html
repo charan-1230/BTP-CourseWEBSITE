@@ -1,0 +1,10 @@
+<div id="proposals-table">
+  {% for p in proposals %}
+  <div class="border-top py-2">
+    <a href="/proposals/{{ p.proposal_id }}">{{ p.title }}</a>
+    <span class="badge text-bg-{{ 'secondary' if p.proposal_status == 'taken' else 'success' }}">{{ p.proposal_status }}</span>
+    <span class="small text-muted">· {{ p.created_at | local_time }}</span>
+  </div>
+  {% else %}<p class="text-muted">No proposals found.</p>
+  {% endfor %}
+</div>
