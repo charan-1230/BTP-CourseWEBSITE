@@ -1,8 +1,8 @@
 # BTP Course Website: project context for backend work
 
-Paste or attach this file at the start of a new chat. It records every decision made so far (requirements, database, testing). The database phase is finished. **Backend implementation has not been started.** Do not start it, or commit anything, until the user says so.
+Paste or attach this file at the start of a new chat. It records every decision made so far (requirements, database, testing). The database phase is finished. **Backend V1 (phases 0-10) and the frontend (FE-0 to FE-7) are implemented and committed** (see section 9). Commit only when the user asks.
 
-Last updated: 2026-12-04.
+Last updated: 2026-12-05.
 
 ---
 
@@ -171,7 +171,7 @@ Results: 255 of 255 feature tests pass (the design doc 19.4 still says 251; the 
 
 ## 9. Repository state
 
-Branch `main`. Backend phases 0 (foundation), 1 (auth), 2 (users), 3 (course modules), 4 (research papers), 5 (discussions) and 6 (summary submissions) are implemented; see `docs/CONVENTIONS.md` for the current layout. `scripts/` has `bootstrap_professor.py` and `provision_users.py`; `purge_semester` is still to be written. The tree below is the original plan.
+Branch `main`. Backend phases 0 (foundation), 1 (auth), 2 (users), 3 (course modules), 4 (research papers), 5 (discussions), 6 (summary submissions), 7 (proposals), 8 (term papers), 9 (collaboration) and 10 (integration tests) are implemented, plus the frontend FE-0 to FE-7; see `docs/CONVENTIONS.md` for the current layout. `scripts/` has `bootstrap_professor.py` and `provision_users.py`; `purge_semester` is still to be written. The tree below is the original plan.
 
 ```
 app/
@@ -212,8 +212,8 @@ pytest should run against a separate test database or a scratch schema, not the 
 
 - Audit logging in the backend: deferred to a future version (decided 2026-12-04). Table only.
 
-- Backend implementation: waiting for an explicit go-ahead.
+- Backend and frontend V1: done and committed. Deferred phases (reviews, grading, feedback, objections) wait for an explicit go-ahead.
 - Hosting of the paper-ordering service: deferred (placeholder now).
 - IIIT central auth: last step.
 - `scripts/` purge script: not written (the professor bootstrap and student provisioning scripts exist).
-- Git: nothing from the backend phase is committed.
+- Git: V1 is committed on `main`; commit new work only when asked.

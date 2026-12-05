@@ -2,7 +2,7 @@
 
 This is the frontend counterpart of `docs/backend_implementation_plan_v1.md`. Work happens phase by phase: for each phase we plan first, then build, then test, exactly as we did for the backend.
 
-**Source material:** the Google Stitch export in `docs/stitch_academic_research_platform_frontend/` (17 screens as `code.html` + `screen.png`, and two design-system files, `scholarpulse/DESIGN.md` and `academic_editorial_workspace/DESIGN.md`). The designs are **reference only**: we take the palette, typography and general layout ideas, not the Tailwind markup, and we drop everything V1 does not support.
+**Source material:** the Google Stitch export in `docs/designs_for_frontend/` (17 screens as `code.html` + `screen.png`, and two design-system files, `scholarpulse/DESIGN.md` and `academic_editorial_workspace/DESIGN.md`). The designs are **reference only**: we take the palette, typography and general layout ideas, not the Tailwind markup, and we drop everything V1 does not support.
 
 **Decisions recorded (owner):**
 1. **Page structure follows the designs.** A screen that is its own page in a design stays its own page; we restyle and simplify it but do **not** merge it into another page or split it further. Where a design has no separate page (for example "add module", "add paper", "start discussion", "add TA"), a short inline form on the existing page is fine.
